@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Selected Projects</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Caveat:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <style type="text/tailwindcss">.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.font-handwritten {
+    font-family: "Caveat", cursive
+    }
+.bg-marble {
+    background-color: #fff;
+    background-size: cover;
+    background-position: center
+    }
+.dark .bg-dark-texture-grid {
+    background-color: #101922;
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
+    }</style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "accent": "#c5a57a",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "handwritten": ["Caveat", "cursive"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold text-accent hover:opacity-80 transition-opacity">
+                    JD<span class="text-white">.</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-gray-300">Hakkımda</a>
+                    <a href="#career" class="nav-link text-gray-300">Kariyer</a>
+                    <a href="#projects" class="nav-link text-gray-300">Projeler</a>
+                    <a href="#contact" class="nav-link text-gray-300">İletişim</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-white">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="mobile-menu fixed top-0 right-0 h-full w-72 bg-background-dark border-l border-slate-800 z-50 p-6">
+        <div class="flex justify-end mb-8">
+            <button id="mobile-menu-close" class="p-2 text-white">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6">
+            <a href="#about" class="text-xl font-medium text-gray-300 hover:text-accent transition-colors">Hakkımda</a>
+            <a href="#career" class="text-xl font-medium text-gray-300 hover:text-accent transition-colors">Kariyer</a>
+            <a href="#projects"
+                class="text-xl font-medium text-gray-300 hover:text-accent transition-colors">Projeler</a>
+            <a href="#contact"
+                class="text-xl font-medium text-gray-300 hover:text-accent transition-colors">İletişim</a>
+        </div>
+    </div>
+
+    <div class="w-full" id="root">
+        <!-- About Section -->
+        <section id="about" class="w-full relative pt-10"
+            style="background: linear-gradient(to bottom, #0c1419 0%, #0c1419 70%, #101922 100%); z-index: 10;">
+            <div
+                class="absolute inset-0 z-0 bg-[url('https://www.heropatterns.com/patterns/texture-noise-dark.png')] opacity-[0.03] pointer-events-none">
+            </div>
+            <!-- Rotated Small Grid Pattern (Same as Career) -->
+            <div class="absolute inset-0 z-0 opacity-[0.15] pointer-events-none"
+                style="background-image: linear-gradient(45deg, #ffffff 1px, transparent 1px), linear-gradient(135deg, #ffffff 1px, transparent 1px); background-size: 16px 16px;">
+            </div>
+
+            <!-- Floating Geometric Shapes -->
+            <div class="absolute top-20 left-10 w-32 h-32 border border-accent/20 rotate-12 pointer-events-none"></div>
+            <div class="absolute bottom-32 right-16 w-24 h-24 border border-accent/15 -rotate-6 pointer-events-none">
+            </div>
+            <div class="absolute top-1/2 right-1/4 w-16 h-16 bg-accent/5 rotate-45 pointer-events-none"></div>
+
+            <div
+                class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 min-h-screen flex flex-col justify-center py-6">
+
+                <!-- Main Content -->
+                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 reveal">
+                    <!-- Profile Image -->
+                    <div class="flex-shrink-0 relative">
+                        <!-- Hand SVG -->
+                        <div class="absolute pointer-events-none"
+                            style="transform: rotateZ(3deg); z-index: 20; width: 500px; left: -341px; top: -100px;">
+                            <svg class="w-full h-full"
+                                viewBox="-38.45475479787797 122.25362881107083 311.37620479179236 519.8001866706223"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M -18.211588471187323 488.8055116282499 L -15.3 482.4 L -12.3 476.8 L -9.6 470.6 L -6.2 464.1 L -4.0 457.5 L -0.7 451.7 L 2.1 445.5 L 4.2 438.9 L 7.7 432.5 L 9.9 426.8 L 13.2 420.3 L 16.2 414.6 L 18.9 408.3 L 21.5 402.0 L 24.9 396.1 L 27.1 389.2 L 30.4 383.0 L 33.3 376.9 L 35.7 370.4 L 38.9 364.5 L 41.5 358.0 L 44.7 352.5 L 46.9 345.4 L 49.4 339.6 L 52.7 333.7 L 55.2 326.8 L 58.1 320.3 L 60.6 314.3 L 62.0 307.9 L 64.0 301.6 L 66.2 294.9 L 67.0 287.6 L 70.2 281.6 L 73.1 276.1 L 79.5 273.4 L 83.9 276.0 L 82.8 282.3 L 80.5 289.3 L 78.8 295.6 L 75.7 301.0 L 73.4 306.8 L 69.8 305.0 L 71.4 298.7 L 74.8 293.1 L 77.7 286.6 L 80.9 280.6 L 83.7 274.7 L 86.5 268.0 L 89.1 262.0 L 91.2 255.2 L 94.5 248.9 L 97.5 243.1 L 99.8 237.0 L 102.3 230.9 L 104.8 224.3 L 107.3 218.1 L 111.2 212.4 L 113.6 206.0 L 117.8 205.1 L 119.9 211.1 L 115.7 211.7 L 111.8 208.0 L 118.6 208.3 L 124.8 207.4 L 119.2 203.7 L 116.3 198.6 L 122.7 196.1 L 127.9 192.3 L 132.4 186.8 L 137.4 182.7 L 142.1 177.9 L 146.5 172.0 L 150.0 165.6 L 154.6 161.9 L 161.4 158.5 L 167.5 156.9 L 174.2 153.9 L 179.4 150.6 L 185.2 147.2 L 190.6 143.1 L 191.7 146.6 L 187.9 151.2 L 181.3 153.3 L 174.8 154.2 L 171.3 154.4 L 177.1 150.0 L 183.7 147.7 L 189.6 143.9 L 194.3 144.3 L 197.2 149.5 L 197.3 156.8 L 195.4 162.4 L 191.2 167.9 L 185.9 172.3 L 180.9 176.5 L 174.2 180.6 L 169.0 184.1 L 163.5 184.0 L 159.2 180.6 L 164.1 178.4 L 167.1 184.4 L 166.1 191.0 L 162.7 196.3 L 158.1 202.1 L 155.4 207.7 L 150.2 212.4 L 145.9 218.2 L 141.9 222.0 L 135.9 222.9 L 134.9 216.9 L 138.7 215.1 L 143.0 219.8 L 144.2 225.3 L 142.9 232.5 L 140.9 238.2 L 137.6 244.6 L 136.4 251.6 L 132.9 257.3 L 129.9 263.4 L 126.9 269.4 L 122.5 273.0 L 116.7 272.9 L 115.0 270.2 L 120.7 268.2 L 125.7 273.0 L 129.0 278.6 L 131.7 284.9 L 133.0 291.5 L 134.7 297.8 L 137.6 304.6 L 143.0 309.8 L 149.4 307.7 L 152.1 300.5 L 154.1 294.0 L 154.5 287.4 L 155.8 280.7 L 154.7 273.6 L 150.9 267.6 L 143.2 266.3 L 136.9 267.7 L 129.5 270.3 L 126.6 277.0 L 126.6 284.4 L 127.7 290.2 L 127.6 296.9 L 126.6 304.2 L 124.8 310.2 L 122.5 316.4 L 119.7 321.9 L 114.5 324.0 L 110.3 319.0 L 106.7 315.8 L 112.2 315.7 L 115.1 321.1 L 115.7 328.1 L 118.5 334.7 L 121.0 340.8 L 123.7 347.6 L 126.1 354.1 L 128.9 359.8 L 131.3 367.0 L 135.3 372.3 L 139.1 378.4 L 145.1 383.3 L 151.6 384.5 L 158.2 383.7 L 165.6 383.3 L 172.0 383.3 L 178.9 383.3 L 186.0 382.0 L 192.6 381.7 L 199.1 380.8 L 205.6 378.9 L 212.4 377.6 L 219.4 377.0 L 226.2 378.9 L 232.5 379.3 L 238.9 381.7 L 244.7 384.6 L 249.4 389.1 L 252.0 394.2 L 252.6 400.6 L 248.8 405.3 L 241.9 407.3 L 235.2 408.0 L 229.7 407.5 L 224.9 403.3 L 224.1 396.9 L 226.4 390.8 L 231.2 388.0 L 238.2 386.9 L 243.9 389.2 L 248.1 393.5 L 248.6 398.5 L 243.0 402.3 L 237.1 404.7 L 231.0 406.7 L 227.7 403.4 L 227.8 397.2 L 227.4 401.2 L 225.9 407.2 L 221.7 412.2 L 215.4 414.9 L 209.8 416.7 L 204.2 417.0 L 199.6 411.3 L 198.4 404.9 L 194.1 399.3 L 193.9 405.6 L 195.1 412.5 L 194.1 413.4 L 193.0 406.4 L 190.8 403.7 L 193.1 410.6 L 196.7 417.1 L 197.6 413.5 L 197.7 407.2 L 196.8 400.4 L 195.9 394.4 L 199.9 397.2 L 202.1 403.0 L 204.6 409.7 L 204.9 415.9 L 199.4 418.1 L 193.0 418.9 L 186.0 420.0 L 179.4 419.6 L 172.0 421.1 L 165.8 423.1 L 159.0 425.4 L 152.7 426.5 L 146.4 430.5 L 140.3 433.8 L 135.1 437.8 L 129.5 441.8 L 124.6 446.7 L 119.1 450.2 L 113.0 451.6 L 105.7 450.5 L 99.0 450.5 L 92.2 453.8 L 88.6 458.8 L 83.7 464.7 L 81.0 470.7 L 78.3 477.2 L 76.0 483.7 L 73.9 489.4 L 72.2 496.1 L 70.3 502.5 L 67.8 509.1 L 65.0 515.3 L 62.6 521.8 L 60.8 528.8 L 59.4 535.6 L 57.2 542.1 L 55.1 547.8 L 52.6 554.9 L 50.7 561.7 L 49.1 567.9 L 47.0 574.3 L 44.5 580.4 L 42.5 587.8 L 41.3 594.2 L 39.5 600.3 L 37.0 606.5 L 36.1 613.7 L 34.6 621.0 L 36.7 617.1 L 38.3 611.0 L 40.0 604.0 L 42.2 597.7 L 44.4 591.7 L 46.2 584.7 L 48.5 578.0 L 51.4 571.5 L 53.0 565.6 L 55.6 559.3 L 57.7 552.0 L 58.9 545.8 L 61.3 539.7 L 63.0 532.5 L 65.2 526.6 L 67.0 519.4 L 70.2 514.0 L 72.0 507.2 L 74.0 500.8 L 76.0 494.2 L 78.0 487.6 L 80.5 481.2 L 82.4 474.6 L 84.4 467.8 L 86.5 461.8 L 88.2 454.7 L 90.1 448.6 L 94.3 442.7 L 99.4 439.7 L 105.9 437.4 L 112.9 435.9 L 117.2 432.1 L 111.4 428.7 L 107.7 423.5 L 106.4 417.2 L 105.5 410.4 L 107.9 404.4 L 110.6 397.8 L 114.7 392.6 L 119.4 387.7 L 123.2 382.5 L 127.8 376.7 L 123.9 372.0 L 116.6 372.6 L 109.8 374.3 L 109.7 375.8 L 116.5 376.5 L 123.9 375.4 L 130.5 375.1 L 132.0 370.1 L 127.9 364.3 L 123.4 359.2 L 122.7 352.8 L 124.8 347.0 L 128.2 340.1 L 131.8 336.3 L 137.9 341.2 L 143.9 340.2 L 148.9 334.6 L 150.2 328.4 L 149.3 321.1 L 148.0 314.7 L 144.2 308.7 L 137.0 308.2 L 134.5 314.5 L 134.0 321.1 L 132.8 328.3 L 132.4 334.9 L 136.8 339.6 L 138.2 346.4 L 138.2 353.4 L 136.7 360.0 L 138.2 366.1 L 144.9 363.7 L 151.2 359.2 L 152.6 353.5 L 152.3 347.0 L 150.2 340.3 L 148.7 333.3 L 149.5 326.4 L 149.8 319.7 L 151.4 313.0 L 151.6 306.1 L 151.6 305.6 L 150.9 312.9 L 149.3 319.7 L 148.7 326.4 L 148.2 333.3 L 149.7 340.4 L 151.5 347.2 L 152.2 353.6 L 150.7 359.0 L 144.6 363.2 L 138.0 365.6 L 137.6 359.8 L 138.7 353.5 L 139.3 346.5 L 137.3 339.5 L 132.8 334.4 L 133.3 328.3 L 134.5 321.1 L 135.0 314.7 L 137.5 308.3 L 144.2 309.2 L 147.6 315.0 L 148.2 321.4 L 149.7 328.4 L 148.2 334.5 L 143.5 339.9 L 137.8 340.7 L 132.1 335.9 L 127.8 339.6 L 124.3 346.7 L 121.5 352.4 L 122.9 359.3 L 127.5 364.6 L 131.7 370.4 L 129.4 374.6 L 123.9 374.9 L 116.5 374.9 L 109.7 375.1 L 111.0 374.8 L 116.8 373.6 L 124.0 373.3 L 127.5 377.1 L 122.7 382.1 L 119.0 387.3 L 114.0 392.0 L 110.1 397.4 L 106.5 403.6 L 105.0 410.3 L 104.7 417.3 L 107.2 423.6 L 111.0 429.0 L 116.9 432.6 L 112.5 435.3 L 105.6 435.8 L 99.1 438.7 L 93.8 442.0 L 89.6 448.2 L 87.2 454.4 L 85.1 461.4 L 83.9 467.7 L 81.9 474.5 L 80.0 481.0 L 76.5 487.1 L 75.0 493.8 L 73.6 500.7 L 71.4 507.0 L 68.3 513.4 L 66.3 519.2 L 64.3 526.3 L 62.2 532.2 L 60.8 539.6 L 57.9 545.5 L 56.0 551.5 L 54.0 558.8 L 52.5 565.5 L 49.8 570.9 L 47.6 577.7 L 44.6 584.2 L 42.7 591.1 L 41.8 597.6 L 38.5 603.5 L 36.3 610.4 L 34.9 616.6 L 33.7 620.7 L 36.6 613.8 L 39.2 607.2 L 41.2 600.8 L 41.8 594.3 L 44.3 588.3 L 46.6 581.1 L 47.7 574.5 L 50.8 568.5 L 52.2 562.1 L 54.7 555.5 L 56.5 548.3 L 58.5 542.4 L 59.9 535.8 L 63.1 529.5 L 64.6 522.4 L 67.0 515.9 L 68.6 509.4 L 71.2 502.8 L 73.8 496.6 L 75.9 490.2 L 77.8 484.4 L 80.7 478.1 L 83.0 471.5 L 85.7 465.7 L 89.4 459.3 L 93.5 455.0 L 99.3 451.1 L 105.7 451.5 L 112.7 453.2 L 119.4 452.2 L 125.6 448.2 L 130.5 443.0 L 136.1 439.0 L 141.5 435.5 L 146.8 431.2 L 153.9 429.0 L 159.3 426.3 L 166.0 423.8 L 172.6 423.6 L 179.7 422.3 L 186.2 421.9 L 193.2 420.9 L 199.8 420.7 L 205.8 417.7 L 206.6 409.6 L 203.6 402.5 L 201.1 396.7 L 197.8 392.4 L 195.7 400.4 L 196.6 407.2 L 195.2 413.5 L 194.3 415.8 L 194.2 410.3 L 192.4 403.2 L 190.8 406.6 L 191.7 414.0 L 195.4 413.5 L 196.7 405.5 L 196.4 399.4 L 196.3 405.7 L 198.2 411.7 L 201.9 418.5 L 209.8 418.0 L 216.0 416.6 L 222.2 413.2 L 227.5 408.8 L 229.6 401.6 L 229.2 397.2 L 225.8 403.1 L 229.4 408.1 L 237.8 407.1 L 244.0 404.9 L 249.9 400.6 L 250.3 393.4 L 244.7 388.5 L 238.7 385.2 L 231.2 385.3 L 225.3 389.2 L 223.2 396.6 L 222.6 403.5 L 227.8 409.3 L 234.8 410.0 L 242.1 409.6 L 249.2 406.4 L 254.3 402.2 L 253.9 394.2 L 251.3 388.2 L 246.3 382.8 L 240.3 379.3 L 233.0 377.7 L 226.7 376.1 L 219.5 375.7 L 212.4 375.7 L 205.4 377.8 L 198.6 378.0 L 192.3 378.9 L 185.8 379.7 L 178.7 381.0 L 171.8 380.6 L 165.6 381.9 L 158.2 382.0 L 151.5 381.7 L 145.5 381.1 L 140.5 376.7 L 137.5 370.8 L 133.7 365.7 L 131.2 358.7 L 127.4 353.5 L 125.4 346.8 L 122.9 340.0 L 120.3 334.1 L 118.0 327.4 L 116.0 320.8 L 114.3 314.8 L 107.2 313.0 L 107.7 319.8 L 113.4 325.1 L 120.2 324.6 L 124.3 317.5 L 126.8 311.0 L 128.9 304.9 L 129.9 297.1 L 129.1 290.1 L 129.1 284.2 L 128.5 277.0 L 131.8 271.4 L 137.6 269.2 L 143.5 269.1 L 150.6 269.2 L 153.8 274.4 L 153.4 280.7 L 153.1 287.2 L 152.0 293.6 L 149.6 299.9 L 148.1 307.3 L 142.4 308.2 L 138.4 303.9 L 136.9 297.0 L 134.8 291.1 L 133.2 284.5 L 131.6 277.6 L 127.4 271.9 L 121.5 267.2 L 114.8 269.1 L 114.8 273.1 L 122.4 274.5 L 127.8 270.6 L 130.9 264.0 L 135.2 258.4 L 137.2 252.0 L 139.7 245.5 L 142.9 239.0 L 145.0 233.2 L 146.4 225.8 L 145.4 219.4 L 139.5 214.1 L 134.3 215.2 L 134.7 223.2 L 141.7 223.7 L 147.0 219.3 L 151.5 213.4 L 155.9 208.1 L 160.1 203.6 L 164.4 197.5 L 166.6 191.3 L 169.2 184.7 L 164.6 178.1 L 159.0 178.8 L 161.4 185.4 L 169.0 185.5 L 175.2 182.3 L 181.5 177.4 L 186.8 173.5 L 192.4 169.2 L 196.1 162.9 L 198.0 157.1 L 199.5 149.7 L 196.5 143.6 L 189.6 142.5 L 182.8 145.6 L 176.3 148.4 L 170.3 152.7 L 174.1 155.4 L 181.4 154.3 L 188.5 153.2 L 192.9 147.6 L 191.7 142.7 L 184.4 145.8 L 178.8 149.7 L 173.3 152.3 L 167.3 156.4 L 161.2 158.1 L 154.2 161.0 L 149.7 165.2 L 144.7 170.8 L 140.4 176.7 L 136.3 181.8 L 132.0 186.5 L 126.8 191.1 L 122.0 195.0 L 116.1 198.2 L 118.8 203.9 L 124.5 207.8 L 118.6 207.0 L 112.1 206.1 L 115.2 212.0 L 119.9 212.3 L 119.3 204.8 L 113.5 204.4 L 109.6 211.5 L 106.6 217.8 L 104.3 224.1 L 101.8 230.7 L 99.0 236.6 L 96.5 242.7 L 93.6 248.5 L 90.7 255.0 L 87.7 261.4 L 86.0 267.8 L 82.7 274.2 L 79.4 279.8 L 76.4 285.9 L 73.9 292.7 L 71.0 298.5 L 68.8 304.8 L 73.0 307.6 L 76.7 301.5 L 79.2 295.8 L 80.9 289.4 L 84.0 282.7 L 85.1 276.3 L 79.7 272.9 L 72.9 275.7 L 69.8 281.3 L 66.5 287.4 L 65.1 294.6 L 63.2 301.4 L 61.5 307.7 L 59.4 313.9 L 57.2 320.0 L 54.8 326.6 L 52.2 333.5 L 48.8 339.3 L 46.1 345.0 L 44.2 352.3 L 40.7 357.6 L 38.4 364.3 L 34.7 369.9 L 32.9 376.7 L 29.9 382.8 L 26.6 389.0 L 23.9 395.7 L 20.5 401.6 L 18.5 408.1 L 15.7 414.4 L 12.3 419.9 L 9.4 426.6 L 7.2 432.3 L 3.7 438.7 L 1.5 445.2 L -1.3 451.4 L -4.5 457.3 L -7.0 463.7 L -10.3 470.3 L -12.7 476.6 L -15.9 482.1 L -19.1 488.4 Z"
+                                    fill="#c5a57a" fill-opacity="1" />
+                            </svg>
+                        </div>
+                        <div class="relative group">
+                            <!-- Decorative Frame -->
+                            <div
+                                class="absolute -inset-4 border-2 border-accent/20 rounded-2xl transform rotate-2 group-hover:rotate-0 transition-transform duration-500">
+                            </div>
+                            <div
+                                class="absolute -inset-4 border-2 border-white/5 rounded-2xl transform -rotate-1 group-hover:rotate-0 transition-transform duration-500">
+                            </div>
+
+                            <!-- Image Container -->
+                            <div
+                                class="relative w-60 h-72 sm:w-64 sm:h-80 rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-background-dark/60 via-transparent to-transparent z-10">
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=987&auto=format&fit=crop"
+                                    alt="Profile"
+                                    class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="flex-1 max-w-xl relative">
+                        <!-- Decorative SVG -->
+                        <div class="absolute opacity-60 pointer-events-none"
+                            style="width: 28rem; right: -20rem; top: -3rem; transform: rotate(-10deg);">
+                            <svg viewBox="321.46 159.91 333.62 358.09" xmlns="http://www.w3.org/2000/svg"
+                                class="w-full h-auto">
+                                <path
+                                    d="M 341.3630343046777 191.70022032397654 L 344.0 190.9 L 346.8 191.0 L 349.0 190.5 L 352.0 189.8 L 353.9 188.6 L 356.9 188.7 L 359.3 188.2 L 361.0 187.1 L 364.2 186.3 L 366.0 186.3 L 368.9 186.0 L 371.6 185.5 L 374.0 184.9 L 376.1 184.9 L 379.1 184.7 L 381.2 183.3 L 384.2 183.0 L 386.8 182.3 L 388.7 182.2 L 391.7 181.6 L 394.0 181.4 L 397.0 181.6 L 398.9 180.8 L 401.2 180.9 L 404.4 180.8 L 406.8 180.4 L 409.5 181.0 L 412.0 181.8 L 414.2 181.5 L 416.7 182.7 L 419.5 183.2 L 421.5 182.6 L 424.6 183.0 L 426.2 183.2 L 429.1 183.7 L 431.4 185.4 L 434.1 185.5 L 436.2 185.7 L 439.3 186.0 L 441.4 186.4 L 443.9 186.7 L 446.6 187.3 L 449.2 187.8 L 451.9 189.2 L 454.2 189.5 L 456.7 190.3 L 459.2 191.1 L 461.9 190.8 L 463.4 192.2 L 466.0 191.8 L 468.7 192.9 L 471.3 194.3 L 473.4 195.2 L 475.8 196.1 L 477.9 196.8 L 479.5 198.1 L 481.5 199.8 L 482.9 200.8 L 483.8 202.8 L 485.1 205.3 L 487.5 207.7 L 487.5 210.0 L 488.9 211.5 L 490.7 213.6 L 491.6 216.2 L 492.9 218.3 L 493.5 221.0 L 493.6 223.2 L 495.2 225.1 L 495.7 228.2 L 496.3 230.9 L 497.7 232.9 L 499.9 234.6 L 499.8 237.3 L 501.6 239.1 L 502.2 242.3 L 502.7 244.3 L 503.4 247.1 L 503.9 249.7 L 505.5 251.8 L 506.1 254.4 L 506.9 256.8 L 507.8 258.5 L 508.3 260.9 L 508.8 264.1 L 509.7 265.7 L 510.7 268.8 L 512.0 270.5 L 511.6 273.8 L 513.2 275.5 L 514.4 278.3 L 515.1 279.8 L 515.0 282.1 L 515.1 283.1 L 514.9 284.8 L 512.2 286.7 L 510.9 288.4 L 508.6 288.7 L 507.1 290.6 L 505.2 291.4 L 502.8 292.4 L 500.0 294.1 L 498.0 294.1 L 495.1 295.2 L 493.7 296.4 L 490.6 296.3 L 488.3 297.7 L 486.1 297.6 L 483.5 299.2 L 482.1 298.6 L 481.3 299.7 L 480.7 299.8 L 479.4 297.4 L 478.7 295.8 L 477.8 292.9 L 476.1 290.7 L 475.4 289.0 L 475.4 286.1 L 473.3 283.7 L 473.1 281.6 L 472.6 278.7 L 472.1 276.2 L 470.6 274.5 L 470.0 271.7 L 470.0 269.6 L 470.0 267.2 L 469.0 265.4 L 468.9 263.0 L 469.5 260.0 L 469.0 257.9 L 469.5 255.5 L 469.8 253.4 L 470.5 250.2 L 471.3 248.1 L 470.8 245.9 L 471.8 244.1 L 471.8 242.0 L 473.5 239.7 L 473.9 239.4 L 474.9 238.2 L 475.7 237.9 L 477.7 238.2 L 480.4 239.5 L 483.0 238.7 L 485.4 239.8 L 487.6 241.3 L 490.0 241.4 L 492.6 242.1 L 494.9 243.6 L 497.4 243.9 L 499.8 244.6 L 501.8 246.0 L 504.9 246.3 L 507.3 245.8 L 508.8 247.6 L 511.8 248.2 L 514.5 248.6 L 516.9 249.9 L 518.8 250.8 L 521.6 251.4 L 523.5 253.2 L 526.5 253.2 L 528.6 254.2 L 531.2 255.3 L 533.1 256.2 L 535.6 256.7 L 538.6 257.2 L 540.2 258.4 L 542.8 259.8 L 545.4 259.9 L 547.5 261.2 L 549.4 262.0 L 552.0 262.2 L 554.5 263.3 L 557.2 263.8 L 559.5 266.2 L 561.5 266.7 L 564.0 267.9 L 566.5 268.4 L 568.8 269.5 L 570.9 269.9 L 573.6 271.5 L 576.2 271.6 L 577.7 273.6 L 579.7 274.3 L 582.3 276.3 L 584.2 277.1 L 587.1 277.7 L 588.9 278.9 L 590.5 280.8 L 593.0 281.1 L 594.0 282.7 L 595.1 283.8 L 595.5 285.4 L 596.2 288.1 L 597.2 290.1 L 597.1 292.0 L 597.7 294.4 L 599.1 297.4 L 599.0 300.1 L 598.7 302.6 L 599.5 304.9 L 599.1 307.3 L 600.1 309.2 L 599.4 312.2 L 599.4 314.2 L 599.4 317.1 L 599.5 319.8 L 599.9 321.8 L 600.8 324.9 L 599.2 327.7 L 599.9 329.6 L 600.3 332.1 L 600.8 335.0 L 599.7 337.1 L 599.2 339.6 L 600.6 342.6 L 599.9 345.2 L 599.3 347.5 L 599.9 350.2 L 599.4 352.2 L 599.8 355.1 L 599.2 358.1 L 598.9 360.2 L 599.3 362.3 L 599.1 365.3 L 598.8 367.4 L 598.4 370.5 L 599.4 372.7 L 599.0 375.8 L 598.6 377.9 L 598.9 380.7 L 598.3 383.5 L 598.5 385.6 L 597.9 387.6 L 598.0 390.9 L 597.6 393.4 L 597.8 396.0 L 597.6 398.5 L 597.8 400.8 L 596.7 403.8 L 597.6 405.9 L 596.1 408.7 L 596.1 411.0 L 595.7 413.7 L 595.6 416.2 L 595.6 418.1 L 595.9 420.8 L 596.0 423.2 L 595.3 425.9 L 594.4 428.2 L 593.8 430.7 L 593.7 433.7 L 594.1 436.4 L 593.7 438.9 L 593.2 440.7 L 592.4 443.8 L 592.2 446.5 L 592.2 448.8 L 591.8 451.1 L 590.8 453.2 L 590.4 456.5 L 590.8 458.8 L 590.5 461.0 L 589.5 463.2 L 590.2 466.2 L 589.1 469.1 L 588.8 470.8 L 587.6 473.6 L 587.2 475.6 L 588.0 478.7 L 586.1 481.1 L 585.4 483.1 L 585.6 485.3 L 585.7 486.2 L 586.2 488.6 L 584.5 487.3 L 582.6 485.2 L 579.9 484.2 L 578.3 483.3 L 576.0 480.7 L 574.3 479.5 L 572.2 477.2 L 571.4 475.8 L 569.5 474.3 L 567.6 472.8 L 565.7 470.3 L 563.8 468.1 L 562.5 466.9 L 560.5 465.0 L 558.7 462.7 L 557.0 460.8 L 555.2 458.5 L 553.7 457.2 L 552.5 454.8 L 550.6 453.5 L 549.1 450.8 L 547.3 449.5 L 544.7 447.8 L 541.0 446.9 L 541.9 448.1 L 542.4 451.0 L 544.5 452.5 L 546.3 455.3 L 548.0 456.6 L 549.2 458.8 L 551.5 460.9 L 552.1 463.0 L 554.5 465.0 L 555.6 466.7 L 556.8 468.5 L 558.8 470.8 L 560.2 472.7 L 561.4 475.1 L 564.0 476.3 L 564.7 479.0 L 566.7 480.8 L 568.7 482.1 L 570.2 484.0 L 571.5 486.3 L 574.2 488.4 L 575.8 489.7 L 577.0 491.6 L 579.7 493.7 L 580.8 495.7 L 582.8 496.9 L 586.0 498.8 L 588.0 498.8 L 590.8 497.7 L 593.4 496.1 L 594.8 495.1 L 597.1 494.0 L 600.3 492.7 L 602.1 491.7 L 604.2 490.1 L 605.9 488.6 L 608.7 488.0 L 610.9 486.3 L 612.7 484.9 L 614.1 483.0 L 616.7 481.8 L 619.3 479.7 L 620.4 478.8 L 623.6 477.8 L 625.3 475.8 L 626.6 474.0 L 629.2 472.6 L 630.9 471.0 L 633.6 469.5 L 635.1 467.7 L 635.1 467.2 L 633.3 469.1 L 630.6 470.6 L 628.6 471.8 L 626.3 473.6 L 625.0 475.4 L 622.9 476.8 L 620.1 478.4 L 618.8 479.2 L 616.1 481.0 L 613.8 482.6 L 611.8 483.7 L 610.6 485.9 L 607.7 486.6 L 605.6 488.1 L 603.4 489.0 L 601.8 491.1 L 599.7 491.8 L 596.8 493.4 L 594.6 494.7 L 593.1 495.6 L 590.4 496.9 L 587.4 496.7 L 586.0 497.3 L 583.8 495.3 L 581.6 494.8 L 580.5 492.8 L 577.9 490.7 L 577.3 488.3 L 574.9 487.7 L 573.5 484.5 L 571.4 483.0 L 570.0 481.0 L 568.2 479.6 L 566.9 477.2 L 565.8 474.9 L 564.0 473.0 L 562.1 471.1 L 561.2 468.9 L 559.2 466.6 L 558.2 464.7 L 556.3 463.7 L 554.2 461.4 L 553.2 459.6 L 551.8 456.9 L 550.3 454.9 L 549.3 453.0 L 546.7 451.0 L 545.6 448.6 L 543.8 446.7 L 543.6 445.7 L 542.8 449.5 L 544.9 451.6 L 545.8 453.5 L 547.8 455.9 L 549.8 457.1 L 551.1 459.4 L 552.2 461.0 L 553.8 463.6 L 556.2 464.9 L 558.1 467.1 L 559.9 469.2 L 560.4 471.2 L 562.6 473.1 L 565.1 475.0 L 566.7 476.9 L 567.6 479.4 L 569.4 479.9 L 571.3 482.5 L 573.1 483.6 L 575.6 486.1 L 576.8 487.6 L 579.2 489.2 L 581.5 491.6 L 584.5 492.4 L 588.7 490.7 L 589.9 487.1 L 590.6 484.7 L 591.6 482.6 L 592.0 479.6 L 592.5 476.8 L 593.5 474.8 L 594.6 471.9 L 594.1 470.0 L 594.5 467.0 L 595.8 464.3 L 596.3 461.9 L 595.4 459.6 L 596.4 457.5 L 597.2 454.3 L 596.7 451.8 L 598.3 449.7 L 598.1 447.4 L 599.0 444.8 L 599.2 441.5 L 599.4 439.7 L 599.2 437.1 L 600.7 434.7 L 600.5 431.5 L 601.1 429.0 L 600.9 426.6 L 601.6 423.9 L 602.4 421.5 L 602.5 418.9 L 602.4 417.0 L 603.1 414.6 L 603.1 411.7 L 603.2 409.4 L 603.5 406.5 L 603.5 404.4 L 603.6 401.3 L 603.7 398.9 L 604.6 396.4 L 604.8 393.9 L 605.1 391.4 L 604.7 388.1 L 605.3 386.0 L 605.7 384.0 L 605.1 381.1 L 606.7 378.4 L 605.4 376.1 L 605.6 373.0 L 606.4 370.9 L 607.1 367.8 L 606.5 365.7 L 606.9 362.7 L 607.1 360.5 L 606.8 358.5 L 607.5 355.3 L 606.6 352.4 L 606.9 350.4 L 607.8 347.8 L 606.7 345.4 L 607.5 342.8 L 607.4 339.8 L 608.2 337.2 L 607.8 335.1 L 607.8 332.2 L 608.1 329.7 L 607.6 327.7 L 607.7 324.8 L 608.6 321.7 L 607.8 319.7 L 607.6 316.9 L 606.9 314.0 L 608.2 311.9 L 607.4 308.8 L 607.0 306.9 L 606.7 304.4 L 607.1 301.9 L 607.3 299.3 L 606.5 296.6 L 605.7 293.3 L 605.3 290.7 L 605.7 288.4 L 604.8 285.9 L 603.8 282.7 L 602.8 280.3 L 599.8 278.3 L 598.2 275.1 L 595.7 273.5 L 593.2 272.1 L 590.8 271.4 L 588.3 269.6 L 586.3 268.4 L 583.4 266.8 L 581.4 265.8 L 579.4 264.9 L 577.2 263.6 L 574.2 262.4 L 572.1 261.8 L 569.9 260.4 L 567.5 259.5 L 564.6 259.2 L 562.8 257.8 L 560.0 256.8 L 557.5 255.6 L 554.7 255.2 L 552.7 253.4 L 550.7 252.7 L 548.4 251.9 L 545.8 251.7 L 543.3 249.9 L 541.2 249.9 L 538.3 249.2 L 536.2 247.6 L 534.0 247.3 L 531.4 246.2 L 529.5 244.7 L 526.4 244.7 L 524.5 243.0 L 521.3 243.6 L 519.5 242.2 L 517.1 240.8 L 514.3 240.5 L 511.5 239.4 L 509.5 239.0 L 507.5 238.2 L 504.5 237.4 L 502.4 236.1 L 499.6 236.6 L 497.5 235.1 L 494.9 234.3 L 492.3 233.5 L 489.9 233.2 L 487.7 231.8 L 485.0 231.5 L 482.5 231.3 L 479.5 230.5 L 476.9 229.5 L 473.5 230.7 L 468.9 232.2 L 467.6 235.1 L 465.5 238.7 L 464.0 241.2 L 463.8 243.9 L 463.5 246.4 L 462.3 248.8 L 462.8 252.5 L 462.1 254.7 L 462.3 257.4 L 461.5 259.6 L 461.4 262.8 L 461.8 265.6 L 461.7 268.5 L 462.5 271.2 L 463.3 273.2 L 464.3 276.1 L 464.9 278.1 L 465.9 280.6 L 466.4 283.6 L 467.0 285.6 L 467.9 288.6 L 469.5 291.0 L 469.0 293.2 L 470.9 295.6 L 471.8 298.8 L 472.8 300.6 L 474.3 303.8 L 477.9 305.2 L 482.6 305.5 L 484.6 305.4 L 487.7 304.2 L 490.0 304.1 L 492.5 302.7 L 495.4 301.7 L 497.6 302.1 L 500.5 300.6 L 502.0 299.1 L 505.6 298.6 L 507.6 296.2 L 510.1 296.4 L 512.1 294.9 L 514.2 293.4 L 516.2 291.9 L 518.9 288.8 L 520.4 286.0 L 521.2 282.2 L 520.2 278.8 L 519.4 277.1 L 519.5 273.8 L 518.0 271.9 L 517.4 268.8 L 516.9 266.8 L 515.3 263.8 L 514.5 262.2 L 513.4 259.2 L 512.5 256.8 L 512.6 254.8 L 511.2 252.6 L 510.2 250.0 L 509.1 247.7 L 508.0 245.4 L 507.9 242.3 L 506.1 240.8 L 505.3 237.6 L 504.0 235.6 L 503.6 233.1 L 502.9 230.8 L 501.4 228.7 L 500.2 226.4 L 498.7 223.6 L 498.1 221.2 L 497.6 219.2 L 496.0 216.9 L 494.7 214.8 L 493.9 212.1 L 492.8 209.5 L 492.0 207.8 L 490.6 206.0 L 488.7 203.3 L 487.6 200.5 L 486.5 198.2 L 484.9 196.8 L 481.5 195.3 L 479.3 194.1 L 477.0 193.3 L 474.6 191.9 L 472.5 190.8 L 469.8 189.6 L 466.6 189.5 L 464.5 188.4 L 462.5 188.4 L 460.1 187.7 L 457.6 186.5 L 455.0 186.0 L 452.6 186.1 L 449.7 185.3 L 447.2 184.3 L 444.5 183.8 L 442.0 183.3 L 439.7 184.4 L 436.5 183.9 L 434.7 182.5 L 431.9 182.4 L 429.4 181.8 L 426.4 181.7 L 424.9 181.3 L 421.8 180.5 L 419.9 180.5 L 417.0 180.4 L 414.3 180.5 L 412.3 179.2 L 409.7 178.7 L 406.9 179.2 L 404.4 179.8 L 401.1 179.1 L 398.7 178.7 L 396.9 180.4 L 393.7 179.6 L 391.6 180.9 L 388.4 180.2 L 386.7 181.8 L 384.0 181.8 L 381.0 182.3 L 378.8 182.9 L 375.7 183.1 L 373.9 184.4 L 371.5 185.0 L 368.6 184.4 L 365.9 185.9 L 364.1 185.8 L 360.9 186.6 L 359.1 187.2 L 356.7 187.7 L 353.8 188.2 L 351.8 188.8 L 348.8 189.7 L 346.7 190.5 L 343.9 190.2 L 341.2 190.8 Z"
+                                    fill="#c5a57a" fill-opacity="1" />
+                            </svg>
+                        </div>
+
+                        <p class="font-handwritten text-accent text-xl sm:text-2xl font-bold tracking-wide mb-3">// who
+                            am i</p>
+                        <h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                            Hi, I'm <span class="text-accent">John Doe</span>
+                        </h3>
+                        <p class="mt-5 text-base sm:text-lg text-gray-300 leading-relaxed">
+                            A passionate full-stack developer based in Istanbul, crafting digital experiences that blend
+                            creativity with cutting-edge technology.
+                        </p>
+                        <p class="mt-3 text-sm sm:text-base text-gray-400 leading-relaxed">
+                            When I'm not coding, you'll find me exploring new technologies, contributing to open-source
+                            projects, or enjoying a good cup of coffee while reading about the latest in tech.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stats Section -->
+                <div class="mt-14 pt-10 border-t border-white/10 reveal">
+                    <div class="grid grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-4">
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">50+</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Projects</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">30+</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Clients</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">5+</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Years</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">15K+</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Lines</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">10+</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Open Source</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl sm:text-4xl font-black text-accent">99%</p>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-1">Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Timeline Section -->
+        <section id="career" class="w-full bg-background-dark border-b border-slate-800 relative overflow-hidden"
+            style="z-index: 1;">
+            <div
+                class="absolute inset-0 z-0 bg-[url('https://www.heropatterns.com/patterns/texture-noise-dark.png')] opacity-[0.03] pointer-events-none">
+            </div>
+            <!-- Rotated Small Grid Pattern -->
+            <div class="absolute inset-0 z-0 opacity-[0.15] pointer-events-none"
+                style="background-image: linear-gradient(45deg, #ffffff 1px, transparent 1px), linear-gradient(135deg, #ffffff 1px, transparent 1px); background-size: 16px 16px;">
+            </div>
+
+            <!-- Career Header Band (Full Width) -->
+            <div class="w-full relative overflow-hidden border-b border-slate-800">
+                <!-- Inner bottom shade REMOVED -->
+
+                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 py-12 sm:py-16 reveal">
+                    <p class="font-handwritten text-accent text-2xl font-bold tracking-wide">// my journey</p>
+                    <h2
+                        class="mt-4 text-6xl font-black text-white sm:text-7xl md:text-8xl tracking-tighter drop-shadow-md">
+                        CAREER <br class="sm:hidden" /> TIMELINE
+                    </h2>
+                </div>
+            </div>
+
+            <div
+                class="mx-auto flex w-full max-w-5xl flex-col items-center px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 lg:pb-32 relative z-10">
+
+                <div class="relative mt-12 w-full max-w-4xl px-4 sm:px-6 lg:px-8">
+                    <!-- Center Line (Base) -->
+                    <!-- height: 100% yerine, ilk ve son item arasını kapsayacak şekilde ayarlayacağız -->
+                    <div
+                        class="absolute left-0 md:left-1/2 top-[2rem] bottom-[2rem] w-0.5 -translate-x-1/2 bg-slate-200/20 md:block hidden">
+                    </div>
+
+                    <!-- Center Line (Progress Bar) -->
+                    <div id="timeline-progress"
+                        class="absolute left-0 md:left-1/2 top-[2rem] w-0.5 -translate-x-1/2 bg-accent origin-top transition-all duration-300 ease-out md:block hidden"
+                        style="height: 0;"></div>
+
+                    <div class="flex flex-col gap-12 relative" id="timeline-items-container">
+                        <!-- Item 1 -->
+                        <div class="group relative flex items-center justify-end timeline-item" data-index="0">
+                            <div class="w-1/2 pr-12 hidden md:block">
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
+                                    <!-- Connector Line -->
+                                    <div
+                                        class="absolute top-1/2 -right-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors">
+                                    </div>
+                                    <p class="text-sm font-medium text-gray-400">2022 - Present</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Senior Full-Stack Developer
+                                    </h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Tech Solutions Inc.</p>
+                                    <p class="mt-4 text-gray-300 text-sm">Leading development of scalable web
+                                        applications using React, Node.js, and GraphQL.</p>
+                                </div>
+                            </div>
+                            <!-- Mobile View Item 1 -->
+                            <div class="w-full pl-16 md:hidden relative">
+                                <div class="absolute left-[19px] top-0 bottom-0 w-0.5 bg-slate-200/20"></div>
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm mb-8 relative">
+                                    <div class="absolute top-8 -left-[29px] w-8 h-px bg-slate-200/20"></div>
+                                    <p class="text-sm font-medium text-gray-400">2022 - Present</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Senior Full-Stack Developer
+                                    </h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Tech Solutions Inc.</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="absolute left-2 md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-background-dark border border-slate-700 group-hover:border-accent group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-hover:text-accent text-xl transition-colors">rocket_launch</span>
+                            </div>
+                            <div class="w-1/2 pl-12 hidden md:flex items-center justify-start">
+                                <span class="text-8xl font-black text-white/5 select-none font-display">NOW</span>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="group relative flex items-center timeline-item" data-index="1">
+                            <div class="w-1/2 pr-12 hidden md:flex items-center justify-end">
+                                <span class="text-8xl font-black text-white/5 select-none font-display">2020</span>
+                            </div>
+                            <div
+                                class="absolute left-2 md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-background-dark border border-slate-700 group-hover:border-accent group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-hover:text-accent text-xl transition-colors">trending_up</span>
+                            </div>
+                            <div class="w-1/2 pl-12 hidden md:block">
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-left relative">
+                                    <!-- Connector Line -->
+                                    <div
+                                        class="absolute top-1/2 -left-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors">
+                                    </div>
+                                    <p class="text-sm font-medium text-gray-400">2020 - 2022</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Mid-Level Software Engineer
+                                    </h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Digital Innovations Co.</p>
+                                    <p class="mt-4 text-gray-300 text-sm">Developed features for a large-scale SaaS
+                                        platform, collaborated with cross-functional teams.</p>
+                                </div>
+                            </div>
+                            <!-- Mobile View Item 2 -->
+                            <div class="w-full pl-16 md:hidden relative">
+                                <div class="absolute left-[19px] top-0 bottom-0 w-0.5 bg-slate-200/20"></div>
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm mb-8 relative">
+                                    <div class="absolute top-8 -left-[29px] w-8 h-px bg-slate-200/20"></div>
+                                    <p class="text-sm font-medium text-gray-400">2020 - 2022</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Mid-Level Software Engineer
+                                    </h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Digital Innovations Co.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="group relative flex items-center justify-end timeline-item" data-index="2">
+                            <div class="w-1/2 pr-12 hidden md:block">
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
+                                    <!-- Connector Line -->
+                                    <div
+                                        class="absolute top-1/2 -right-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors">
+                                    </div>
+                                    <p class="text-sm font-medium text-gray-400">2018 - 2020</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Junior Web Developer</h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Creative Startups LLC</p>
+                                    <p class="mt-4 text-gray-300 text-sm">Built responsive user interfaces using HTML,
+                                        CSS, and JavaScript. Gained experience with Git.</p>
+                                </div>
+                            </div>
+                            <!-- Mobile View Item 3 -->
+                            <div class="w-full pl-16 md:hidden relative">
+                                <div class="absolute left-[19px] top-0 bottom-0 w-0.5 bg-slate-200/20"></div>
+                                <div
+                                    class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm relative">
+                                    <div class="absolute top-8 -left-[29px] w-8 h-px bg-slate-200/20"></div>
+                                    <p class="text-sm font-medium text-gray-400">2018 - 2020</p>
+                                    <h3 class="mt-1 text-xl font-bold text-background-light">Junior Web Developer</h3>
+                                    <p class="mt-1 text-base font-medium text-accent">Creative Startups LLC</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="absolute left-2 md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-background-dark border border-slate-700 group-hover:border-accent group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
+                                <span
+                                    class="material-symbols-outlined text-slate-400 group-hover:text-accent text-xl transition-colors">code</span>
+                            </div>
+                            <div class="w-1/2 pl-12 hidden md:flex items-center justify-start">
+                                <span class="text-8xl font-black text-white/5 select-none font-display">2018</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="w-full">
+            <div class="w-full bg-[#f8f9fa] py-16 sm:py-20 relative overflow-hidden border-b border-slate-200">
+                <!-- Background Patterns (Darker patterns for light bg) -->
+                <div
+                    class="absolute inset-0 z-0 bg-[url('https://www.heropatterns.com/patterns/texture-noise.png')] opacity-[0.4] pointer-events-none mix-blend-multiply">
+                </div>
+                <div
+                    class="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:10px_10px] pointer-events-none">
+                </div>
+
+                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 reveal">
+                    <p class="font-handwritten text-accent text-2xl font-bold tracking-wide">// featured work</p>
+                    <h2
+                        class="mt-4 text-6xl font-black text-slate-900 sm:text-7xl md:text-8xl tracking-tighter drop-shadow-sm">
+                        SELECTED <br class="sm:hidden" /> PROJECTS
+                    </h2>
+                </div>
+            </div>
+            <div class="w-full bg-marble dark:bg-background-dark relative">
+                <div
+                    class="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:10px_10px]">
+                </div>
+                <div
+                    class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-24 lg:px-8">
+                    <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4">
+                        <p class="font-handwritten text-accent text-xl">// featured project</p>
+                        <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-slate-100 sm:text-4xl">E-commerce
+                            Platform API</h3>
+                        <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+                            A robust, scalable backend for a modern e-commerce platform, featuring secure
+                            authentication, product management, and an integrated payment gateway.
+                        </p>
+                        <div class="mt-8">
+                            <a class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark"
+                                href="#">
+                                <svg class="h-5 w-5" fill="none" height="16" stroke="currentColor"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                    </path>
+                                    <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                </svg>
+                                <span>View Code</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="order-1 flex flex-col justify-center lg:order-2 lg:col-span-8">
+                        <div class="project-wrapper relative group">
+                            <!-- Decorative Frame (Static, moves with tilt) -->
+                            <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.25);">
+                            </div>
+                            <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.15);">
+                            </div>
+
+                            <div class="tilt-card relative z-10 rounded-xl transition-transform duration-100 ease-out shadow-2xl shadow-slate-900/20"
+                                style="transform-style: preserve-3d;">
+                                <div class="glare absolute inset-0 z-30 rounded-xl pointer-events-none mix-blend-overlay transition-opacity duration-300"
+                                    style="opacity: 0;"></div>
+                                <div class="group/slider relative">
+                                    <!-- Sol Ok -->
+                                    <button
+                                        class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                        <span
+                                            class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_left</span>
+                                    </button>
+
+                                    <!-- Sağ Ok -->
+                                    <button
+                                        class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                        <span
+                                            class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_right</span>
+                                    </button>
+
+                                    <div class="relative overflow-hidden rounded-xl aspect-[16/9] bg-white">
+                                        <div
+                                            class="absolute inset-0 z-10 bg-black/10 transition-colors duration-300 hover:bg-transparent pointer-events-none">
+                                        </div>
+                                        <!-- Texture Overlay -->
+                                        <div
+                                            class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
+                                            <img src="assets/image_filter.png" class="w-full h-full object-cover"
+                                                alt="">
+                                        </div>
+
+                                        <!-- Slider Track -->
+                                        <div class="slider-track relative w-full h-full">
+                                            <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-100 z-10"
+                                                data-alt="E-commerce Dashboard"
+                                                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" />
+                                            <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                data-alt="Payment Terminal"
+                                                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1200&q=80" />
+                                            <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                data-alt="Analytics"
+                                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Pagination Dots (Outside) -->
+                                    <div
+                                        class="slider-dots absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 z-30">
+                                        <!-- Aktif (Pill/Kapsül) -->
+                                        <div
+                                            class="h-1.5 w-8 rounded-full bg-accent shadow-[0_0_8px_rgba(197,165,122,0.6)] transition-all duration-500 ease-out backdrop-blur-[2px]">
+                                        </div>
+                                        <!-- Pasif Noktalar -->
+                                        <div
+                                            class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                        </div>
+                                        <div
+                                            class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-marble dark:bg-background-dark relative">
+                    <div
+                        class="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:10px_10px]">
+                    </div>
+                    <div
+                        class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-24 lg:px-8">
+                        <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4">
+                            <p class="font-handwritten text-accent text-xl">// featured project</p>
+                            <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-slate-100 sm:text-4xl">Real-Time
+                                Chat Application</h3>
+                            <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+                                A full-featured chat service built with WebSockets, allowing for instant messaging, user
+                                presence indicators, and multi-user chat rooms.
+                            </p>
+                            <div class="mt-8">
+                                <a class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark"
+                                    href="#">
+                                    <svg class="h-5 w-5" fill="none" height="16" stroke="currentColor"
+                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                        </path>
+                                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                    </svg>
+                                    <span>View Code</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="order-1 flex flex-col justify-center lg:order-2 lg:col-span-8">
+                            <div class="project-wrapper relative group">
+                                <!-- Decorative Frame (Static, moves with tilt) -->
+                                <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                    style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.25);">
+                                </div>
+                                <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                    style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.15);">
+                                </div>
+
+                                <div class="tilt-card relative z-10 rounded-xl transition-transform duration-100 ease-out shadow-2xl shadow-slate-900/20"
+                                    style="transform-style: preserve-3d;">
+                                    <div class="glare absolute inset-0 z-30 rounded-xl pointer-events-none mix-blend-overlay transition-opacity duration-300"
+                                        style="opacity: 0;"></div>
+                                    <div class="group/slider relative">
+                                        <!-- Sol Ok -->
+                                        <button
+                                            class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                            <span
+                                                class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_left</span>
+                                        </button>
+
+                                        <!-- Sağ Ok -->
+                                        <button
+                                            class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                            <span
+                                                class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_right</span>
+                                        </button>
+
+                                        <div class="relative overflow-hidden rounded-xl aspect-[16/9] bg-white">
+                                            <div
+                                                class="absolute inset-0 z-10 bg-black/10 transition-colors duration-300 hover:bg-transparent pointer-events-none">
+                                            </div>
+                                            <!-- Texture Overlay -->
+                                            <div
+                                                class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
+                                                <img src="assets/image_filter.png" class="w-full h-full object-cover"
+                                                    alt="">
+                                            </div>
+
+                                            <!-- Slider Track -->
+                                            <div class="slider-track relative w-full h-full">
+                                                <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-100 z-10"
+                                                    data-alt="Chat Interface"
+                                                    src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=1200&q=80" />
+                                                <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                    data-alt="Mobile App"
+                                                    src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80" />
+                                                <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                    data-alt="Messaging"
+                                                    src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=1200&q=80" />
+                                            </div>
+                                        </div>
+
+                                        <!-- Pagination Dots (Outside) -->
+                                        <div
+                                            class="slider-dots absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 z-30">
+                                            <!-- Aktif (Pill/Kapsül) -->
+                                            <div
+                                                class="h-1.5 w-8 rounded-full bg-accent shadow-[0_0_8px_rgba(197,165,122,0.6)] transition-all duration-500 ease-out backdrop-blur-[2px]">
+                                            </div>
+                                            <!-- Pasif Noktalar -->
+                                            <div
+                                                class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                            </div>
+                                            <div
+                                                class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-marble dark:bg-background-dark relative">
+                        <div
+                            class="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:10px_10px]">
+                        </div>
+                        <div
+                            class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-24 lg:px-8">
+                            <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4">
+                                <p class="font-handwritten text-accent text-xl">// featured project</p>
+                                <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-slate-100 sm:text-4xl">Cloud
+                                    Service Deployment</h3>
+                                <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+                                    Automated CI/CD pipelines for deploying containerized applications to AWS, ensuring
+                                    high availability and seamless updates with zero downtime.
+                                </p>
+                                <div class="mt-8">
+                                    <a class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark"
+                                        href="#">
+                                        <svg class="h-5 w-5" fill="none" height="16" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                            </path>
+                                            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                                        </svg>
+                                        <span>View Code</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="order-1 flex flex-col justify-center lg:order-2 lg:col-span-8">
+                                <div class="project-wrapper relative group">
+                                    <!-- Decorative Frame (Static, moves with tilt) -->
+                                    <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                        style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.25);">
+                                    </div>
+                                    <div class="decorative-frame absolute -inset-5 border-[6px] pointer-events-none z-20"
+                                        style="transform-style: preserve-3d; border-radius: 2rem; border-color: rgba(202, 202, 202, 0.15);">
+                                    </div>
+
+                                    <div class="tilt-card relative z-10 rounded-xl transition-transform duration-100 ease-out shadow-2xl shadow-slate-900/20"
+                                        style="transform-style: preserve-3d;">
+                                        <div class="glare absolute inset-0 z-30 rounded-xl pointer-events-none mix-blend-overlay transition-opacity duration-300"
+                                            style="opacity: 0;"></div>
+                                        <div class="group/slider relative">
+                                            <!-- Sol Ok -->
+                                            <button
+                                                class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                                <span
+                                                    class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_left</span>
+                                            </button>
+
+                                            <!-- Sağ Ok -->
+                                            <button
+                                                class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                                <span
+                                                    class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_right</span>
+                                            </button>
+
+                                            <div class="relative overflow-hidden rounded-xl aspect-[16/9] bg-white">
+                                                <div
+                                                    class="absolute inset-0 z-10 bg-black/10 transition-colors duration-300 hover:bg-transparent pointer-events-none">
+                                                </div>
+                                                <!-- Texture Overlay -->
+                                                <div
+                                                    class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
+                                                    <img src="assets/image_filter.png"
+                                                        class="w-full h-full object-cover" alt="">
+                                                </div>
+
+                                                <!-- Slider Track -->
+                                                <div class="slider-track relative w-full h-full">
+                                                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-100 z-10"
+                                                        data-alt="Cloud Infrastructure"
+                                                        src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&q=80" />
+                                                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                        data-alt="Server Room"
+                                                        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80" />
+                                                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-0 z-0"
+                                                        data-alt="Network"
+                                                        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80" />
+                                                </div>
+                                            </div>
+
+                                            <!-- Pagination Dots (Outside) -->
+                                            <div
+                                                class="slider-dots absolute -bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 z-30">
+                                                <!-- Aktif (Pill/Kapsül) -->
+                                                <div
+                                                    class="h-1.5 w-8 rounded-full bg-accent shadow-[0_0_8px_rgba(197,165,122,0.6)] transition-all duration-500 ease-out backdrop-blur-[2px]">
+                                                </div>
+                                                <!-- Pasif Noktalar -->
+                                                <div
+                                                    class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                                </div>
+                                                <div
+                                                    class="h-1.5 w-1.5 rounded-full bg-slate-400/40 backdrop-blur-[2px] shadow-sm">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+        </section>
+        <!-- Contact Section -->
+        <section id="contact" class="relative bg-background-dark overflow-hidden">
+            <!-- Eski Arka Plan (Korundu) -->
+            <div
+                class="absolute inset-0 z-0 bg-[url('https://www.heropatterns.com/patterns/texture-noise-dark.png')] opacity-[0.15]">
+            </div>
+            <div
+                class="absolute inset-0 z-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_50%,rgba(0,0,0,0.5)_100%),linear-gradient(to_right,rgba(0,0,0,0.2)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.2)_1px,transparent_1px)] bg-[size:1px_100%,4px_4px,100%_4px]">
+            </div>
+
+            <!-- Phone Hand SVG -->
+            <div id="phone-hand" class="absolute pointer-events-none z-0 overflow-hidden reveal"
+                style="right: -150px; top: 150px; width: 40rem;">
+                <svg class="w-full h-full"
+                    viewBox="698.2738161858712 113.65028394777548 411.07827687952283 463.7869233914764"
+                    width="411.07827687952283" height="463.7869233914764" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="roughPaper">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise">
+                            </feTurbulence>
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"></feDisplacementMap>
+                        </filter>
+                        <filter id="sketchyEffect">
+                            <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="4" result="noise">
+                            </feTurbulence>
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5"></feDisplacementMap>
+                        </filter>
+                        <filter id="neonGlow" height="300%" width="300%" x="-75%" y="-75%">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"></feGaussianBlur>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"></feMergeNode>
+                                <feMergeNode in="SourceGraphic"></feMergeNode>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path
+                        d="M 1075.0138568071538 557.2635690538069 L 1071.4 553.6 L 1067.9 549.9 L 1064.3 546.2 L 1060.7 542.5 L 1057.1 538.8 L 1053.6 535.1 L 1050.0 531.4 L 1046.4 527.7 L 1042.8 524.0 L 1039.2 520.3 L 1035.7 516.6 L 1032.1 512.9 L 1028.5 509.2 L 1024.9 505.5 L 1021.4 501.8 L 1017.8 498.0 L 1014.2 494.3 L 1010.7 490.6 L 1007.1 486.9 L 1003.5 483.2 L 1000.0 479.5 L 996.4 475.8 L 992.9 472.0 L 989.3 468.3 L 985.7 464.6 L 982.2 460.9 L 978.6 457.2 L 975.1 453.5 L 971.5 449.7 L 967.9 446.0 L 964.4 442.3 L 960.8 438.6 L 957.3 434.8 L 953.8 431.1 L 950.4 427.2 L 947.0 423.4 L 943.6 419.5 L 940.3 415.6 L 937.0 411.6 L 933.7 407.7 L 930.4 403.7 L 927.2 399.7 L 924.0 395.7 L 920.7 391.7 L 917.6 387.6 L 914.4 383.6 L 911.3 379.5 L 908.3 375.4 L 905.3 371.1 L 902.5 366.9 L 899.6 362.6 L 896.7 358.3 L 893.9 354.0 L 891.0 349.7 L 888.2 345.4 L 885.4 341.2 L 882.5 336.9 L 879.7 332.6 L 876.8 328.3 L 873.8 324.0 L 870.2 320.2 L 866.4 316.8 L 862.7 313.7 L 862.3 309.0 L 862.8 303.4 L 858.8 300.4 L 854.0 298.4 L 849.0 296.8 L 843.9 295.9 L 838.8 295.5 L 833.6 295.2 L 828.5 294.9 L 823.4 294.6 L 818.2 294.4 L 813.1 294.1 L 807.9 294.0 L 802.6 294.3 L 797.5 296.5 L 797.8 300.3 L 802.7 302.0 L 807.6 303.5 L 812.5 305.0 L 817.5 306.5 L 822.4 308.0 L 827.3 309.4 L 832.3 310.8 L 837.2 312.2 L 842.3 313.6 L 847.5 314.1 L 853.0 312.6 L 852.4 311.2 L 847.3 311.2 L 842.2 310.9 L 837.3 309.8 L 832.4 308.2 L 827.5 306.5 L 822.7 304.8 L 817.8 303.1 L 813.0 301.4 L 808.1 299.8 L 803.2 298.1 L 798.3 296.5 L 793.3 295.0 L 788.3 293.9 L 783.1 293.5 L 778.0 293.2 L 772.8 293.0 L 767.7 292.9 L 762.5 292.8 L 757.4 292.6 L 752.3 292.4 L 747.2 291.9 L 742.1 291.0 L 737.1 290.1 L 732.0 289.0 L 727.0 288.0 L 722.4 287.0 L 720.4 283.6 L 722.7 279.5 L 727.4 278.2 L 731.8 279.5 L 734.6 282.5 L 730.2 284.8 L 725.5 286.4 L 720.8 286.4 L 718.3 283.3 L 719.9 279.3 L 724.5 277.0 L 729.1 275.3 L 734.3 275.7 L 739.4 276.0 L 744.6 276.0 L 749.7 276.1 L 754.9 276.2 L 760.0 276.2 L 765.1 276.3 L 770.3 276.4 L 775.6 276.4 L 780.6 275.1 L 785.3 273.0 L 790.0 270.9 L 794.8 269.2 L 799.1 267.3 L 799.4 269.7 L 795.6 272.2 L 790.6 271.4 L 785.5 270.4 L 780.5 269.3 L 775.8 268.2 L 772.7 264.6 L 771.5 259.8 L 771.6 255.0 L 775.1 251.5 L 778.6 248.2 L 777.9 251.2 L 775.3 255.8 L 774.4 260.9 L 775.1 266.0 L 776.2 266.9 L 775.3 261.9 L 774.6 257.1 L 777.2 253.1 L 781.1 249.8 L 785.5 247.3 L 790.2 245.3 L 794.9 243.3 L 799.6 241.4 L 803.9 240.2 L 803.9 243.6 L 799.1 245.4 L 794.3 247.1 L 789.5 248.4 L 784.4 248.3 L 779.5 247.6 L 775.8 245.3 L 774.8 240.5 L 775.4 235.8 L 779.0 232.2 L 782.8 228.7 L 786.7 225.6 L 791.3 223.3 L 796.0 221.4 L 800.8 219.5 L 805.5 217.8 L 810.1 217.0 L 808.3 220.2 L 803.6 222.1 L 798.7 223.6 L 793.9 224.9 L 788.9 224.4 L 784.0 223.4 L 780.3 221.1 L 779.6 216.2 L 781.0 211.4 L 783.7 207.4 L 788.3 205.3 L 793.1 203.4 L 797.9 201.6 L 802.7 199.9 L 807.6 198.4 L 812.6 197.1 L 817.5 196.0 L 822.5 196.2 L 827.4 197.6 L 832.4 199.1 L 837.5 200.0 L 842.6 200.3 L 847.5 201.3 L 852.1 203.5 L 856.7 205.9 L 861.2 208.2 L 866.5 210.2 L 868.2 205.8 L 863.7 203.1 L 858.9 201.2 L 853.9 199.9 L 848.4 199.1 L 844.5 202.3 L 841.1 205.6 L 836.3 206.1 L 831.8 203.7 L 827.5 200.7 L 822.5 198.9 L 817.3 199.7 L 814.2 203.7 L 813.7 209.0 L 815.3 205.1 L 817.1 200.7 L 821.6 199.3 L 826.4 201.0 L 830.9 203.4 L 835.5 206.0 L 840.6 206.7 L 845.1 203.6 L 846.1 198.6 L 846.6 193.4 L 846.3 188.2 L 845.7 183.1 L 844.9 177.9 L 843.7 172.9 L 842.4 168.0 L 841.4 163.1 L 842.2 158.1 L 843.2 153.0 L 844.4 148.1 L 846.5 143.6 L 849.5 139.4 L 852.5 135.5 L 856.5 133.3 L 860.5 134.6 L 860.6 139.8 L 860.5 144.9 L 860.3 150.0 L 860.6 154.7 L 856.8 153.8 L 856.1 148.9 L 856.3 143.9 L 858.0 139.2 L 860.1 134.8 L 860.5 139.7 L 860.5 144.9 L 860.5 150.0 L 860.5 155.2 L 860.9 160.5 L 862.8 165.3 L 865.1 169.9 L 866.7 174.7 L 867.9 179.7 L 869.1 184.7 L 870.8 189.7 L 873.6 194.0 L 876.4 198.3 L 878.4 202.9 L 880.1 207.8 L 881.8 212.6 L 883.5 217.5 L 885.2 222.4 L 886.9 227.2 L 888.7 232.1 L 890.5 236.9 L 892.3 241.7 L 894.5 246.5 L 897.2 250.8 L 900.1 255.1 L 902.9 259.4 L 905.5 263.7 L 907.3 268.4 L 908.1 273.5 L 908.5 278.6 L 908.9 283.7 L 908.9 288.7 L 907.9 293.7 L 906.6 298.7 L 905.0 303.4 L 902.4 307.9 L 899.7 312.3 L 898.7 316.8 L 902.7 313.6 L 906.6 310.2 L 910.4 306.5 L 912.7 301.8 L 914.7 297.1 L 916.6 292.3 L 918.1 287.3 L 918.9 282.4 L 921.1 278.7 L 925.2 279.7 L 928.4 283.8 L 931.6 287.8 L 935.1 291.6 L 938.7 295.3 L 942.4 298.9 L 946.0 302.6 L 949.6 306.2 L 953.3 309.8 L 956.9 313.5 L 960.6 317.1 L 964.2 320.7 L 967.7 324.5 L 971.3 328.2 L 974.9 331.9 L 978.5 335.6 L 982.3 339.0 L 986.2 342.4 L 990.1 345.8 L 994.0 349.2 L 997.9 352.5 L 1001.8 355.8 L 1005.8 359.1 L 1009.8 362.4 L 1013.7 365.7 L 1017.7 369.0 L 1021.7 372.2 L 1025.7 375.5 L 1029.6 378.8 L 1033.6 382.0 L 1037.6 385.3 L 1041.6 388.6 L 1045.6 391.8 L 1049.5 395.1 L 1053.5 398.4 L 1057.5 401.7 L 1061.4 404.9 L 1065.4 408.2 L 1069.4 411.5 L 1073.3 414.8 L 1077.3 418.1 L 1081.3 421.3 L 1085.2 424.6 L 1089.4 427.9 L 1089.4 427.4 L 1085.5 424.2 L 1081.6 420.9 L 1077.6 417.7 L 1073.6 414.4 L 1069.7 411.1 L 1065.7 407.8 L 1061.7 404.6 L 1057.8 401.3 L 1053.8 398.0 L 1049.8 394.7 L 1045.9 391.4 L 1041.9 388.1 L 1038.0 384.8 L 1034.0 381.5 L 1030.1 378.2 L 1026.1 374.9 L 1022.2 371.7 L 1018.2 368.4 L 1014.3 365.1 L 1010.3 361.8 L 1006.4 358.5 L 1002.4 355.2 L 998.5 351.8 L 994.6 348.5 L 990.7 345.1 L 986.8 341.7 L 983.0 338.3 L 979.2 334.9 L 975.6 331.2 L 972.0 327.5 L 968.5 323.8 L 964.9 320.0 L 961.3 316.4 L 957.7 312.7 L 954.0 309.1 L 950.4 305.5 L 946.7 301.9 L 943.1 298.2 L 939.4 294.6 L 935.8 290.9 L 932.3 287.2 L 929.2 283.1 L 926.0 279.1 L 921.3 277.8 L 918.0 281.8 L 917.1 287.1 L 915.7 292.0 L 913.8 296.7 L 911.8 301.5 L 909.5 306.0 L 905.9 309.5 L 902.1 312.9 L 898.1 316.0 L 900.6 312.8 L 903.2 308.4 L 905.8 303.9 L 907.5 299.0 L 908.9 294.0 L 909.9 288.9 L 909.9 283.7 L 909.5 278.5 L 909.1 273.4 L 908.3 268.3 L 906.4 263.4 L 903.7 258.9 L 900.9 254.6 L 898.1 250.3 L 895.3 245.9 L 893.2 241.3 L 891.4 236.5 L 889.6 231.7 L 887.9 226.9 L 886.2 222.0 L 884.5 217.2 L 882.8 212.3 L 881.1 207.5 L 879.3 202.6 L 877.3 197.9 L 874.5 193.5 L 871.7 189.1 L 870.1 184.4 L 868.9 179.4 L 867.7 174.4 L 866.0 169.5 L 863.7 164.8 L 861.8 160.1 L 861.5 155.1 L 861.5 150.0 L 861.5 144.9 L 861.5 139.7 L 861.1 134.7 L 857.2 138.6 L 855.4 143.5 L 855.1 148.8 L 855.8 153.9 L 860.3 155.7 L 861.3 150.1 L 861.5 144.9 L 861.6 139.8 L 861.5 134.6 L 856.9 132.4 L 852.1 134.6 L 848.7 138.8 L 845.7 143.0 L 843.5 147.7 L 842.2 152.8 L 841.2 157.8 L 840.4 163.0 L 841.4 168.2 L 842.7 173.2 L 843.9 178.2 L 844.7 183.2 L 845.3 188.3 L 845.6 193.4 L 845.1 198.5 L 844.2 203.5 L 840.1 205.9 L 835.7 205.0 L 831.4 202.5 L 826.8 200.1 L 822.0 198.4 L 816.8 199.7 L 814.4 204.7 L 812.7 208.6 L 815.1 204.0 L 818.1 200.3 L 822.6 199.9 L 827.2 201.6 L 831.3 204.6 L 835.8 207.0 L 841.2 206.6 L 845.2 203.0 L 849.0 199.9 L 853.7 200.9 L 858.6 202.2 L 863.3 204.1 L 867.7 206.7 L 865.6 209.8 L 861.7 207.3 L 857.1 205.0 L 852.5 202.6 L 847.9 200.4 L 842.8 199.3 L 837.6 199.0 L 832.6 198.1 L 827.7 196.6 L 822.7 195.2 L 817.5 195.0 L 812.4 196.1 L 807.4 197.4 L 802.4 198.9 L 797.6 200.7 L 792.8 202.5 L 788.0 204.4 L 783.3 206.5 L 780.2 210.9 L 778.6 215.9 L 779.3 221.2 L 783.4 224.3 L 788.6 225.4 L 793.8 225.9 L 799.0 224.6 L 803.9 223.0 L 808.7 221.2 L 811.0 217.5 L 805.5 216.8 L 800.5 218.6 L 795.7 220.4 L 790.9 222.4 L 786.3 224.7 L 782.2 228.0 L 778.3 231.4 L 774.7 235.1 L 773.8 240.3 L 774.8 245.5 L 779.0 248.5 L 784.3 249.3 L 789.4 249.4 L 794.6 248.1 L 799.5 246.4 L 804.3 244.6 L 804.9 240.3 L 799.5 240.4 L 794.6 242.4 L 789.8 244.3 L 785.1 246.4 L 780.6 249.0 L 776.5 252.3 L 773.7 256.5 L 774.3 262.0 L 775.2 267.1 L 776.1 265.8 L 775.4 260.7 L 776.3 256.0 L 778.8 251.7 L 779.6 248.4 L 774.5 250.7 L 770.9 254.3 L 770.5 259.7 L 771.7 264.9 L 775.0 268.9 L 780.3 270.3 L 785.3 271.4 L 790.4 272.4 L 795.5 273.2 L 799.9 270.5 L 800.1 267.3 L 794.5 268.2 L 789.6 270.0 L 784.9 272.1 L 780.2 274.1 L 775.3 275.4 L 770.3 275.4 L 765.2 275.3 L 760.0 275.2 L 754.9 275.2 L 749.7 275.1 L 744.6 275.0 L 739.4 275.0 L 734.3 274.7 L 729.2 274.3 L 724.2 276.1 L 719.5 278.4 L 717.4 282.9 L 719.9 287.0 L 725.5 287.4 L 730.5 285.8 L 735.1 283.3 L 732.6 278.9 L 727.7 277.3 L 722.5 278.6 L 719.6 283.0 L 721.5 287.4 L 726.8 288.9 L 731.8 290.0 L 736.9 291.0 L 741.9 292.0 L 747.0 292.9 L 752.2 293.4 L 757.3 293.6 L 762.5 293.8 L 767.6 293.9 L 772.8 294.0 L 777.9 294.2 L 783.1 294.5 L 788.2 294.9 L 793.1 296.0 L 798.0 297.5 L 802.9 299.1 L 807.8 300.7 L 812.6 302.4 L 817.5 304.1 L 822.3 305.8 L 827.2 307.5 L 832.1 309.1 L 837.0 310.8 L 842.0 311.9 L 847.2 312.2 L 852.4 312.2 L 852.0 312.7 L 847.3 313.1 L 842.4 312.6 L 837.5 311.3 L 832.6 309.9 L 827.6 308.4 L 822.7 307.0 L 817.7 305.5 L 812.8 304.1 L 807.9 302.5 L 803.0 301.0 L 798.1 299.4 L 798.5 296.5 L 803.0 295.2 L 807.9 295.0 L 813.0 295.1 L 818.2 295.4 L 823.3 295.6 L 828.5 295.9 L 833.6 296.2 L 838.7 296.5 L 843.8 296.9 L 848.9 297.8 L 853.7 299.4 L 858.4 301.3 L 862.2 304.2 L 861.3 308.8 L 861.7 313.8 L 865.7 317.6 L 869.6 321.0 L 873.0 324.7 L 876.0 328.9 L 878.8 333.1 L 881.7 337.4 L 884.5 341.7 L 887.4 346.0 L 890.2 350.3 L 893.0 354.6 L 895.9 358.9 L 898.8 363.1 L 901.6 367.4 L 904.5 371.7 L 907.4 375.9 L 910.4 380.1 L 913.6 384.2 L 916.8 388.3 L 920.0 392.3 L 923.2 396.3 L 926.4 400.3 L 929.7 404.3 L 933.0 408.3 L 936.2 412.2 L 939.6 416.2 L 942.9 420.1 L 946.3 424.0 L 949.7 427.9 L 953.1 431.7 L 956.7 435.4 L 960.2 439.2 L 963.8 442.9 L 967.3 446.6 L 970.9 450.3 L 974.5 454.0 L 978.0 457.7 L 981.6 461.4 L 985.2 465.1 L 988.8 468.8 L 992.3 472.5 L 995.9 476.2 L 999.5 479.9 L 1003.1 483.6 L 1006.7 487.3 L 1010.2 491.0 L 1013.8 494.7 L 1017.4 498.4 L 1021.0 502.1 L 1024.6 505.8 L 1028.2 509.5 L 1031.7 513.2 L 1035.3 516.9 L 1038.9 520.6 L 1042.5 524.3 L 1046.0 528.0 L 1049.6 531.7 L 1053.2 535.4 L 1056.8 539.1 L 1060.3 542.8 L 1063.9 546.5 L 1067.5 550.2 L 1071.1 553.9 L 1074.7 557.6 Z"
+                        fill="#c5a57a" fill-opacity="1" />
+                </svg>
+            </div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-4 pt-12 pb-16 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center mb-14 reveal">
+                    <p class="font-handwritten text-accent text-2xl font-bold tracking-wide">// say hi</p>
+                    <h2 class="mt-4 text-4xl sm:text-5xl font-black text-white tracking-tight">
+                        Let's work together.
+                    </h2>
+                    <p class="mt-4 text-[#9db2b9] text-base max-w-xl mx-auto">
+                        Have a project in mind? Feel free to reach out.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <!-- Contact Form -->
+                    <div class="reveal h-full">
+                        <div class="contact-card !p-8 h-full flex flex-col">
+                            <form action="#" class="space-y-6 flex-1 flex flex-col" method="POST">
+                                <div class="grid grid-cols-2 gap-6">
+                                    <input
+                                        class="form-input w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 placeholder:text-[#9db2b9] px-4 text-sm transition-all"
+                                        id="name" placeholder="İsim" type="text" />
+                                    <select
+                                        class="form-select w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 px-4 text-sm transition-all">
+                                        <option value="project" class="bg-[#1c2427]">Proje Teklifi</option>
+                                        <option value="collab" class="bg-[#1c2427]">İşbirliği</option>
+                                        <option value="job" class="bg-[#1c2427]">İş Fırsatı</option>
+                                        <option value="other" class="bg-[#1c2427]">Diğer</option>
+                                    </select>
+                                </div>
+                                <input
+                                    class="form-input w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 placeholder:text-[#9db2b9] px-4 text-sm transition-all"
+                                    id="email" placeholder="E-posta" type="email" />
+                                <textarea
+                                    class="form-textarea w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent placeholder:text-[#9db2b9] p-4 text-sm transition-all resize-none flex-1"
+                                    id="message" placeholder="Mesajınız..." rows="4"></textarea>
+                                <button
+                                    class="w-full cursor-pointer flex items-center justify-center gap-2 rounded-lg h-14 px-6 bg-accent text-white text-sm font-bold hover:bg-opacity-90 transition-all hover:shadow-lg hover:shadow-accent/30 mt-auto"
+                                    type="submit">
+                                    <span>Gönder</span>
+                                    <span class="material-symbols-outlined text-base">send</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info + Availability -->
+                    <div class="reveal h-full flex flex-col gap-6 relative z-10">
+                        <!-- Direct Contact -->
+                        <div class="contact-card !p-8">
+                            <div class="space-y-6">
+                                <a href="mailto:hello@developer.com" class="flex items-center gap-4 group">
+                                    <div class="contact-icon-box">
+                                        <span class="material-symbols-outlined text-accent text-2xl">mail</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#9db2b9]">E-posta</p>
+                                        <p class="text-white font-medium group-hover:text-accent transition-colors">
+                                            hello@developer.com</p>
+                                    </div>
+                                </a>
+                                <a href="tel:+905551234567" class="flex items-center gap-4 group">
+                                    <div class="contact-icon-box">
+                                        <span class="material-symbols-outlined text-accent text-2xl">phone</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#9db2b9]">Telefon</p>
+                                        <p class="text-white font-medium group-hover:text-accent transition-colors">+90
+                                            555 123 45 67</p>
+                                    </div>
+                                </a>
+                                <div class="flex items-center gap-4">
+                                    <div class="contact-icon-box">
+                                        <span class="material-symbols-outlined text-accent text-2xl">location_on</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-[#9db2b9]">Konum</p>
+                                        <p class="text-white font-medium">İstanbul, Türkiye</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Availability -->
+                        <div class="availability-badge !p-8 flex-1 flex items-center">
+                            <div class="flex items-center gap-4">
+                                <span class="relative flex h-4 w-4">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500"></span>
+                                </span>
+                                <div>
+                                    <span class="text-green-400 font-medium">Müsaitim</span>
+                                    <p class="text-[#9db2b9] text-sm">Yeni projeler ve fırsatlar için iletişime
+                                        geçebilirsiniz.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-[#080c10] border-t border-slate-800 relative z-50">
+            <div class="w-full px-8 sm:px-12 lg:px-16 py-3">
+                <div class="relative flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <!-- Brand -->
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="text-xl font-bold text-accent">JD<span class="text-white">.</span></a>
+                        <span class="text-gray-500 text-sm hidden sm:block">|</span>
+                        <p class="text-gray-500 text-sm hidden sm:block">Full-stack developer in Istanbul</p>
+                    </div>
+
+                    <!-- Music Player (Centered) -->
+                    <div
+                        class="sm:absolute sm:left-1/2 sm:-translate-x-1/2 flex items-center gap-2 cursor-default py-2 select-none">
+                        <!-- Change Song Button (Left - Independent) -->
+                        <button id="change-song-btn"
+                            class="w-8 h-8 rounded-full bg-transparent flex items-center justify-center text-slate-500 hover:text-accent transition-all duration-700 ease-in-out hover:rotate-180 focus:outline-none focus:ring-0 border-none outline-none origin-center"
+                            title="Change Song">
+                            <span class="material-symbols-outlined text-[22px] leading-none">sync</span>
+                        </button>
+
+                        <!-- Play Group (Right - Combined Text & Play) -->
+                        <div id="player-controls" class="flex items-center gap-2 group cursor-pointer">
+                            <span id="song-title"
+                                class="text-slate-400 text-sm font-medium tracking-wide group-hover:text-slate-200 transition-all duration-500 opacity-100">Devils
+                                Never Cry</span>
+
+                            <button id="play-song-btn"
+                                class="w-8 h-8 rounded-full bg-transparent flex items-center justify-center text-[#9db2b9] group-hover:text-accent group-hover:scale-110 transition-all duration-300 focus:outline-none focus:ring-0 border-none outline-none pointer-events-none"
+                                title="Play/Pause">
+                                <span id="play-icon"
+                                    class="material-symbols-outlined text-[22px] leading-none">play_circle</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-5">
+                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
+                                <path
+                                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                                </path>
+                                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                            </svg>
+                        </a>
+                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect height="12" width="4" x="2" y="9"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path
+                                    d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Local Music Player Logic
+            const songs = [
+                {
+                    title: "Devils Never Cry",
+                    path: "assets/sound/devils_never_crys.mp3"
+                },
+                {
+                    title: "The Windmills Of Your Mind",
+                    path: "assets/sound/The_Windmills_Of_Your_Mind.mp3"
+                }
+            ];
+
+            let currentSongIndex = 0;
+            let audio = new Audio(songs[currentSongIndex].path);
+            audio.volume = 0.5;
+
+            let isPlaying = false;
+            const playBtn = document.getElementById('play-song-btn');
+            const playIcon = document.getElementById('play-icon');
+            const changeBtn = document.getElementById('change-song-btn');
+            const playerControls = document.getElementById('player-controls');
+            const songTitle = document.getElementById('song-title');
+            // Create wrapper if it doesn't exist (handling potential previous existence)
+            let titleWrapper = document.getElementById('title-wrapper');
+            if (!titleWrapper && songTitle) {
+                // Wrap existing title for the first time
+                titleWrapper = document.createElement('div');
+                titleWrapper.id = 'title-wrapper';
+                titleWrapper.className = 'overflow-hidden whitespace-nowrap transition-[width] duration-700 ease-in-out will-change-[width]';
+                // Move title inside
+                songTitle.parentNode.insertBefore(titleWrapper, songTitle);
+                titleWrapper.appendChild(songTitle);
+
+                // Set initial width to auto equivalent
+                titleWrapper.style.width = 'auto';
+            }
+
+            // Handle track ending
+            audio.addEventListener('ended', () => {
+                isPlaying = false;
+                updatePlayIcon();
+            });
+
+            function updatePlayIcon() {
+                if (isPlaying) {
+                    playIcon.textContent = 'pause_circle';
+                    playBtn.classList.add('text-accent');
+                    playBtn.classList.remove('text-[#9db2b9]');
+                } else {
+                    playIcon.textContent = 'play_circle';
+                    playBtn.classList.remove('text-accent');
+                    playBtn.classList.add('text-[#9db2b9]');
+                }
+            }
+
+            function togglePlay() {
+                if (isPlaying) {
+                    audio.pause();
+                    isPlaying = false;
+                    updatePlayIcon();
+                } else {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        updatePlayIcon();
+                    }).catch(err => {
+                        console.error("Audio playback failed:", err);
+                    });
+                }
+            }
+
+            // Matrix Decoding Effect
+            function scrambleText(element, targetText, duration) {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*';
+                const steps = 30; // Number of scramble updates
+                const interval = duration / steps;
+                let step = 0;
+
+                // Clear any previous interval if stored (optional optimization)
+                if (element.dataset.interval) clearInterval(element.dataset.interval);
+
+                const originalText = element.textContent;
+                const length = targetText.length;
+
+                const timer = setInterval(() => {
+                    step++;
+                    const progress = step / steps;
+                    const revealCount = Math.floor(progress * length);
+
+                    let result = '';
+                    // Revealed part
+                    result += targetText.substring(0, revealCount);
+
+                    // Scrambled part
+                    for (let i = revealCount; i < length; i++) {
+                        result += chars[Math.floor(Math.random() * chars.length)];
+                    }
+
+                    element.textContent = result;
+
+                    // Optional: Color Flicker effect like Matrix (greenish)
+                    if (step < steps) {
+                        element.style.color = '#c5a57a'; // Matrix/Accent color flicker
+                    } else {
+                        element.style.removeProperty('color'); // Revert to CSS class colors
+                    }
+
+                    if (step >= steps) {
+                        clearInterval(timer);
+                        element.textContent = targetText; // Ensure final text is exact
+                    }
+                }, interval);
+
+                element.dataset.interval = timer;
+            }
+
+            function switchSong() {
+                // Stop current
+                audio.pause();
+                isPlaying = false;
+                updatePlayIcon();
+
+                // 1. Measure Current Width
+                const oldWidth = titleWrapper.offsetWidth;
+                titleWrapper.style.width = oldWidth + 'px';
+
+                // Update index & Setup New Song
+                currentSongIndex = (currentSongIndex + 1) % songs.length;
+                const newTitle = songs[currentSongIndex].title;
+
+                audio = new Audio(songs[currentSongIndex].path);
+                audio.volume = 0.5;
+                audio.addEventListener('ended', () => {
+                    isPlaying = false;
+                    updatePlayIcon();
+                });
+
+                // 2. Measure Target Width (Invisible Calculation)
+                const tempSpan = document.createElement('span');
+                tempSpan.className = songTitle.className; // Copy classes
+                tempSpan.style.position = 'absolute';
+                tempSpan.style.visibility = 'hidden';
+                tempSpan.style.height = 'auto';
+                tempSpan.style.width = 'auto';
+                tempSpan.style.whiteSpace = 'nowrap';
+                tempSpan.textContent = newTitle;
+                document.body.appendChild(tempSpan);
+                const newWidth = tempSpan.offsetWidth;
+                document.body.removeChild(tempSpan);
+
+                // 3. Animate Width
+                // Force reflow
+                titleWrapper.offsetWidth;
+                titleWrapper.style.width = newWidth + 'px';
+
+                // 4. Start Text Scramble Animation
+                scrambleText(songTitle, newTitle, 700);
+
+                // 5. Cleanup Width (set to auto after transition)
+                setTimeout(() => {
+                    titleWrapper.style.width = 'auto';
+                }, 750); // Slightly longer than duration
+            }
+
+            // Click listener on the whole group (text + button)
+            if (playerControls) {
+                playerControls.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    togglePlay();
+                });
+            }
+
+            // Change button logic
+            if (changeBtn) {
+                changeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Don't trigger play toggle if nested (though it's outside)
+
+                    // Rotation animation
+                    changeBtn.classList.add('rotate-180');
+                    setTimeout(() => changeBtn.classList.remove('rotate-180'), 700);
+
+                    // Logic to change song
+                    switchSong();
+                });
+            }
+        </script>
+
+    </div>
+
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ses Dosyası
+            const scribbleAudio = new Audio('assets/hand_drawn.mp3');
+            scribbleAudio.volume = 0.5;
+            let audioTimeout;
+            let audioUnlocked = false;
+
+            // Sesi aktifleştirme (Unlock) fonksiyonu
+            const unlockAudio = () => {
+                if (audioUnlocked) return;
+
+                scribbleAudio.play().then(() => {
+                    scribbleAudio.pause();
+                    scribbleAudio.currentTime = 0;
+                    audioUnlocked = true;
+                    // Event listenerları temizle
+                    document.removeEventListener('click', unlockAudio);
+                    document.removeEventListener('scroll', unlockAudio);
+                    document.removeEventListener('wheel', unlockAudio);
+                    document.removeEventListener('touchstart', unlockAudio);
+                }).catch((e) => {
+                    // Henüz izin verilmediyse sessizce geç
+                });
+            };
+
+            // Scroll veya tıklandığında sesi açmaya çalış
+            document.addEventListener('scroll', unlockAudio, { once: true });
+            document.addEventListener('wheel', unlockAudio, { once: true });
+            document.addEventListener('click', unlockAudio, { once: true });
+            document.addEventListener('touchstart', unlockAudio, { once: true });
+
+            function playScribbleSound() {
+                if (!audioUnlocked) return;
+
+                clearTimeout(audioTimeout);
+                scribbleAudio.pause();
+                scribbleAudio.currentTime = 0;
+
+                scribbleAudio.play().catch(() => { });
+
+                audioTimeout = setTimeout(() => {
+                    scribbleAudio.pause();
+                    scribbleAudio.currentTime = 0;
+                }, 600); // Animasyon süresi (0.6s)
+            }
+
+            // Global Scribble Elementini Oluştur
+            const scribbleSVG = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            scribbleSVG.setAttribute('fill', 'none');
+            // Body'ye ekleneceği için absolute positioning ve yüksek z-index
+            scribbleSVG.style.cssText = `
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+            filter: blur(1px);
+            mix-blend-mode: normal;
+            overflow: visible;
+        `;
+
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute('stroke', '#c5a57a');
+            path.setAttribute('stroke-width', '9');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            path.style.opacity = '0.8';
+
+            scribbleSVG.appendChild(path);
+            document.body.appendChild(scribbleSVG);
+
+            const wrappers = document.querySelectorAll('.project-wrapper');
+            let activeWrapper = null;
+            let isAnimating = false; // Animasyon kilidi
+
+            function updateScribble(wrapper) {
+                if (!wrapper || wrapper === activeWrapper || isAnimating) return;
+
+                // Eğer daha önce aktif bir wrapper varsa, önce onu sildir
+                if (activeWrapper) {
+                    isAnimating = true;
+
+                    // Tersten silme animasyonu
+                    path.style.transition = 'stroke-dashoffset 0.4s ease-in';
+                    path.style.strokeDashoffset = path.getTotalLength(); // Geri sar
+                    scribbleSVG.style.opacity = '0'; // Aynı zamanda opacity ile de kaybolsun
+
+                    // Silinme bitince yeni pozisyona geç
+                    setTimeout(() => {
+                        activeWrapper = wrapper;
+                        drawNewScribble(wrapper);
+                        isAnimating = false;
+                    }, 400); // Transition süresiyle aynı
+                } else {
+                    // İlk açılışta direkt çiz
+                    activeWrapper = wrapper;
+                    drawNewScribble(wrapper);
+                }
+            }
+
+            function drawNewScribble(wrapper) {
+                const bounds = wrapper.getBoundingClientRect();
+
+                // Scribble'ı konumlandır
+                const padding = 60;
+                const width = bounds.width + (padding * 2);
+                const height = bounds.height + (padding * 2);
+
+                scribbleSVG.style.width = `${width}px`;
+                scribbleSVG.style.height = `${height}px`;
+                scribbleSVG.style.left = `${bounds.left + window.scrollX - padding}px`;
+                scribbleSVG.style.top = `${bounds.top + window.scrollY - padding}px`;
+
+                scribbleSVG.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+                // --- DÜZENLİ ZİKZAK ALGORİTMASI ---
+                const steps = 39;
+                const amp = 81;
+                const randomness = 0.75;
+
+                let d = `M 0 0`;
+
+                for (let i = 1; i <= steps; i++) {
+                    const t = i / steps;
+                    const bx = t * width;
+                    const by = t * height;
+                    const len = Math.sqrt(width * width + height * height);
+                    const ux = width / len;
+                    const uy = height / len;
+                    const px = -uy;
+                    const py = ux;
+                    const dir = (i % 2 === 0) ? 1 : -1;
+                    const noise = Math.sin(i * 123.456);
+                    const factor = 1 + (noise * randomness);
+                    const safeFactor = Math.max(0.1, factor);
+                    const currentAmp = (i === steps) ? 0 : amp * safeFactor;
+                    const pointX = bx + (px * currentAmp * dir);
+                    const pointY = by + (py * currentAmp * dir);
+                    d += ` L ${pointX} ${pointY}`;
+                }
+
+                path.setAttribute('d', d);
+
+                const newLength = path.getTotalLength();
+
+                // 1. Önce animasyonu durdur ve çizgiyi tamamen gizle (geri sar)
+                path.style.transition = 'none';
+                path.style.strokeDasharray = newLength;
+                path.style.strokeDashoffset = newLength; // Tamamen dolu offset = Görünmez çizgi
+
+                // 2. SVG konteynerini görünür yap
+                scribbleSVG.style.opacity = '1';
+
+                // Force reflow
+                path.getBoundingClientRect();
+
+                // 3. Animasyonu başlat: Çizgiyi çiz (offset -> 0)
+                setTimeout(() => {
+                    path.style.transition = 'stroke-dashoffset 0.8s ease-out';
+                    path.style.strokeDashoffset = '0';
+                }, 50);
+
+                playScribbleSound();
+            }
+
+            function checkActiveProject() {
+                const viewportCenter = window.innerHeight / 2;
+                let closestWrapper = null;
+                let minDistance = Infinity;
+
+                wrappers.forEach(wrapper => {
+                    const rect = wrapper.getBoundingClientRect();
+                    const wrapperCenter = rect.top + (rect.height / 2);
+                    const distance = Math.abs(viewportCenter - wrapperCenter);
+
+                    // Eğer proje ekranın ortasına yakınsa (örn: +- 300px)
+                    if (distance < minDistance && distance < 400) {
+                        minDistance = distance;
+                        closestWrapper = wrapper;
+                    }
+                });
+
+                if (closestWrapper) {
+                    updateScribble(closestWrapper);
+                }
+            }
+
+            // Kariyer zaman çizgisi ilerleme çubuğu
+            const timelineProgressEl = document.getElementById('timeline-progress');
+            const timelineBaseLineEl = document.querySelector('.absolute.left-0.md\\:left-1\\/2.top-\\[2rem\\].bottom-\\[2rem\\]'); // Base line seçimi
+            const timelineItems = document.querySelectorAll('.timeline-item');
+
+            function updateTimelineProgress() {
+                if (!timelineProgressEl || timelineItems.length === 0) return;
+
+                const viewportCenter = window.scrollY + (window.innerHeight * 0.6);
+                let activeIndex = -1;
+
+                // 1. Aktif olan son item'ı bul
+                timelineItems.forEach((item, index) => {
+                    const rect = item.getBoundingClientRect();
+                    const itemCenter = rect.top + window.scrollY + (rect.height / 2);
+
+                    if (viewportCenter >= itemCenter) {
+                        activeIndex = index;
+                    }
+                });
+
+                // 2. Base Line (Gri Çizgi) Konumlandırma
+                // İlk ve son item'ın tam merkezine hizala
+                const firstItem = timelineItems[0];
+                const lastItem = timelineItems[timelineItems.length - 1];
+
+                // Bu hesaplamalar container'a göre relative olmalı
+                const containerRect = timelineItems[0].parentElement.getBoundingClientRect();
+                const containerTop = containerRect.top + window.scrollY;
+
+                // İlk item merkezi (Container'a göre)
+                const firstRect = firstItem.getBoundingClientRect();
+                const firstCenterRel = (firstRect.top + window.scrollY - containerTop) + (firstRect.height / 2);
+
+                // Son item merkezi (Container'a göre)
+                const lastRect = lastItem.getBoundingClientRect();
+                const lastCenterRel = (lastRect.top + window.scrollY - containerTop) + (lastRect.height / 2);
+
+                if (timelineBaseLineEl) {
+                    timelineBaseLineEl.style.top = `${firstCenterRel}px`;
+                    timelineBaseLineEl.style.height = `${lastCenterRel - firstCenterRel}px`;
+                    timelineBaseLineEl.style.bottom = 'auto'; // Bottom override
+                }
+
+                // 3. Progress Bar (Renkli Çizgi) Güncelleme
+                // Sadece aktif index'e kadar tam dol
+                if (activeIndex >= 0) {
+                    // Aktif olan item'a kadar olan mesafe
+                    const activeItem = timelineItems[activeIndex];
+                    const activeRect = activeItem.getBoundingClientRect();
+                    const activeCenterRel = (activeRect.top + window.scrollY - containerTop) + (activeRect.height / 2);
+
+                    // Başlangıçtan aktif item'a kadar
+                    const progressHeight = Math.max(0, activeCenterRel - firstCenterRel);
+
+                    timelineProgressEl.style.top = `${firstCenterRel}px`;
+                    timelineProgressEl.style.height = `${progressHeight}px`;
+                } else {
+                    timelineProgressEl.style.height = '0px';
+                }
+
+                // 4. Noktaları Aktif Yapma
+                timelineItems.forEach((item, index) => {
+                    const dot = item.querySelector('.absolute.z-10');
+                    const icon = item.querySelector('.material-symbols-outlined');
+
+                    if (index <= activeIndex) {
+                        // Aktif
+                        if (dot) {
+                            dot.classList.remove('border-slate-700', 'bg-background-dark');
+                            dot.classList.add('border-accent', 'bg-accent', 'scale-110');
+                        }
+                        if (icon) {
+                            icon.classList.remove('text-slate-400', 'group-hover:text-accent');
+                            icon.classList.add('text-white');
+                        }
+                    } else {
+                        // Pasif
+                        if (dot) {
+                            dot.classList.add('border-slate-700', 'bg-background-dark');
+                            dot.classList.remove('border-accent', 'bg-accent', 'scale-110');
+                        }
+                        if (icon) {
+                            icon.classList.add('text-slate-400', 'group-hover:text-accent');
+                            icon.classList.remove('text-white');
+                        }
+                    }
+                });
+            }
+
+            // Scroll ve Resize eventlerinde kontrol et
+            window.addEventListener('scroll', () => {
+                requestAnimationFrame(checkActiveProject);
+                requestAnimationFrame(updateTimelineProgress);
+            });
+            window.addEventListener('resize', () => {
+                requestAnimationFrame(checkActiveProject);
+                requestAnimationFrame(updateTimelineProgress);
+            });
+
+            // İlk yüklemede kontrol et
+            checkActiveProject();
+            updateTimelineProgress();
+
+            wrappers.forEach(wrapper => {
+                const card = wrapper.querySelector('.tilt-card');
+                let bounds;
+
+                function rotateToMouse(e) {
+                    const mouseX = e.clientX;
+                    const mouseY = e.clientY;
+                    const leftX = mouseX - bounds.x;
+                    const topY = mouseY - bounds.y;
+                    const center = {
+                        x: leftX - bounds.width / 2,
+                        y: topY - bounds.height / 2
+                    }
+                    const distance = Math.sqrt(center.x ** 2 + center.y ** 2);
+
+                    const transformValue = `
+                    perspective(1000px)
+                    scale3d(1.02, 1.02, 1.02)
+                    rotate3d(
+                        ${center.y / 100},
+                        ${-center.x / 100},
+                        0,
+                        ${Math.log(distance) * 2}deg
+                    )
+                `;
+
+                    card.style.transform = transformValue;
+
+                    // Apply same transform to decorative frames
+                    const frames = wrapper.querySelectorAll('.decorative-frame');
+                    frames.forEach(frame => {
+                        frame.style.transform = transformValue;
+                    });
+
+                    const glare = card.querySelector('.glare');
+                    if (glare) {
+                        glare.style.opacity = '1';
+                        glare.style.background = `radial-gradient(circle at ${leftX}px ${topY}px, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%)`;
+                    }
+
+                    card.style.boxShadow = `
+                    ${-center.x / 10}px 
+                    ${center.y / 10 + 20}px 
+                    30px 
+                    rgba(0,0,0,0.2)
+                `;
+                }
+
+                wrapper.addEventListener('mouseenter', (e) => {
+                    bounds = wrapper.getBoundingClientRect();
+
+                    card.style.transition = 'transform 0.1s ease-out, box-shadow 0.1s ease-out';
+
+                    // Set transition for decorative frames
+                    const frames = wrapper.querySelectorAll('.decorative-frame');
+                    frames.forEach(frame => {
+                        frame.style.transition = 'transform 0.1s ease-out';
+                    });
+
+                    const glare = card.querySelector('.glare');
+                    if (glare) glare.style.transition = 'opacity 0.3s ease-out';
+                });
+
+                // ... (Diğer Event Listenerlar Aynı Kalacak) ...
+
+                wrapper.addEventListener('mousemove', (e) => {
+                    rotateToMouse(e);
+                });
+
+                wrapper.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform 0.7s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.7s ease-out';
+                    card.style.transform = 'perspective(1000px) scale3d(1, 1, 1) rotate3d(0, 0, 0, 0deg)';
+                    card.style.boxShadow = '';
+
+                    // Reset decorative frames
+                    const frames = wrapper.querySelectorAll('.decorative-frame');
+                    frames.forEach(frame => {
+                        frame.style.transition = 'transform 0.7s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
+                        frame.style.transform = 'perspective(1000px) scale3d(1, 1, 1) rotate3d(0, 0, 0, 0deg)';
+                    });
+
+                    const glare = card.querySelector('.glare');
+                    if (glare) {
+                        glare.style.transition = 'opacity 0.7s ease-out';
+                        glare.style.opacity = '0';
+                    }
+                });
+            });
+
+            // --- SLIDER JS with Cinematic Cross-Fade & Blur ---
+            const sliders = document.querySelectorAll('.group\\/slider');
+            sliders.forEach(sliderGroup => {
+                const track = sliderGroup.querySelector('.slider-track');
+                const texture = sliderGroup.querySelector('.slider-texture'); // Filtre katmanı
+                const images = track.querySelectorAll('img');
+                const prevBtn = sliderGroup.querySelector('.slider-prev');
+                const nextBtn = sliderGroup.querySelector('.slider-next');
+                const dots = sliderGroup.querySelectorAll('.slider-dots > div');
+
+                let currentIndex = 0;
+                let isAnimating = false;
+                const slideCount = images.length;
+
+                // Initial Setup
+                if (texture) {
+                    texture.style.transition = 'opacity 0.6s ease, filter 0.6s ease';
+                }
+
+                images.forEach((img, index) => {
+                    // Base styles for transition
+                    img.style.transition = 'opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    if (index === 0) {
+                        img.style.opacity = '1';
+                        img.style.zIndex = '2';
+                        img.style.transform = 'scale(1)';
+                    } else {
+                        img.style.opacity = '0';
+                        img.style.zIndex = '1';
+                        img.style.transform = 'scale(1.15)';
+                    }
+                });
+
+                function updateSlider() {
+                    if (isAnimating) return;
+                    isAnimating = true;
+
+                    // 1. Blur Effect Start (Container Level + Texture)
+                    track.classList.remove('blur-out');
+                    track.classList.add('blur-in');
+                    if (texture) {
+                        texture.style.transition = 'opacity 0.2s ease, filter 0.6s ease'; // HIZLI YOK OLMA
+                        texture.classList.remove('blur-out');
+                        texture.classList.add('blur-in');
+                        texture.style.opacity = '0.05';
+                    }
+
+                    // 2. Image Transition (Cross-Fade + Zoom)
+                    images.forEach((img, index) => {
+                        if (index === currentIndex) {
+                            // Incoming Image: Fade In + Scale Down
+                            img.style.zIndex = '2'; // Bring to front
+                            img.style.opacity = '1';
+                            img.style.transform = 'scale(1)';
+                        } else {
+                            // Outgoing Image: Fade Out + Scale Up slightly
+                            img.style.zIndex = '1'; // Send to back
+                            img.style.opacity = '0';
+                            img.style.transform = 'scale(1.15)';
+                        }
+                    });
+
+                    // 3. Remove Blur
+                    setTimeout(() => {
+                        track.classList.remove('blur-in');
+                        track.classList.add('blur-out');
+                        if (texture) {
+                            texture.style.transition = 'opacity 0.8s ease, filter 0.6s ease'; // YAVAŞ GERİ GELME
+                            texture.classList.remove('blur-in');
+                            texture.classList.add('blur-out');
+                            texture.style.opacity = '0.2';
+                        }
+                    }, 600); // Blur effect starts fading out halfway through image transition
+
+                    // 4. Unlock Animation
+                    setTimeout(() => {
+                        track.classList.remove('blur-out');
+                        if (texture) texture.classList.remove('blur-out');
+                        isAnimating = false;
+                    }, 1200); // Wait for full transition
+
+                    // Dots Update
+                    dots.forEach((dot, index) => {
+                        if (index === currentIndex) {
+                            dot.className = 'h-1.5 w-8 rounded-full bg-accent shadow-[0_0_12px_rgba(197,165,122,0.7)] transition-all duration-500';
+                        } else {
+                            dot.className = 'h-1.5 w-1.5 rounded-full bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer transition-all duration-500';
+                        }
+                    });
+                }
+
+                function nextSlide() {
+                    if (isAnimating) return;
+                    currentIndex = (currentIndex + 1) % slideCount;
+                    updateSlider();
+                }
+
+                function prevSlide() {
+                    if (isAnimating) return;
+                    currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                    updateSlider();
+                }
+
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    nextSlide();
+                });
+
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    prevSlide();
+                });
+
+                // Dot tıklama
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (isAnimating || currentIndex === index) return;
+                        currentIndex = index;
+                        updateSlider();
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
