@@ -5,7 +5,13 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Selected Projects</title>
+
+    <!-- TailwindCSS CDN -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Configuration (must load after CDN) -->
+    <script src="assets/js/tailwind.config.js"></script>
+
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -14,52 +20,12 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         rel="stylesheet" />
+
     <!-- Custom CSS -->
     <link href="assets/css/styles.css" rel="stylesheet" />
-    <style type="text/tailwindcss">.material-symbols-outlined {
-    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
-    }
-.font-handwritten {
-    font-family: "Caveat", cursive
-    }
-.bg-marble {
-    background-color: #fff;
-    background-size: cover;
-    background-position: center
-    }
-.dark .bg-dark-texture-grid {
-    background-color: #101922;
-    background-size: 40px 40px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
-    }</style>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#137fec",
-                        "background-light": "#f6f7f8",
-                        "background-dark": "#101922",
-                        "accent": "#c5a57a",
-                    },
-                    fontFamily: {
-                        "display": ["Space Grotesk", "sans-serif"],
-                        "handwritten": ["Caveat", "cursive"],
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.5rem",
-                        "lg": "1rem",
-                        "xl": "1.5rem",
-                        "full": "9999px"
-                    },
-                },
-            },
-        }
-    </script>
 </head>
 
-<body class="font-display bg-background-light dark:bg-background-dark">
+<body class="font-display bg-background-light dark:bg-background-dark" style="background-color: rgb(12, 20, 25);">
 
     <!-- Navigation -->
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
@@ -126,7 +92,7 @@
             <div class="absolute top-1/2 right-1/4 w-16 h-16 bg-accent/5 rotate-45 pointer-events-none"></div>
 
             <div
-                class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 min-h-screen flex flex-col justify-center py-6">
+                class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8 lg:px-12 min-h-screen flex flex-col justify-center pt-4 pb-6">
 
                 <!-- Main Content -->
                 <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16 reveal">
@@ -241,7 +207,7 @@
             <div class="w-full relative overflow-hidden border-b border-slate-800">
                 <!-- Inner bottom shade REMOVED -->
 
-                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 py-12 sm:py-16 reveal">
+                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 py-12 sm:py-16">
                     <p class="font-handwritten text-accent text-2xl font-bold tracking-wide">// my journey</p>
                     <h2
                         class="mt-4 text-6xl font-black text-white sm:text-7xl md:text-8xl tracking-tighter drop-shadow-md">
@@ -267,7 +233,7 @@
 
                     <div class="flex flex-col gap-12 relative" id="timeline-items-container">
                         <!-- Item 1 -->
-                        <div class="group relative flex items-center justify-end timeline-item" data-index="0">
+                        <div class="group relative flex items-center justify-end timeline-item reveal" data-index="0">
                             <div class="w-1/2 pr-12 hidden md:block">
                                 <div
                                     class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
@@ -307,7 +273,7 @@
                         </div>
 
                         <!-- Item 2 -->
-                        <div class="group relative flex items-center timeline-item" data-index="1">
+                        <div class="group relative flex items-center timeline-item reveal" data-index="1">
                             <div class="w-1/2 pr-12 hidden md:flex items-center justify-end">
                                 <span class="text-8xl font-black text-white/5 select-none font-display">2020</span>
                             </div>
@@ -346,7 +312,7 @@
                         </div>
 
                         <!-- Item 3 -->
-                        <div class="group relative flex items-center justify-end timeline-item" data-index="2">
+                        <div class="group relative flex items-center justify-end timeline-item reveal" data-index="2">
                             <div class="w-1/2 pr-12 hidden md:block">
                                 <div
                                     class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
@@ -397,7 +363,7 @@
                     class="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:10px_10px] pointer-events-none">
                 </div>
 
-                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8 reveal">
+                <div class="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
                     <p class="font-handwritten text-accent text-2xl font-bold tracking-wide">// featured work</p>
                     <h2
                         class="mt-4 text-6xl font-black text-slate-900 sm:text-7xl md:text-8xl tracking-tighter drop-shadow-sm">
@@ -470,7 +436,7 @@
                                         <!-- Texture Overlay -->
                                         <div
                                             class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
-                                            <img src="assets/image_filter.png" class="w-full h-full object-cover"
+                                            <img src="assets/image/image_filter.png" class="w-full h-full object-cover"
                                                 alt="">
                                         </div>
 
@@ -573,8 +539,8 @@
                                             <!-- Texture Overlay -->
                                             <div
                                                 class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
-                                                <img src="assets/image_filter.png" class="w-full h-full object-cover"
-                                                    alt="">
+                                                <img src="assets/image/image_filter.png"
+                                                    class="w-full h-full object-cover" alt="">
                                             </div>
 
                                             <!-- Slider Track -->
@@ -676,7 +642,7 @@
                                                 <!-- Texture Overlay -->
                                                 <div
                                                     class="slider-texture absolute inset-0 z-[15] pointer-events-none opacity-20 mix-blend-overlay">
-                                                    <img src="assets/image_filter.png"
+                                                    <img src="assets/image/image_filter.png"
                                                         class="w-full h-full object-cover" alt="">
                                                 </div>
 
@@ -929,704 +895,16 @@
             </div>
         </footer>
 
-        <script>
-            // Local Music Player Logic
-            const songs = [
-                {
-                    title: "Devils Never Cry",
-                    path: "assets/sound/devils_never_crys.mp3"
-                },
-                {
-                    title: "The Windmills Of Your Mind",
-                    path: "assets/sound/The_Windmills_Of_Your_Mind.mp3"
-                }
-            ];
-
-            let currentSongIndex = 0;
-            let audio = new Audio(songs[currentSongIndex].path);
-            audio.volume = 0.5;
-
-            let isPlaying = false;
-            const playBtn = document.getElementById('play-song-btn');
-            const playIcon = document.getElementById('play-icon');
-            const changeBtn = document.getElementById('change-song-btn');
-            const playerControls = document.getElementById('player-controls');
-            const songTitle = document.getElementById('song-title');
-            // Create wrapper if it doesn't exist (handling potential previous existence)
-            let titleWrapper = document.getElementById('title-wrapper');
-            if (!titleWrapper && songTitle) {
-                // Wrap existing title for the first time
-                titleWrapper = document.createElement('div');
-                titleWrapper.id = 'title-wrapper';
-                titleWrapper.className = 'overflow-hidden whitespace-nowrap transition-[width] duration-700 ease-in-out will-change-[width]';
-                // Move title inside
-                songTitle.parentNode.insertBefore(titleWrapper, songTitle);
-                titleWrapper.appendChild(songTitle);
-
-                // Set initial width to auto equivalent
-                titleWrapper.style.width = 'auto';
-            }
-
-            // Handle track ending
-            audio.addEventListener('ended', () => {
-                isPlaying = false;
-                updatePlayIcon();
-            });
-
-            function updatePlayIcon() {
-                if (isPlaying) {
-                    playIcon.textContent = 'pause_circle';
-                    playBtn.classList.add('text-accent');
-                    playBtn.classList.remove('text-[#9db2b9]');
-                } else {
-                    playIcon.textContent = 'play_circle';
-                    playBtn.classList.remove('text-accent');
-                    playBtn.classList.add('text-[#9db2b9]');
-                }
-            }
-
-            function togglePlay() {
-                if (isPlaying) {
-                    audio.pause();
-                    isPlaying = false;
-                    updatePlayIcon();
-                } else {
-                    audio.play().then(() => {
-                        isPlaying = true;
-                        updatePlayIcon();
-                    }).catch(err => {
-                        console.error("Audio playback failed:", err);
-                    });
-                }
-            }
-
-            // Matrix Decoding Effect
-            function scrambleText(element, targetText, duration) {
-                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*';
-                const steps = 30; // Number of scramble updates
-                const interval = duration / steps;
-                let step = 0;
-
-                // Clear any previous interval if stored (optional optimization)
-                if (element.dataset.interval) clearInterval(element.dataset.interval);
-
-                const originalText = element.textContent;
-                const length = targetText.length;
-
-                const timer = setInterval(() => {
-                    step++;
-                    const progress = step / steps;
-                    const revealCount = Math.floor(progress * length);
-
-                    let result = '';
-                    // Revealed part
-                    result += targetText.substring(0, revealCount);
-
-                    // Scrambled part
-                    for (let i = revealCount; i < length; i++) {
-                        result += chars[Math.floor(Math.random() * chars.length)];
-                    }
-
-                    element.textContent = result;
-
-                    // Optional: Color Flicker effect like Matrix (greenish)
-                    if (step < steps) {
-                        element.style.color = '#c5a57a'; // Matrix/Accent color flicker
-                    } else {
-                        element.style.removeProperty('color'); // Revert to CSS class colors
-                    }
-
-                    if (step >= steps) {
-                        clearInterval(timer);
-                        element.textContent = targetText; // Ensure final text is exact
-                    }
-                }, interval);
-
-                element.dataset.interval = timer;
-            }
-
-            function switchSong() {
-                // Stop current
-                audio.pause();
-                isPlaying = false;
-                updatePlayIcon();
-
-                // 1. Measure Current Width
-                const oldWidth = titleWrapper.offsetWidth;
-                titleWrapper.style.width = oldWidth + 'px';
-
-                // Update index & Setup New Song
-                currentSongIndex = (currentSongIndex + 1) % songs.length;
-                const newTitle = songs[currentSongIndex].title;
-
-                audio = new Audio(songs[currentSongIndex].path);
-                audio.volume = 0.5;
-                audio.addEventListener('ended', () => {
-                    isPlaying = false;
-                    updatePlayIcon();
-                });
-
-                // 2. Measure Target Width (Invisible Calculation)
-                const tempSpan = document.createElement('span');
-                tempSpan.className = songTitle.className; // Copy classes
-                tempSpan.style.position = 'absolute';
-                tempSpan.style.visibility = 'hidden';
-                tempSpan.style.height = 'auto';
-                tempSpan.style.width = 'auto';
-                tempSpan.style.whiteSpace = 'nowrap';
-                tempSpan.textContent = newTitle;
-                document.body.appendChild(tempSpan);
-                const newWidth = tempSpan.offsetWidth;
-                document.body.removeChild(tempSpan);
-
-                // 3. Animate Width
-                // Force reflow
-                titleWrapper.offsetWidth;
-                titleWrapper.style.width = newWidth + 'px';
-
-                // 4. Start Text Scramble Animation
-                scrambleText(songTitle, newTitle, 700);
-
-                // 5. Cleanup Width (set to auto after transition)
-                setTimeout(() => {
-                    titleWrapper.style.width = 'auto';
-                }, 750); // Slightly longer than duration
-            }
-
-            // Click listener on the whole group (text + button)
-            if (playerControls) {
-                playerControls.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    togglePlay();
-                });
-            }
-
-            // Change button logic
-            if (changeBtn) {
-                changeBtn.addEventListener('click', (e) => {
-                    e.stopPropagation(); // Don't trigger play toggle if nested (though it's outside)
-
-                    // Rotation animation
-                    changeBtn.classList.add('rotate-180');
-                    setTimeout(() => changeBtn.classList.remove('rotate-180'), 700);
-
-                    // Logic to change song
-                    switchSong();
-                });
-            }
-        </script>
-
     </div>
 
-    <!-- Custom JS -->
+    <!-- JavaScript Modules -->
     <script src="assets/js/main.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Ses Dosyası
-            const scribbleAudio = new Audio('assets/hand_drawn.mp3');
-            scribbleAudio.volume = 0.5;
-            let audioTimeout;
-            let audioUnlocked = false;
-
-            // Sesi aktifleştirme (Unlock) fonksiyonu
-            const unlockAudio = () => {
-                if (audioUnlocked) return;
-
-                scribbleAudio.play().then(() => {
-                    scribbleAudio.pause();
-                    scribbleAudio.currentTime = 0;
-                    audioUnlocked = true;
-                    // Event listenerları temizle
-                    document.removeEventListener('click', unlockAudio);
-                    document.removeEventListener('scroll', unlockAudio);
-                    document.removeEventListener('wheel', unlockAudio);
-                    document.removeEventListener('touchstart', unlockAudio);
-                }).catch((e) => {
-                    // Henüz izin verilmediyse sessizce geç
-                });
-            };
-
-            // Scroll veya tıklandığında sesi açmaya çalış
-            document.addEventListener('scroll', unlockAudio, { once: true });
-            document.addEventListener('wheel', unlockAudio, { once: true });
-            document.addEventListener('click', unlockAudio, { once: true });
-            document.addEventListener('touchstart', unlockAudio, { once: true });
-
-            function playScribbleSound() {
-                if (!audioUnlocked) return;
-
-                clearTimeout(audioTimeout);
-                scribbleAudio.pause();
-                scribbleAudio.currentTime = 0;
-
-                scribbleAudio.play().catch(() => { });
-
-                audioTimeout = setTimeout(() => {
-                    scribbleAudio.pause();
-                    scribbleAudio.currentTime = 0;
-                }, 600); // Animasyon süresi (0.6s)
-            }
-
-            // Global Scribble Elementini Oluştur
-            const scribbleSVG = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            scribbleSVG.setAttribute('fill', 'none');
-            // Body'ye ekleneceği için absolute positioning ve yüksek z-index
-            scribbleSVG.style.cssText = `
-            position: absolute;
-            pointer-events: none;
-            z-index: 5;
-            opacity: 0;
-            transition: opacity 0.3s ease-out;
-            filter: blur(1px);
-            mix-blend-mode: normal;
-            overflow: visible;
-        `;
-
-            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-            path.setAttribute('stroke', '#c5a57a');
-            path.setAttribute('stroke-width', '9');
-            path.setAttribute('stroke-linecap', 'round');
-            path.setAttribute('stroke-linejoin', 'round');
-            path.style.opacity = '0.8';
-
-            scribbleSVG.appendChild(path);
-            document.body.appendChild(scribbleSVG);
-
-            const wrappers = document.querySelectorAll('.project-wrapper');
-            let activeWrapper = null;
-            let isAnimating = false; // Animasyon kilidi
-
-            function updateScribble(wrapper) {
-                if (!wrapper || wrapper === activeWrapper || isAnimating) return;
-
-                // Eğer daha önce aktif bir wrapper varsa, önce onu sildir
-                if (activeWrapper) {
-                    isAnimating = true;
-
-                    // Tersten silme animasyonu
-                    path.style.transition = 'stroke-dashoffset 0.4s ease-in';
-                    path.style.strokeDashoffset = path.getTotalLength(); // Geri sar
-                    scribbleSVG.style.opacity = '0'; // Aynı zamanda opacity ile de kaybolsun
-
-                    // Silinme bitince yeni pozisyona geç
-                    setTimeout(() => {
-                        activeWrapper = wrapper;
-                        drawNewScribble(wrapper);
-                        isAnimating = false;
-                    }, 400); // Transition süresiyle aynı
-                } else {
-                    // İlk açılışta direkt çiz
-                    activeWrapper = wrapper;
-                    drawNewScribble(wrapper);
-                }
-            }
-
-            function drawNewScribble(wrapper) {
-                const bounds = wrapper.getBoundingClientRect();
-
-                // Scribble'ı konumlandır
-                const padding = 60;
-                const width = bounds.width + (padding * 2);
-                const height = bounds.height + (padding * 2);
-
-                scribbleSVG.style.width = `${width}px`;
-                scribbleSVG.style.height = `${height}px`;
-                scribbleSVG.style.left = `${bounds.left + window.scrollX - padding}px`;
-                scribbleSVG.style.top = `${bounds.top + window.scrollY - padding}px`;
-
-                scribbleSVG.setAttribute('viewBox', `0 0 ${width} ${height}`);
-
-                // --- DÜZENLİ ZİKZAK ALGORİTMASI ---
-                const steps = 39;
-                const amp = 81;
-                const randomness = 0.75;
-
-                let d = `M 0 0`;
-
-                for (let i = 1; i <= steps; i++) {
-                    const t = i / steps;
-                    const bx = t * width;
-                    const by = t * height;
-                    const len = Math.sqrt(width * width + height * height);
-                    const ux = width / len;
-                    const uy = height / len;
-                    const px = -uy;
-                    const py = ux;
-                    const dir = (i % 2 === 0) ? 1 : -1;
-                    const noise = Math.sin(i * 123.456);
-                    const factor = 1 + (noise * randomness);
-                    const safeFactor = Math.max(0.1, factor);
-                    const currentAmp = (i === steps) ? 0 : amp * safeFactor;
-                    const pointX = bx + (px * currentAmp * dir);
-                    const pointY = by + (py * currentAmp * dir);
-                    d += ` L ${pointX} ${pointY}`;
-                }
-
-                path.setAttribute('d', d);
-
-                const newLength = path.getTotalLength();
-
-                // 1. Önce animasyonu durdur ve çizgiyi tamamen gizle (geri sar)
-                path.style.transition = 'none';
-                path.style.strokeDasharray = newLength;
-                path.style.strokeDashoffset = newLength; // Tamamen dolu offset = Görünmez çizgi
-
-                // 2. SVG konteynerini görünür yap
-                scribbleSVG.style.opacity = '1';
-
-                // Force reflow
-                path.getBoundingClientRect();
-
-                // 3. Animasyonu başlat: Çizgiyi çiz (offset -> 0)
-                setTimeout(() => {
-                    path.style.transition = 'stroke-dashoffset 0.8s ease-out';
-                    path.style.strokeDashoffset = '0';
-                }, 50);
-
-                playScribbleSound();
-            }
-
-            function checkActiveProject() {
-                const viewportCenter = window.innerHeight / 2;
-                let closestWrapper = null;
-                let minDistance = Infinity;
-
-                wrappers.forEach(wrapper => {
-                    const rect = wrapper.getBoundingClientRect();
-                    const wrapperCenter = rect.top + (rect.height / 2);
-                    const distance = Math.abs(viewportCenter - wrapperCenter);
-
-                    // Eğer proje ekranın ortasına yakınsa (örn: +- 300px)
-                    if (distance < minDistance && distance < 400) {
-                        minDistance = distance;
-                        closestWrapper = wrapper;
-                    }
-                });
-
-                if (closestWrapper) {
-                    updateScribble(closestWrapper);
-                }
-            }
-
-            // Kariyer zaman çizgisi ilerleme çubuğu
-            const timelineProgressEl = document.getElementById('timeline-progress');
-            const timelineBaseLineEl = document.querySelector('.absolute.left-0.md\\:left-1\\/2.top-\\[2rem\\].bottom-\\[2rem\\]'); // Base line seçimi
-            const timelineItems = document.querySelectorAll('.timeline-item');
-
-            function updateTimelineProgress() {
-                if (!timelineProgressEl || timelineItems.length === 0) return;
-
-                const viewportCenter = window.scrollY + (window.innerHeight * 0.6);
-                let activeIndex = -1;
-
-                // 1. Aktif olan son item'ı bul
-                timelineItems.forEach((item, index) => {
-                    const rect = item.getBoundingClientRect();
-                    const itemCenter = rect.top + window.scrollY + (rect.height / 2);
-
-                    if (viewportCenter >= itemCenter) {
-                        activeIndex = index;
-                    }
-                });
-
-                // 2. Base Line (Gri Çizgi) Konumlandırma
-                // İlk ve son item'ın tam merkezine hizala
-                const firstItem = timelineItems[0];
-                const lastItem = timelineItems[timelineItems.length - 1];
-
-                // Bu hesaplamalar container'a göre relative olmalı
-                const containerRect = timelineItems[0].parentElement.getBoundingClientRect();
-                const containerTop = containerRect.top + window.scrollY;
-
-                // İlk item merkezi (Container'a göre)
-                const firstRect = firstItem.getBoundingClientRect();
-                const firstCenterRel = (firstRect.top + window.scrollY - containerTop) + (firstRect.height / 2);
-
-                // Son item merkezi (Container'a göre)
-                const lastRect = lastItem.getBoundingClientRect();
-                const lastCenterRel = (lastRect.top + window.scrollY - containerTop) + (lastRect.height / 2);
-
-                if (timelineBaseLineEl) {
-                    timelineBaseLineEl.style.top = `${firstCenterRel}px`;
-                    timelineBaseLineEl.style.height = `${lastCenterRel - firstCenterRel}px`;
-                    timelineBaseLineEl.style.bottom = 'auto'; // Bottom override
-                }
-
-                // 3. Progress Bar (Renkli Çizgi) Güncelleme
-                // Sadece aktif index'e kadar tam dol
-                if (activeIndex >= 0) {
-                    // Aktif olan item'a kadar olan mesafe
-                    const activeItem = timelineItems[activeIndex];
-                    const activeRect = activeItem.getBoundingClientRect();
-                    const activeCenterRel = (activeRect.top + window.scrollY - containerTop) + (activeRect.height / 2);
-
-                    // Başlangıçtan aktif item'a kadar
-                    const progressHeight = Math.max(0, activeCenterRel - firstCenterRel);
-
-                    timelineProgressEl.style.top = `${firstCenterRel}px`;
-                    timelineProgressEl.style.height = `${progressHeight}px`;
-                } else {
-                    timelineProgressEl.style.height = '0px';
-                }
-
-                // 4. Noktaları Aktif Yapma
-                timelineItems.forEach((item, index) => {
-                    const dot = item.querySelector('.absolute.z-10');
-                    const icon = item.querySelector('.material-symbols-outlined');
-
-                    if (index <= activeIndex) {
-                        // Aktif
-                        if (dot) {
-                            dot.classList.remove('border-slate-700', 'bg-background-dark');
-                            dot.classList.add('border-accent', 'bg-accent', 'scale-110');
-                        }
-                        if (icon) {
-                            icon.classList.remove('text-slate-400', 'group-hover:text-accent');
-                            icon.classList.add('text-white');
-                        }
-                    } else {
-                        // Pasif
-                        if (dot) {
-                            dot.classList.add('border-slate-700', 'bg-background-dark');
-                            dot.classList.remove('border-accent', 'bg-accent', 'scale-110');
-                        }
-                        if (icon) {
-                            icon.classList.add('text-slate-400', 'group-hover:text-accent');
-                            icon.classList.remove('text-white');
-                        }
-                    }
-                });
-            }
-
-            // Scroll ve Resize eventlerinde kontrol et
-            window.addEventListener('scroll', () => {
-                requestAnimationFrame(checkActiveProject);
-                requestAnimationFrame(updateTimelineProgress);
-            });
-            window.addEventListener('resize', () => {
-                requestAnimationFrame(checkActiveProject);
-                requestAnimationFrame(updateTimelineProgress);
-            });
-
-            // İlk yüklemede kontrol et
-            checkActiveProject();
-            updateTimelineProgress();
-
-            wrappers.forEach(wrapper => {
-                const card = wrapper.querySelector('.tilt-card');
-                let bounds;
-
-                function rotateToMouse(e) {
-                    const mouseX = e.clientX;
-                    const mouseY = e.clientY;
-                    const leftX = mouseX - bounds.x;
-                    const topY = mouseY - bounds.y;
-                    const center = {
-                        x: leftX - bounds.width / 2,
-                        y: topY - bounds.height / 2
-                    }
-                    const distance = Math.sqrt(center.x ** 2 + center.y ** 2);
-
-                    const transformValue = `
-                    perspective(1000px)
-                    scale3d(1.02, 1.02, 1.02)
-                    rotate3d(
-                        ${center.y / 100},
-                        ${-center.x / 100},
-                        0,
-                        ${Math.log(distance) * 2}deg
-                    )
-                `;
-
-                    card.style.transform = transformValue;
-
-                    // Apply same transform to decorative frames
-                    const frames = wrapper.querySelectorAll('.decorative-frame');
-                    frames.forEach(frame => {
-                        frame.style.transform = transformValue;
-                    });
-
-                    const glare = card.querySelector('.glare');
-                    if (glare) {
-                        glare.style.opacity = '1';
-                        glare.style.background = `radial-gradient(circle at ${leftX}px ${topY}px, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%)`;
-                    }
-
-                    card.style.boxShadow = `
-                    ${-center.x / 10}px 
-                    ${center.y / 10 + 20}px 
-                    30px 
-                    rgba(0,0,0,0.2)
-                `;
-                }
-
-                wrapper.addEventListener('mouseenter', (e) => {
-                    bounds = wrapper.getBoundingClientRect();
-
-                    card.style.transition = 'transform 0.1s ease-out, box-shadow 0.1s ease-out';
-
-                    // Set transition for decorative frames
-                    const frames = wrapper.querySelectorAll('.decorative-frame');
-                    frames.forEach(frame => {
-                        frame.style.transition = 'transform 0.1s ease-out';
-                    });
-
-                    const glare = card.querySelector('.glare');
-                    if (glare) glare.style.transition = 'opacity 0.3s ease-out';
-                });
-
-                // ... (Diğer Event Listenerlar Aynı Kalacak) ...
-
-                wrapper.addEventListener('mousemove', (e) => {
-                    rotateToMouse(e);
-                });
-
-                wrapper.addEventListener('mouseleave', () => {
-                    card.style.transition = 'transform 0.7s cubic-bezier(0.03, 0.98, 0.52, 0.99), box-shadow 0.7s ease-out';
-                    card.style.transform = 'perspective(1000px) scale3d(1, 1, 1) rotate3d(0, 0, 0, 0deg)';
-                    card.style.boxShadow = '';
-
-                    // Reset decorative frames
-                    const frames = wrapper.querySelectorAll('.decorative-frame');
-                    frames.forEach(frame => {
-                        frame.style.transition = 'transform 0.7s cubic-bezier(0.03, 0.98, 0.52, 0.99)';
-                        frame.style.transform = 'perspective(1000px) scale3d(1, 1, 1) rotate3d(0, 0, 0, 0deg)';
-                    });
-
-                    const glare = card.querySelector('.glare');
-                    if (glare) {
-                        glare.style.transition = 'opacity 0.7s ease-out';
-                        glare.style.opacity = '0';
-                    }
-                });
-            });
-
-            // --- SLIDER JS with Cinematic Cross-Fade & Blur ---
-            const sliders = document.querySelectorAll('.group\\/slider');
-            sliders.forEach(sliderGroup => {
-                const track = sliderGroup.querySelector('.slider-track');
-                const texture = sliderGroup.querySelector('.slider-texture'); // Filtre katmanı
-                const images = track.querySelectorAll('img');
-                const prevBtn = sliderGroup.querySelector('.slider-prev');
-                const nextBtn = sliderGroup.querySelector('.slider-next');
-                const dots = sliderGroup.querySelectorAll('.slider-dots > div');
-
-                let currentIndex = 0;
-                let isAnimating = false;
-                const slideCount = images.length;
-
-                // Initial Setup
-                if (texture) {
-                    texture.style.transition = 'opacity 0.6s ease, filter 0.6s ease';
-                }
-
-                images.forEach((img, index) => {
-                    // Base styles for transition
-                    img.style.transition = 'opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s cubic-bezier(0.4, 0, 0.2, 1)';
-                    if (index === 0) {
-                        img.style.opacity = '1';
-                        img.style.zIndex = '2';
-                        img.style.transform = 'scale(1)';
-                    } else {
-                        img.style.opacity = '0';
-                        img.style.zIndex = '1';
-                        img.style.transform = 'scale(1.15)';
-                    }
-                });
-
-                function updateSlider() {
-                    if (isAnimating) return;
-                    isAnimating = true;
-
-                    // 1. Blur Effect Start (Container Level + Texture)
-                    track.classList.remove('blur-out');
-                    track.classList.add('blur-in');
-                    if (texture) {
-                        texture.style.transition = 'opacity 0.2s ease, filter 0.6s ease'; // HIZLI YOK OLMA
-                        texture.classList.remove('blur-out');
-                        texture.classList.add('blur-in');
-                        texture.style.opacity = '0.05';
-                    }
-
-                    // 2. Image Transition (Cross-Fade + Zoom)
-                    images.forEach((img, index) => {
-                        if (index === currentIndex) {
-                            // Incoming Image: Fade In + Scale Down
-                            img.style.zIndex = '2'; // Bring to front
-                            img.style.opacity = '1';
-                            img.style.transform = 'scale(1)';
-                        } else {
-                            // Outgoing Image: Fade Out + Scale Up slightly
-                            img.style.zIndex = '1'; // Send to back
-                            img.style.opacity = '0';
-                            img.style.transform = 'scale(1.15)';
-                        }
-                    });
-
-                    // 3. Remove Blur
-                    setTimeout(() => {
-                        track.classList.remove('blur-in');
-                        track.classList.add('blur-out');
-                        if (texture) {
-                            texture.style.transition = 'opacity 0.8s ease, filter 0.6s ease'; // YAVAŞ GERİ GELME
-                            texture.classList.remove('blur-in');
-                            texture.classList.add('blur-out');
-                            texture.style.opacity = '0.2';
-                        }
-                    }, 600); // Blur effect starts fading out halfway through image transition
-
-                    // 4. Unlock Animation
-                    setTimeout(() => {
-                        track.classList.remove('blur-out');
-                        if (texture) texture.classList.remove('blur-out');
-                        isAnimating = false;
-                    }, 1200); // Wait for full transition
-
-                    // Dots Update
-                    dots.forEach((dot, index) => {
-                        if (index === currentIndex) {
-                            dot.className = 'h-1.5 w-8 rounded-full bg-accent shadow-[0_0_12px_rgba(197,165,122,0.7)] transition-all duration-500';
-                        } else {
-                            dot.className = 'h-1.5 w-1.5 rounded-full bg-slate-400/40 hover:bg-slate-400/60 cursor-pointer transition-all duration-500';
-                        }
-                    });
-                }
-
-                function nextSlide() {
-                    if (isAnimating) return;
-                    currentIndex = (currentIndex + 1) % slideCount;
-                    updateSlider();
-                }
-
-                function prevSlide() {
-                    if (isAnimating) return;
-                    currentIndex = (currentIndex - 1 + slideCount) % slideCount;
-                    updateSlider();
-                }
-
-                nextBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    nextSlide();
-                });
-
-                prevBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    prevSlide();
-                });
-
-                // Dot tıklama
-                dots.forEach((dot, index) => {
-                    dot.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        if (isAnimating || currentIndex === index) return;
-                        currentIndex = index;
-                        updateSlider();
-                    });
-                });
-            });
-
-        });
-    </script>
+    <script src="assets/js/music-player.js"></script>
+    <script src="assets/js/scribble-animation.js"></script>
+    <script src="assets/js/timeline.js"></script>
+    <script src="assets/js/tilt-effect.js"></script>
+    <script src="assets/js/slider.js"></script>
+    <script src="assets/js/app.js"></script>
 </body>
 
 </html>

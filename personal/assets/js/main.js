@@ -1,143 +1,210 @@
 /**
  * Portfolio - Main JavaScript
- * Orijinal fonksiyonlar + yeni özellikler
+ * Temel sayfa fonksiyonları
+ * 
+ * @author Portfolio Developer
+ * @version 2.0.0
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-    
-    // ========================================
+(function () {
+    'use strict';
+
+    // ==========================================
     // SCROLL PROGRESS BAR
-    // ========================================
-    const scrollProgress = document.createElement('div');
-    scrollProgress.className = 'scroll-progress';
-    document.body.appendChild(scrollProgress);
+    // ==========================================
+    const ScrollProgress = {
+        element: null,
 
-    function updateScrollProgress() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        scrollProgress.style.width = `${scrollPercent}%`;
-    }
+        init: function () {
+            this.element = document.createElement('div');
+            this.element.className = 'scroll-progress';
+            document.body.appendChild(this.element);
+        },
 
-    // ========================================
+        update: function () {
+            if (!this.element) return;
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            this.element.style.width = `${scrollPercent}%`;
+        }
+    };
+
+    // ==========================================
     // BACK TO TOP BUTTON
-    // ========================================
-    const backToTop = document.createElement('button');
-    backToTop.className = 'back-to-top';
-    backToTop.innerHTML = '<span class="material-symbols-outlined">keyboard_arrow_up</span>';
-    backToTop.setAttribute('aria-label', 'Yukarı çık');
-    document.body.appendChild(backToTop);
+    // ==========================================
+    const BackToTop = {
+        element: null,
+        threshold: 500,
 
-    function updateBackToTop() {
-        if (window.scrollY > 500) {
-            backToTop.classList.add('visible');
-        } else {
-            backToTop.classList.remove('visible');
+        init: function () {
+            this.element = document.createElement('button');
+            this.element.className = 'back-to-top';
+            this.element.innerHTML = '<span class="material-symbols-outlined">keyboard_arrow_up</span>';
+            this.element.setAttribute('aria-label', 'Yukarı çık');
+            document.body.appendChild(this.element);
+
+            this.element.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        },
+
+        update: function () {
+            if (!this.element) return;
+            if (window.scrollY > this.threshold) {
+                this.element.classList.add('visible');
+            } else {
+                this.element.classList.remove('visible');
+            }
         }
-    }
+    };
 
-    backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // ========================================
+    // ==========================================
     // NAVIGATION
-    // ========================================
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
-    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-    const navbar = document.getElementById('navbar');
+    // ==========================================
+    const Navigation = {
+        navbar: null,
+        mobileMenu: null,
+        mobileMenuBtn: null,
+        mobileMenuClose: null,
+        mobileMenuOverlay: null,
+        lastScroll: 0,
 
-    if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-            mobileMenuOverlay?.classList.remove('hidden');
+        init: function () {
+            this.navbar = document.getElementById('navbar');
+            this.mobileMenu = document.getElementById('mobile-menu');
+            this.mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            this.mobileMenuClose = document.getElementById('mobile-menu-close');
+            this.mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+            this.bindEvents();
+        },
+
+        bindEvents: function () {
+            if (this.mobileMenuBtn && this.mobileMenu) {
+                this.mobileMenuBtn.addEventListener('click', () => this.openMenu());
+                this.mobileMenuClose?.addEventListener('click', () => this.closeMenu());
+                this.mobileMenuOverlay?.addEventListener('click', () => this.closeMenu());
+            }
+        },
+
+        openMenu: function () {
+            this.mobileMenu?.classList.add('open');
+            this.mobileMenuOverlay?.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
-        });
+        },
 
-        const closeMenu = () => {
-            mobileMenu.classList.remove('open');
-            mobileMenuOverlay?.classList.add('hidden');
+        closeMenu: function () {
+            this.mobileMenu?.classList.remove('open');
+            this.mobileMenuOverlay?.classList.add('hidden');
             document.body.style.overflow = '';
-        };
+        },
 
-        mobileMenuClose?.addEventListener('click', closeMenu);
-        mobileMenuOverlay?.addEventListener('click', closeMenu);
-    }
+        update: function () {
+            if (!this.navbar) return;
+            const currentScroll = window.scrollY;
 
-    // Navbar scroll effect - Liquid Glass
-    let lastScroll = 0;
-    function updateNavbar() {
-        if (!navbar) return;
-        const currentScroll = window.scrollY;
-        
-        if (currentScroll > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+            // Scroll efekti
+            if (currentScroll > 50) {
+                this.navbar.classList.add('scrolled');
+            } else {
+                this.navbar.classList.remove('scrolled');
+            }
+
+            // Gizle/Göster
+            if (currentScroll > this.lastScroll && currentScroll > 500) {
+                this.navbar.style.transform = 'translateY(-100%)';
+            } else {
+                this.navbar.style.transform = 'translateY(0)';
+            }
+
+            this.lastScroll = currentScroll;
         }
+    };
 
-        if (currentScroll > lastScroll && currentScroll > 500) {
-            navbar.style.transform = 'translateY(-100%)';
-        } else {
-            navbar.style.transform = 'translateY(0)';
-        }
-        lastScroll = currentScroll;
-    }
-
-    // ========================================
+    // ==========================================
     // REVEAL ON SCROLL
-    // ========================================
-    const revealElements = document.querySelectorAll('.reveal');
-    
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    // ==========================================
+    const RevealOnScroll = {
+        elements: [],
+        observer: null,
 
-    revealElements.forEach(el => revealObserver.observe(el));
+        init: function () {
+            this.elements = document.querySelectorAll('.reveal');
 
-    // ========================================
-    // SMOOTH SCROLL FOR ANCHOR LINKS
-    // ========================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            const target = document.querySelector(targetId);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
+            this.observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
 
-    // ========================================
+            this.elements.forEach(el => this.observer.observe(el));
+        }
+    };
+
+    // ==========================================
+    // SMOOTH SCROLL
+    // ==========================================
+    const SmoothScroll = {
+        init: function () {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+    };
+
+    // ==========================================
     // YEAR IN FOOTER
-    // ========================================
-    const yearSpan = document.getElementById('current-year');
-    if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-    }
+    // ==========================================
+    const FooterYear = {
+        init: function () {
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+        }
+    };
 
-    // ========================================
-    // SCROLL EVENT LISTENER (Combined)
-    // ========================================
-    window.addEventListener('scroll', () => {
-        requestAnimationFrame(() => {
-            updateScrollProgress();
-            updateBackToTop();
-            updateNavbar();
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+        // Modülleri başlat
+        ScrollProgress.init();
+        BackToTop.init();
+        Navigation.init();
+        RevealOnScroll.init();
+        SmoothScroll.init();
+        FooterYear.init();
+
+        // Scroll event listener
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(() => {
+                ScrollProgress.update();
+                BackToTop.update();
+                Navigation.update();
+            });
         });
+
+        // İlk güncellemeler
+        ScrollProgress.update();
+        BackToTop.update();
+
+        console.log('📄 Main.js loaded');
     });
 
-    // Initial calls
-    updateScrollProgress();
-    updateBackToTop();
-
-    console.log('✨ Portfolio loaded successfully!');
-});
+})();
