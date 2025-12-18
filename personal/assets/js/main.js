@@ -130,7 +130,7 @@
         observer: null,
 
         init: function () {
-            this.elements = document.querySelectorAll('.reveal');
+            this.elements = document.querySelectorAll('.reveal, .reveal-rotate, .reveal-left');
 
             this.observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {

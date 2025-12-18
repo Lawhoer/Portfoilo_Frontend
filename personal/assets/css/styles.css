@@ -150,6 +150,33 @@ html {
     transform: translateY(0);
 }
 
+/* Rotate Animation (Profile Image) */
+.reveal-rotate {
+    opacity: 0;
+    transform: rotateZ(-15deg);
+    transform-origin: -1rem calc(100% + 22rem);
+    /* Anchored to the outer decorative border corner */
+    transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy & Smooth */
+}
+
+.reveal-rotate.active {
+    opacity: 1;
+    transform: rotateZ(0deg);
+}
+
+/* Slide from Left Animation (Text) */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 #phone-hand.reveal {
     opacity: 0;
     transform: rotate(0deg) translateY(40px);
