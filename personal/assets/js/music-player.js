@@ -155,6 +155,9 @@ const MusicPlayer = (function () {
             clearInterval(parseInt(element.dataset.interval));
         }
 
+        // Önceki animasyondan kalan inline style varsa temizle
+        element.style.removeProperty('color');
+
         const length = targetText.length;
 
         const timer = setInterval(() => {
@@ -162,23 +165,19 @@ const MusicPlayer = (function () {
             const progress = step / steps;
             const revealCount = Math.floor(progress * length);
 
-            let result = '';
-
-            // Açıklanan kısım
-            result += targetText.substring(0, revealCount);
+            let revealed = targetText.substring(0, revealCount);
+            let scrambled = '';
 
             // Karıştırılan kısım
             for (let i = revealCount; i < length; i++) {
-                result += chars[Math.floor(Math.random() * chars.length)];
+                scrambled += chars[Math.floor(Math.random() * chars.length)];
             }
 
-            element.textContent = result;
-
-            // Renk efekti
-            if (step < steps) {
-                element.style.color = CONFIG.accentColor;
+            // Sadece karıştırılan kısma renk ver (HTML ile)
+            if (scrambled) {
+                element.innerHTML = `${revealed}<span style="color: ${CONFIG.accentColor}">${scrambled}</span>`;
             } else {
-                element.style.removeProperty('color');
+                element.textContent = revealed;
             }
 
             if (step >= steps) {

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin - About Me</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Caveat:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <link href="assets/css/admin.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#cfa66f",
+                        "primary-hover": "#b8905a",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#0c1419",
+                        "card-dark": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        sans: ["Space Grotesk", "sans-serif"],
+                        handwriting: ["Caveat", "cursive"],
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-[#0c1419] text-white min-h-screen font-sans overflow-hidden">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
+            <div class="h-20 flex items-center px-8 border-b border-white/10">
+                <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
+                    href="../personal/index.html">
+                    JD<span class="text-[#c5a57a]">.</span>
+                </a>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="dashboard.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="about.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <span class="font-medium">About Me</span>
+                </a>
+                <a href="career.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">work</span>
+                    <span class="font-medium">Career</span>
+                </a>
+                <a href="projects.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">folder_open</span>
+                    <span class="font-medium">Projects</span>
+                </a>
+                <a href="contact.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">contact_mail</span>
+                    <span class="font-medium">Contact</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
+            <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+                style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
+
+            <!-- Header -->
+            <header
+                class="h-20 flex items-center justify-between px-8 border-b border-white/10 z-10 bg-[#0c1419]/90 backdrop-blur-md">
+                <div>
+                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin</p>
+                    <h1 class="text-xl font-bold text-white">About Me</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-secondary text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">logout</span>
+                        <span>Logout</span>
+                    </button>
+                    <a href="../personal/index.html" target="_blank"
+                        class="btn-primary text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">open_in_new</span>
+                        <span>View Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="flex-1 overflow-auto p-8 z-10 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Profile Image (Left) -->
+                    <div class="lg:col-span-1">
+                        <div class="admin-card p-6 flex flex-col items-center text-center">
+                            <div class="relative group">
+                                <div
+                                    class="w-48 h-48 rounded-2xl overflow-hidden mb-4 border-2 border-[#c5a57a]/30 group-hover:border-[#c5a57a] transition-all">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=987&auto=format&fit=crop"
+                                        class="w-full h-full object-cover">
+                                    <div
+                                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                                        <span class="material-symbols-outlined text-white text-3xl">upload</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">John Doe</h3>
+                            <p class="text-[#c5a57a] text-sm">Full-Stack Developer</p>
+                            <button class="btn-secondary w-full mt-6 text-xs">Update Photo</button>
+                        </div>
+                    </div>
+
+                    <!-- Text Content (Right) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="admin-card p-6">
+                            <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Personal
+                                Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="admin-label">Full Name</label>
+                                    <input type="text" class="admin-input" name="about_name" value="John Doe">
+                                </div>
+                                <div>
+                                    <label class="admin-label">Job Title</label>
+                                    <input type="text" class="admin-input" value="Full-Stack Developer">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="admin-label">Bio</label>
+                                    <textarea rows="4"
+                                        class="admin-input">Passionate developer with 5+ years of experience...</textarea>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex justify-end">
+                                <button class="btn-primary btn-save">
+                                    <span class="material-symbols-outlined">save</span>
+                                    <span>Save Changes</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="admin-card p-6">
+                            <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Key Statistics
+                            </h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="admin-label">Years Exp.</label>
+                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
+                                        value="05+">
+                                </div>
+                                <div>
+                                    <label class="admin-label">Projects</label>
+                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
+                                        name="stat_projects" value="50+">
+                                </div>
+                                <div>
+                                    <label class="admin-label">Clients</label>
+                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
+                                        value="20">
+                                </div>
+                                <div>
+                                    <label class="admin-label">Awards</label>
+                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
+                                        value="03">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="toast-container"></div>
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>

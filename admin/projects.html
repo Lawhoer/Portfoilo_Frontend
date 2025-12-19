@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin - Manage Projects</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Caveat:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <link href="assets/css/admin.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#cfa66f",
+                        "primary-hover": "#b8905a",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#0c1419",
+                        "card-dark": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        sans: ["Space Grotesk", "sans-serif"],
+                        handwriting: ["Caveat", "cursive"],
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-[#0c1419] text-white min-h-screen font-sans overflow-hidden">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
+            <div class="h-20 flex items-center px-8 border-b border-white/10">
+                <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
+                    href="../personal/index.html">
+                    JD<span class="text-[#c5a57a]">.</span>
+                </a>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="dashboard.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="about.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <span class="font-medium">About Me</span>
+                </a>
+                <a href="career.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">work</span>
+                    <span class="font-medium">Career</span>
+                </a>
+                <a href="projects.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
+                    <span class="material-symbols-outlined icon">folder_open</span>
+                    <span class="font-medium">Projects</span>
+                </a>
+                <a href="contact.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">contact_mail</span>
+                    <span class="font-medium">Contact</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
+            <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+                style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
+
+            <!-- Header -->
+            <header
+                class="h-20 flex items-center justify-between px-8 border-b border-white/10 z-10 bg-[#0c1419]/90 backdrop-blur-md">
+                <div>
+                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin</p>
+                    <h1 class="text-xl font-bold text-white">Manage Projects</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-secondary border-2 text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">logout</span>
+                        <span>Logout</span>
+                    </button>
+                    <a href="../personal/index.html" target="_blank"
+                        class="btn-primary text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">open_in_new</span>
+                        <span>View Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="flex-1 overflow-auto p-8 z-10 relative space-y-8">
+                <!-- Actions -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="relative w-full md:w-96">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-gray-500 text-lg">search</span>
+                        </span>
+                        <input type="text"
+                            class="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-[#c5a57a] focus:ring-1 focus:ring-[#c5a57a] transition-all"
+                            placeholder="Search projects...">
+                    </div>
+                    <a href="project-edit.html"
+                        class="btn-primary flex items-center justify-center gap-2 w-full md:w-auto h-[42px]">
+                        <span>New Project</span>
+                        <span class="material-symbols-outlined text-lg">add</span>
+                    </a>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-[#c5a57a]/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">folder_special</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Projects</p>
+                        <h3 class="text-4xl font-bold text-white mt-2">12</h3>
+                        <p class="text-xs text-green-500 mt-2 flex items-center">
+                            <span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            +2 this month
+                        </p>
+                    </div>
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-[#c5a57a]/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">visibility</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Project Views</p>
+                        <h3 class="text-4xl font-bold text-white mt-2">4.2k</h3>
+                        <p class="text-xs text-green-500 mt-2 flex items-center">
+                            <span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+                            +12% vs last month
+                        </p>
+                    </div>
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-[#c5a57a]/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">star</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Featured</p>
+                        <h3 class="text-4xl font-bold text-white mt-2">3</h3>
+                        <p class="text-xs text-gray-500 mt-2">Currently displayed on home</p>
+                    </div>
+                </div>
+
+                <!-- Projects List Table -->
+                <div class="admin-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-400">
+                            <thead class="bg-white/5 text-xs uppercase text-gray-300">
+                                <tr>
+                                    <th class="px-6 py-4 font-semibold">Project Name</th>
+                                    <th class="px-6 py-4 font-semibold">Total Views</th>
+                                    <th class="px-6 py-4 font-semibold">Status</th>
+                                    <th class="px-6 py-4 font-semibold">Date Added</th>
+                                    <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5">
+                                <!-- Item 1 -->
+                                <tr class="hover:bg-white/10 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-4">
+                                            <div
+                                                class="h-12 w-16 flex-shrink-0 overflow-hidden rounded-md border border-white/10">
+                                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80"
+                                                    class="h-full w-full object-cover">
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white text-base">E-commerce Platform API
+                                                </div>
+                                                <div class="text-xs text-gray-500">Backend • Node.js</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-[#c5a57a]">
+                                        1,245
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="relative status-dropdown-container">
+                                            <button
+                                                class="status-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-900/30 text-green-300 border border-green-800 hover:bg-green-900/50 transition-colors cursor-pointer w-full justify-between"
+                                                data-current-value="published" data-current-color="green">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                                                    <span class="status-label">Published</span>
+                                                </div>
+                                                <span class="material-symbols-outlined text-sm">expand_more</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-xs">Oct 24, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div
+                                            class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                            <a href="project-edit.html"
+                                                class="text-gray-400 hover:text-[#c5a57a] transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                                            </a>
+                                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                                            </button>
+                                            <a href="#" target="_blank"
+                                                class="text-gray-400 hover:text-white transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Item 2 -->
+                                <tr class="hover:bg-white/10 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-4">
+                                            <div
+                                                class="h-12 w-16 flex-shrink-0 overflow-hidden rounded-md border border-white/10">
+                                                <img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=600&q=80"
+                                                    class="h-full w-full object-cover">
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white text-base">Real-Time Chat App</div>
+                                                <div class="text-xs text-gray-500">WebSocket • React</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-[#c5a57a]">
+                                        850
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="relative status-dropdown-container">
+                                            <button
+                                                class="status-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-900/30 text-green-300 border border-green-800 hover:bg-green-900/50 transition-colors cursor-pointer w-full justify-between"
+                                                data-current-value="published" data-current-color="green">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="h-1.5 w-1.5 rounded-full bg-green-500"></span>
+                                                    <span class="status-label">Published</span>
+                                                </div>
+                                                <span class="material-symbols-outlined text-sm">expand_more</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-xs">Sep 12, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div
+                                            class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                            <a href="project-edit.html"
+                                                class="text-gray-400 hover:text-[#c5a57a] transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                                            </a>
+                                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                                            </button>
+                                            <a href="#" target="_blank"
+                                                class="text-gray-400 hover:text-white transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Item 3 -->
+                                <tr class="hover:bg-white/10 transition-colors group">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-4">
+                                            <div
+                                                class="h-12 w-16 flex-shrink-0 overflow-hidden rounded-md border border-white/10">
+                                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2000&auto=format&fit=crop"
+                                                    class="h-full w-full object-cover">
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white text-base">Cloud Service Deployment
+                                                </div>
+                                                <div class="text-xs text-gray-500">DevOps • AWS</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-[#c5a57a]">
+                                        320
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="relative status-dropdown-container">
+                                            <button
+                                                class="status-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-yellow-900/30 text-yellow-300 border border-yellow-800 hover:bg-yellow-900/50 transition-colors cursor-pointer w-full justify-between"
+                                                data-current-value="draft" data-current-color="yellow">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>
+                                                    <span class="status-label">Draft</span>
+                                                </div>
+                                                <span class="material-symbols-outlined text-sm">expand_more</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-mono text-xs">Aug 05, 2023</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div
+                                            class="flex items-center justify-end gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                                            <a href="project-edit.html"
+                                                class="text-gray-400 hover:text-[#c5a57a] transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">edit</span>
+                                            </a>
+                                            <button class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                                            </button>
+                                            <a href="#" target="_blank"
+                                                class="text-gray-400 hover:text-white transition-colors p-1">
+                                                <span class="material-symbols-outlined text-[20px]">open_in_new</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-6 py-4 border-t border-white/5 flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            Showing <span class="font-medium text-white">3</span> results
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="h-8 px-3 rounded text-xs border border-white/10 text-gray-400 hover:bg-white/5 disabled:opacity-50">Previous</button>
+                            <button
+                                class="h-8 w-8 rounded text-xs bg-[#c5a57a] text-black font-bold flex items-center justify-center">1</button>
+                            <button
+                                class="h-8 w-8 rounded text-xs border border-white/10 text-gray-400 hover:bg-white/5 hover:text-white flex items-center justify-center">2</button>
+                            <button
+                                class="h-8 px-3 rounded text-xs border border-white/10 text-gray-400 hover:bg-white/5">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+    <!-- Scripts -->
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>

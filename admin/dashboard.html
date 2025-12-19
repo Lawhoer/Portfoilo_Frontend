@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Caveat:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+    <link href="assets/css/admin.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#cfa66f",
+                        "primary-hover": "#b8905a",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#0c1419",
+                        "card-dark": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        sans: ["Space Grotesk", "sans-serif"],
+                        handwriting: ["Caveat", "cursive"],
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-[#0c1419] text-white min-h-screen font-sans overflow-hidden">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
+            <div class="h-20 flex items-center px-8 border-b border-white/10">
+                <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
+                    href="../personal/index.html">
+                    JD<span class="text-[#c5a57a]">.</span>
+                </a>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="dashboard.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
+                    <span class="material-symbols-outlined icon">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="about.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <span class="font-medium">About Me</span>
+                </a>
+                <a href="career.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">work</span>
+                    <span class="font-medium">Career</span>
+                </a>
+                <a href="projects.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">folder_open</span>
+                    <span class="font-medium">Projects</span>
+                </a>
+                <a href="contact.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">contact_mail</span>
+                    <span class="font-medium">Contact</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
+            <!-- Background Texture similar to personal site -->
+            <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+                style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
+
+            <!-- Header -->
+            <header
+                class="h-20 flex items-center justify-between px-8 border-b border-white/10 z-10 bg-[#0c1419]/90 backdrop-blur-md">
+                <div>
+                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin</p>
+                    <h1 class="text-xl font-bold text-white">Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="btn-secondary border-2 text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">logout</span>
+                        <span>Logout</span>
+                    </button>
+                    <a href="../personal/index.html" target="_blank"
+                        class="btn-primary text-xs flex items-center gap-2 h-10 px-4">
+                        <span class="material-symbols-outlined text-lg">open_in_new</span>
+                        <span>View Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="flex-1 overflow-auto p-8 z-10 relative">
+                <section class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Stat Card 1 -->
+                        <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                                <span class="material-symbols-outlined text-6xl text-[#c5a57a]">visibility</span>
+                            </div>
+                            <span class="text-gray-500 text-sm font-medium">Total Views</span>
+                            <span class="text-3xl font-bold text-white">12.4k</span>
+                            <span class="text-green-500 text-xs flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">trending_up</span>
+                                +12% this week
+                            </span>
+                        </div>
+                        <!-- Stat Card 2 -->
+                        <div class="admin-card p-6 flex flex-col gap-2">
+                            <span class="text-gray-500 text-sm font-medium">Active Projects</span>
+                            <span class="text-3xl font-bold text-white">8</span>
+                            <span class="text-gray-500 text-xs">2 in progress</span>
+                        </div>
+                        <!-- Stat Card 3 -->
+                        <div class="admin-card p-6 flex flex-col gap-2">
+                            <span class="text-gray-500 text-sm font-medium">New Messages</span>
+                            <span class="text-3xl font-bold text-[#c5a57a]">3</span>
+                            <span class="text-gray-500 text-xs">Unread</span>
+                        </div>
+                        <!-- Availability Status Editor -->
+                        <div class="admin-card p-6 flex flex-col gap-4">
+                            <div class="flex justify-between items-start">
+                                <span class="text-gray-500 text-sm font-medium">Availability Status</span>
+                                <input type="color" class="w-6 h-6 rounded overflow-hidden cursor-pointer border-0 p-0"
+                                    value="#22c55e" title="Status Color">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <input type="text"
+                                    class="bg-transparent border-none p-0 text-lg font-bold text-green-500 focus:ring-0 placeholder-gray-600"
+                                    value="Müsaitim" placeholder="Status Title">
+                                <textarea rows="2"
+                                    class="w-full bg-white/5 border border-white/10 rounded-md p-2 text-xs text-gray-400 focus:outline-none focus:border-[#c5a57a] resize-none"
+                                    placeholder="Description...">Yeni projeler ve fırsatlar için iletişime geçebilirsiniz.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+    <!-- Scripts -->
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>
