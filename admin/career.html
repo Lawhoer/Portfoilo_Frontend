@@ -41,7 +41,8 @@
             <div class="h-20 flex items-center px-8 border-b border-white/10">
                 <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
                     href="../personal/index.html">
-                    JD<span class="text-[#c5a57a]">.</span>
+                    JD<span class="text-[#c5a57a]">.</span><span
+                        class="text-[#c5a57a] font-handwriting text-xl ml-1">Admin</span>
                 </a>
             </div>
             <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
@@ -77,6 +78,18 @@
                 </a>
             </nav>
 
+            </nav>
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">logout</span>
+                    <span>Logout</span>
+                </button>
+                <a href="../personal/index.html" target="_blank"
+                    class="w-full btn-primary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">open_in_new</span>
+                    <span>View Site</span>
+                </a>
+            </div>
         </aside>
 
         <!-- Main Content -->
@@ -84,71 +97,194 @@
             <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
                 style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
 
-            <!-- Header -->
-            <header
-                class="h-20 flex items-center justify-between px-8 border-b border-white/10 z-10 bg-[#0c1419]/90 backdrop-blur-md">
-                <div>
-                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin</p>
-                    <h1 class="text-xl font-bold text-white">Career Timeline</h1>
-                </div>
-                <div class="flex items-center gap-4">
-                    <button class="btn-secondary text-xs flex items-center gap-2 h-10 px-4">
-                        <span class="material-symbols-outlined text-lg">logout</span>
-                        <span>Logout</span>
-                    </button>
-                    <a href="../personal/index.html" target="_blank"
-                        class="btn-primary text-xs flex items-center gap-2 h-10 px-4">
-                        <span class="material-symbols-outlined text-lg">open_in_new</span>
-                        <span>View Site</span>
-                    </a>
-                </div>
-            </header>
-
             <!-- Content -->
-            <div class="flex-1 overflow-auto p-8 z-10 relative">
-                <div class="admin-card">
-                    <div class="p-6 border-b border-white/5 flex justify-between items-center">
-                        <h3 class="text-lg font-bold text-white">Experience & Education</h3>
-                        <button id="btn-add-career" class="btn-primary text-xs flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">add</span>
-                            Add New
-                        </button>
+            <div class="flex-1 overflow-auto p-8 z-10 relative space-y-8">
+
+                <header class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+                    <div>
+                        <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel
+                        </p>
+                        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Career Timeline</h1>
+                        <p class="text-gray-400 mt-2 text-sm max-w-lg">Manage your professional journey. Add new roles,
+                            update descriptions, and rearrange your career history visible on the portfolio.</p>
                     </div>
-                    <div class="p-0">
+                    <button class="btn-primary text-xs flex items-center gap-2 h-10 px-6">
+                        <span class="material-symbols-outlined text-lg">add</span>
+                        <span>New Entry</span>
+                    </button>
+                </header>
+
+                <!-- Stat Cards (Top) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-[#c5a57a]/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">list_alt</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Entries</p>
+                        <h3 class="text-3xl font-bold text-white mt-2">12</h3>
+                    </div>
+
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-blue-500/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-blue-500">date_range</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Years Active</p>
+                        <h3 class="text-3xl font-bold text-white mt-2">5+</h3>
+                    </div>
+
+                    <div
+                        class="admin-card p-6 relative overflow-hidden group hover:border-green-500/50 transition-colors">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-green-500">update</span>
+                        </div>
+                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Last Updated</p>
+                        <h3 class="text-3xl font-bold text-white mt-2">2 days ago</h3>
+                    </div>
+                </div>
+
+                <!-- Timeline Editor -->
+                <!-- Timeline Editor -->
+                <div class="space-y-6 relative pb-10">
+                    <!-- Global Vertical Line REMOVED -->
+
+                    <!-- Add New / Editing Item -->
+                    <div class="relative z-10 pl-12 md:pl-20">
+                        <!-- Connecting Line to Next -->
+                        <div class="absolute left-4 md:left-8 top-6 bottom-[-24px] w-px bg-white/10 -z-10"></div>
+
+                        <!-- Dot -->
                         <div
-                            class="timeline-item-row p-6 border-b border-white/5 flex flex-col md:flex-row gap-4 items-start group hover:bg-white/5 transition-colors">
-                            <div class="w-full md:w-48 text-gray-500 text-sm font-mono mt-1">2023 - Present</div>
-                            <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg">Senior Frontend Developer</h4>
-                                <p class="text-[#c5a57a] text-sm mb-2">Tech Solutions Inc.</p>
-                                <p class="text-gray-400 text-sm">Leading the frontend team in building scalable web
-                                    applications using React and TypeScript.</p>
-                            </div>
-                            <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button class="p-2 text-gray-400 hover:text-white rounded hover:bg-white/10"><span
-                                        class="material-symbols-outlined">edit</span></button>
-                                <button class="p-2 text-gray-400 hover:text-red-500 rounded hover:bg-white/10"><span
-                                        class="material-symbols-outlined">delete</span></button>
-                            </div>
+                            class="absolute left-2 md:left-6 top-6 w-4 h-4 rounded-full bg-[#c5a57a] border-4 border-[#0c1419] shadow-[0_0_0_2px_rgba(197,165,122,0.5)]">
+                        </div>
+
+                        <div class="admin-card p-6 relative overflow-visible border-[#c5a57a]/50">
+                            <div
+                                class="absolute top-0 right-0 px-3 py-1 bg-[#c5a57a] text-black text-xs font-bold rounded-bl-lg rounded-tr-lg">
+                                EDITING</div>
+                            <h4 class="text-sm font-bold text-gray-400 uppercase mb-4">Add / Edit Role</h4>
+                            <form class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="admin-label">Job Title</label>
+                                        <input type="text" class="admin-input" value="Senior Full-Stack Developer">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="admin-label">Company</label>
+                                        <input type="text" class="admin-input" value="Tech Solutions Inc.">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1">
+                                        <label class="admin-label">Start Date</label>
+                                        <input type="month" class="admin-input" value="2022-01">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="admin-label">End Date</label>
+                                        <div class="flex gap-2 items-center">
+                                            <input type="month"
+                                                class="admin-input bg-white/5 opacity-50 cursor-not-allowed" disabled>
+                                            <div class="flex items-center gap-2 shrink-0">
+                                                <input type="checkbox" id="present-check" checked
+                                                    class="rounded border-white/20 bg-white/5 text-[#c5a57a] focus:ring-[#c5a57a]">
+                                                <label for="present-check" class="text-sm text-gray-300">Present</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <label class="admin-label">Description</label>
+                                    <textarea rows="3"
+                                        class="admin-input">Leading development of scalable web applications using React, Node.js, and GraphQL.</textarea>
+                                </div>
+                                <div class="flex justify-end gap-3 pt-2">
+                                    <button type="button" class="btn-secondary text-xs">Cancel</button>
+                                    <button type="button" class="btn-primary text-xs flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-base">save</span> Save Changes
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Existing Item 1 -->
+                    <div class="relative z-10 pl-12 md:pl-20 group">
+                        <!-- Connecting Line to Next -->
+                        <div class="absolute left-4 md:left-8 top-6 bottom-[-24px] w-px bg-white/10 -z-10"></div>
+
+                        <div
+                            class="absolute left-2 md:left-6 top-6 w-4 h-4 rounded-full bg-gray-600 border-4 border-[#0c1419] group-hover:bg-[#c5a57a] group-hover:shadow-[0_0_0_2px_rgba(197,165,122,0.5)] transition-all">
                         </div>
 
                         <div
-                            class="timeline-item-row p-6 border-b border-white/5 flex flex-col md:flex-row gap-4 items-start group hover:bg-white/5 transition-colors">
-                            <div class="w-full md:w-48 text-gray-500 text-sm font-mono mt-1">2021 - 2023</div>
-                            <div class="flex-1">
-                                <h4 class="text-white font-bold text-lg">Frontend Developer</h4>
-                                <p class="text-[#c5a57a] text-sm mb-2">Digital Agency Co.</p>
-                                <p class="text-gray-400 text-sm">Developed responsive websites and implemented
-                                    interactive features for various clients.</p>
+                            class="admin-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group-hover:border-white/20 transition-colors">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Mid-Level Software Engineer</h4>
+                                <div class="flex items-center gap-2 mt-1 mb-2">
+                                    <span class="text-[#c5a57a] font-medium text-sm">Digital Innovations Co.</span>
+                                    <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                                    <span class="text-gray-500 text-xs">2020 - 2022</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Developed features for a large-scale SaaS platform,
+                                    collaborated with cross-functional teams.</p>
                             </div>
-                            <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <button class="p-2 text-gray-400 hover:text-white rounded hover:bg-white/10"><span
-                                        class="material-symbols-outlined">edit</span></button>
-                                <button class="p-2 text-gray-400 hover:text-red-500 rounded hover:bg-white/10"><span
-                                        class="material-symbols-outlined">delete</span></button>
+                            <div
+                                class="flex items-center gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button
+                                    class="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                                    title="Edit">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                                    title="Delete">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                                <button class="p-2 text-gray-500 hover:text-white cursor-move" title="Drag to Reorder">
+                                    <span class="material-symbols-outlined text-xl">drag_indicator</span>
+                                </button>
                             </div>
                         </div>
                     </div>
+
+                    <!-- Existing Item 2 -->
+                    <div class="relative z-10 pl-12 md:pl-20 group">
+                        <div
+                            class="absolute left-2 md:left-6 top-6 w-4 h-4 rounded-full bg-gray-600 border-4 border-[#0c1419] group-hover:bg-[#c5a57a] group-hover:shadow-[0_0_0_2px_rgba(197,165,122,0.5)] transition-all">
+                        </div>
+
+                        <div
+                            class="admin-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group-hover:border-white/20 transition-colors">
+                            <div>
+                                <h4 class="text-xl font-bold text-white">Junior Web Developer</h4>
+                                <div class="flex items-center gap-2 mt-1 mb-2">
+                                    <span class="text-[#c5a57a] font-medium text-sm">Creative Startups LLC</span>
+                                    <span class="w-1 h-1 bg-gray-500 rounded-full"></span>
+                                    <span class="text-gray-500 text-xs">2018 - 2020</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">Built responsive user interfaces using HTML, CSS, and
+                                    JavaScript. Gained experience with Git.</p>
+                            </div>
+                            <div
+                                class="flex items-center gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button
+                                    class="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                                    title="Edit">
+                                    <span class="material-symbols-outlined text-xl">edit</span>
+                                </button>
+                                <button
+                                    class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                                    title="Delete">
+                                    <span class="material-symbols-outlined text-xl">delete</span>
+                                </button>
+                                <button class="p-2 text-gray-500 hover:text-white cursor-move" title="Drag to Reorder">
+                                    <span class="material-symbols-outlined text-xl">drag_indicator</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </main>

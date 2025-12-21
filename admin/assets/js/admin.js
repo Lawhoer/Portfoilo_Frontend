@@ -77,7 +77,13 @@ const AdminApp = (function () {
                 // Position the menu with collision detection
                 const rect = btn.getBoundingClientRect();
                 const menuWidth = 192; // w-48 is 12rem = 192px
-                const menuHeight = dropdownMenu.offsetHeight || 130; // Approx height if not yet visible
+
+                // Measure height accurately
+                dropdownMenu.style.visibility = 'hidden';
+                dropdownMenu.classList.remove('hidden');
+                const menuHeight = dropdownMenu.offsetHeight;
+                dropdownMenu.classList.add('hidden');
+                dropdownMenu.style.visibility = '';
 
                 let top = rect.bottom + window.scrollY + 8;
                 let left = rect.left + window.scrollX;
@@ -88,9 +94,9 @@ const AdminApp = (function () {
                 }
 
                 // Check Bottom Edge (if it would go off screen, flip to top)
-                // Note: accurate height requires the element to be displayed, so we might need to unhide briefly or estimate
-                // For simplicity, we flip if reasonably close to bottom
+                // Use a larger buffer (e.g. 150px) to decide when to flip
                 if (window.innerHeight - rect.bottom < 150) {
+                    // Position above: Top of button - height of menu - 8px gap
                     top = rect.top + window.scrollY - menuHeight - 8;
                 }
 

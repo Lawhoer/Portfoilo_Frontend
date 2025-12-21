@@ -41,7 +41,8 @@
             <div class="h-20 flex items-center px-8 border-b border-white/10">
                 <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
                     href="../personal/index.html">
-                    JD<span class="text-[#c5a57a]">.</span>
+                    JD<span class="text-[#c5a57a]">.</span><span
+                        class="text-[#c5a57a] font-handwriting text-xl ml-1">Admin</span>
                 </a>
             </div>
             <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
@@ -77,6 +78,18 @@
                 </a>
             </nav>
 
+            </nav>
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">logout</span>
+                    <span>Logout</span>
+                </button>
+                <a href="../personal/index.html" target="_blank"
+                    class="w-full btn-primary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">open_in_new</span>
+                    <span>View Site</span>
+                </a>
+            </div>
         </aside>
 
         <!-- Main Content -->
@@ -84,28 +97,17 @@
             <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
                 style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
 
-            <!-- Header -->
-            <header
-                class="h-20 flex items-center justify-between px-8 border-b border-white/10 z-10 bg-[#0c1419]/90 backdrop-blur-md">
-                <div>
-                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin</p>
-                    <h1 class="text-xl font-bold text-white">Contact Info</h1>
-                </div>
-                <div class="flex items-center gap-4">
-                    <button class="btn-secondary text-xs flex items-center gap-2 h-10 px-4">
-                        <span class="material-symbols-outlined text-lg">logout</span>
-                        <span>Logout</span>
-                    </button>
-                    <a href="../personal/index.html" target="_blank"
-                        class="btn-primary text-xs flex items-center gap-2 h-10 px-4">
-                        <span class="material-symbols-outlined text-lg">open_in_new</span>
-                        <span>View Site</span>
-                    </a>
-                </div>
-            </header>
-
             <!-- Content -->
             <div class="flex-1 overflow-auto p-8 z-10 relative">
+                <header class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                    <div>
+                        <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel
+                        </p>
+                        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Contact Info</h1>
+                        <p class="text-gray-400 mt-2 text-sm max-w-lg">Manage your contact information and location
+                            details.</p>
+                    </div>
+                </header>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="admin-card p-6">
                         <h3 class="text-lg font-bold text-white mb-4">Contact Details</h3>
