@@ -108,51 +108,430 @@
                         <p class="text-gray-400 mt-2 text-sm max-w-lg">Overview of your site statistics and recent
                             activity.</p>
                     </div>
+
                 </header>
-                <section class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <!-- Stat Card 1 -->
-                        <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                <span class="material-symbols-outlined text-6xl text-[#c5a57a]">visibility</span>
-                            </div>
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Stat Card 1 -->
+                    <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">visibility</span>
+                        </div>
+                        <div class="flex justify-between items-start">
                             <span class="text-gray-500 text-sm font-medium">Total Views</span>
-                            <span class="text-3xl font-bold text-white">12.4k</span>
-                            <span class="text-green-500 text-xs flex items-center gap-1">
-                                <span class="material-symbols-outlined text-sm">trending_up</span>
-                                +12% this week
+                            <span
+                                class="text-green-500 text-xs flex items-center gap-1 bg-green-500/10 px-2 py-1 rounded-full">
+                                <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +12.5%
                             </span>
                         </div>
-                        <!-- Stat Card 2 -->
-                        <div class="admin-card p-6 flex flex-col gap-2">
-                            <span class="text-gray-500 text-sm font-medium">Active Projects</span>
-                            <span class="text-3xl font-bold text-white">8</span>
-                            <span class="text-gray-500 text-xs">2 in progress</span>
+                        <span class="text-3xl font-bold text-white">12.4k</span>
+                    </div>
+                    <!-- Stat Card 2 -->
+                    <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-white">folder_special</span>
                         </div>
-                        <!-- Stat Card 3 -->
-                        <div class="admin-card p-6 flex flex-col gap-2">
-                            <span class="text-gray-500 text-sm font-medium">New Messages</span>
-                            <span class="text-3xl font-bold text-[#c5a57a]">3</span>
-                            <span class="text-gray-500 text-xs">Unread</span>
+                        <div class="flex justify-between items-start">
+                            <span class="text-gray-500 text-sm font-medium">Project Clicks</span>
+                            <span
+                                class="text-green-500 text-xs flex items-center gap-1 bg-green-500/10 px-2 py-1 rounded-full">
+                                <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +5.2%
+                            </span>
                         </div>
-                        <!-- Availability Status Editor -->
-                        <div class="admin-card p-6 flex flex-col gap-4">
-                            <div class="flex justify-between items-start">
-                                <span class="text-gray-500 text-sm font-medium">Availability Status</span>
-                                <input type="color" class="w-6 h-6 rounded overflow-hidden cursor-pointer border-0 p-0"
-                                    value="#22c55e" title="Status Color">
+                        <span class="text-3xl font-bold text-white">48</span>
+                    </div>
+                    <!-- Stat Card 3 -->
+                    <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">mark_email_unread</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-gray-500 text-sm font-medium">New Inquiries</span>
+                            <span
+                                class="text-[#c5a57a] text-xs flex items-center gap-1 bg-[#c5a57a]/10 px-2 py-1 rounded-full">
+                                New
+                            </span>
+                        </div>
+                        <span class="text-3xl font-bold text-white">12</span>
+                    </div>
+                    <!-- Stat Card 4 -->
+                    <div class="admin-card p-6 flex flex-col gap-2 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-6xl text-white">speed</span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-gray-500 text-sm font-medium">Performance</span>
+                            <span class="text-green-500 text-xs flex items-center gap-1">
+                                Good
+                            </span>
+                        </div>
+                        <span class="text-3xl font-bold text-white">98%</span>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-8">
+                    <!-- Left Column (Span 2) -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Traffic Overview Chart -->
+                        <div class="admin-card p-6 flex flex-col h-96">
+                            <div
+                                class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Traffic Overview</h3>
+                                    <div class="flex items-center gap-4 mt-1">
+                                        <div class="flex items-baseline gap-2">
+                                            <span class="text-3xl font-bold text-white">24.5k</span>
+                                            <span class="text-xs text-gray-400 uppercase tracking-wider">Total</span>
+                                        </div>
+                                        <div class="w-px h-8 bg-white/10"></div>
+                                        <div class="flex items-baseline gap-2">
+                                            <span class="text-3xl font-bold text-white">842</span>
+                                            <span class="text-xs text-green-500 font-medium flex items-center gap-0.5">
+                                                <span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                                Today
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/5 p-1 rounded-lg flex text-xs font-medium" id="traffic-periods">
+                                    <button
+                                        class="traffic-period-btn px-3 py-1.5 rounded-md hover:text-white text-gray-400 transition-colors">Daily</button>
+                                    <button
+                                        class="traffic-period-btn px-3 py-1.5 rounded-md bg-[#c5a57a] text-[#0c1419] shadow-sm">Weekly</button>
+                                    <button
+                                        class="traffic-period-btn px-3 py-1.5 rounded-md hover:text-white text-gray-400 transition-colors">Monthly</button>
+                                    <button
+                                        class="traffic-period-btn px-3 py-1.5 rounded-md hover:text-white text-gray-400 transition-colors">Yearly</button>
+                                </div>
                             </div>
-                            <div class="flex flex-col gap-2">
-                                <input type="text"
-                                    class="bg-transparent border-none p-0 text-lg font-bold text-green-500 focus:ring-0 placeholder-gray-600"
-                                    value="Müsaitim" placeholder="Status Title">
-                                <textarea rows="2"
-                                    class="w-full bg-white/5 border border-white/10 rounded-md p-2 text-xs text-gray-400 focus:outline-none focus:border-[#c5a57a] resize-none"
-                                    placeholder="Description...">Yeni projeler ve fırsatlar için iletişime geçebilirsiniz.</textarea>
+                            <!-- CSS Bar Chart -->
+                            <div class="flex-1 flex items-end justify-between gap-2 px-2 pb-2">
+                                <!-- Bars... -->
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[40%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Mon</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[65%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Tue</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[35%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Wed</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div
+                                            class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-100 h-[85%] shadow-[0_0_15px_rgba(197,165,122,0.3)]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-bold text-[#c5a57a]">Thu</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[55%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Fri</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[25%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Sat</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 w-full group">
+                                    <div
+                                        class="w-full bg-white/5 rounded-t-sm h-48 relative overflow-hidden group-hover:bg-white/10 transition-all">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-[#c5a57a] opacity-80 h-[30%]">
+                                        </div>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Projects -->
+                        <div class="admin-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-bold text-white">Popular Projects</h3>
+                                <a class="text-xs text-[#c5a57a] hover:underline" href="projects.html">View All</a>
+                            </div>
+                            <div class="overflow-x-auto -mx-6 px-6">
+                                <!-- Negative margin to span full width, padding to push content in -->
+                                <table class="w-full text-left text-sm">
+                                    <thead>
+                                        <tr class="text-gray-500 border-b border-white/10">
+                                            <th class="pb-4 pl-2 font-medium">Project Name</th>
+                                            <th class="pb-4 font-medium">Category</th>
+                                            <th class="pb-4 font-medium">Views</th>
+                                            <th class="pb-4 pr-2 font-medium text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-white/5">
+                                        <tr class="group hover:bg-white/5 transition-colors">
+                                            <td class="py-4 pl-2">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-lg bg-white/10 flex-shrink-0 bg-cover bg-center"
+                                                        style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop')">
+                                                    </div>
+                                                    <span class="font-medium text-white">Minimalist E-commerce</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 text-gray-400">UI/UX Design</td>
+                                            <td class="py-4 text-white">2,405</td>
+                                            <td class="py-4 pr-2 text-right">
+                                                <span
+                                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/10">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                                    Published
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr class="group hover:bg-white/5 transition-colors">
+                                            <td class="py-4 pl-2">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-lg bg-white/10 flex-shrink-0 bg-cover bg-center"
+                                                        style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop')">
+                                                    </div>
+                                                    <span class="font-medium text-white">Fintech Dashboard</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 text-gray-400">Web Development</td>
+                                            <td class="py-4 text-white">1,832</td>
+                                            <td class="py-4 pr-2 text-right">
+                                                <span
+                                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/10">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                                    Published
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr class="group hover:bg-white/5 transition-colors">
+                                            <td class="py-4 pl-2">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-10 h-10 rounded-lg bg-white/10 flex-shrink-0 bg-cover bg-center"
+                                                        style="background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2400&auto=format&fit=crop')">
+                                                    </div>
+                                                    <span class="font-medium text-white">Luxury Brand Identity</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 text-gray-400">Branding</td>
+                                            <td class="py-4 text-white">954</td>
+                                            <td class="py-4 pr-2 text-right">
+                                                <span
+                                                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-500 border border-yellow-500/10">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+                                                    Draft
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
-                </section>
+
+                    <!-- Right Column (Span 1) -->
+                    <div class="space-y-8">
+                        <!-- Messages -->
+                        <div class="admin-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-bold text-white">New Messages</h3>
+                                <a class="text-xs text-[#c5a57a] hover:underline" href="messages.html">Inbox</a>
+                            </div>
+                            <div class="space-y-4">
+                                <div
+                                    class="p-3 rounded-lg border border-white/5 hover:border-[#c5a57a] transition-colors cursor-pointer bg-black/20">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-blue-900/50 text-blue-200 text-xs flex items-center justify-center">
+                                                S</div>
+                                            <span class="text-sm font-medium text-white">Sarah Jenkins</span>
+                                        </div>
+                                        <span class="text-[10px] text-gray-500">2h ago</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 line-clamp-2">Hi, I saw your portfolio and I'm
+                                        interested in discussing a potential collaboration...</p>
+                                </div>
+                                <div
+                                    class="p-3 rounded-lg border border-white/5 hover:border-[#c5a57a] transition-colors cursor-pointer bg-black/20">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center gap-2">
+                                            <div
+                                                class="w-6 h-6 rounded-full bg-purple-900/50 text-purple-200 text-xs flex items-center justify-center">
+                                                M</div>
+                                            <span class="text-sm font-medium text-white">Michael Ross</span>
+                                        </div>
+                                        <span class="text-[10px] text-gray-500">5h ago</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 line-clamp-2">Just wanted to say that your recent
+                                        project on the fintech dashboard looked amazing...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Availability Status (Redesigned) -->
+                        <div class="admin-card p-0 overflow-hidden">
+                            <div class="p-6 border-b border-white/5 bg-gradient-to-r from-green-500/10 to-transparent">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[#c5a57a] text-xs font-bold uppercase tracking-wider">Current
+                                        Status</span>
+                                    <div class="relative flex h-3 w-3">
+                                        <span
+                                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-white">Müsaitim</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div>
+                                    <label class="block text-gray-500 text-xs font-medium mb-1.5 uppercase">Status
+                                        Message</label>
+                                    <input type="text"
+                                        class="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-none focus:border-[#c5a57a] transition-colors"
+                                        value="Yeni projeler ve fırsatlar için iletişime geçebilirsiniz.">
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex-1">
+                                        <label class="block text-gray-500 text-xs font-medium mb-1.5 uppercase">Color
+                                            Code</label>
+                                        <div
+                                            class="flex items-center gap-2 bg-black/20 border border-white/10 rounded-lg px-3 py-2">
+                                            <input type="color"
+                                                class="w-6 h-6 rounded cursor-pointer border-0 p-0 bg-transparent"
+                                                value="#22c55e">
+                                            <span class="text-xs text-gray-400 font-mono">#22c55e</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class="bg-white/5 hover:bg-white/10 text-white p-2.5 rounded-lg border border-white/10 transition-colors mt-5"
+                                        title="Save Status">
+                                        <span class="material-symbols-outlined text-[20px]">save</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visitor Sources -->
+                        <div class="admin-card p-6">
+                            <h3 class="text-lg font-bold text-white mb-6">Visitor Sources</h3>
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="flex items-center gap-2 text-white">
+                                            <span class="text-[#0a66c2]"><svg fill="currentColor" width="16" height="16"
+                                                    viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                                </svg></span>
+                                            LinkedIn
+                                        </span>
+                                        <span class="text-gray-400">45%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-1.5">
+                                        <div class="bg-[#0a66c2] h-1.5 rounded-full" style="width: 45%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="flex items-center gap-2 text-white">
+                                            <span class="text-white"><svg fill="currentColor" width="16" height="16"
+                                                    viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                                </svg></span>
+                                            Twitter / X
+                                        </span>
+                                        <span class="text-gray-400">25%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-1.5">
+                                        <div class="bg-white h-1.5 rounded-full" style="width: 25%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="flex items-center gap-2 text-white">
+                                            <span class="text-[#c5a57a]"><span
+                                                    class="material-symbols-outlined text-[18px]">link</span></span>
+                                            Direct
+                                        </span>
+                                        <span class="text-gray-400">20%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-1.5">
+                                        <div class="bg-[#c5a57a] h-1.5 rounded-full" style="width: 20%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="flex items-center gap-2 text-white">
+                                            <span class="text-gray-400"><svg fill="currentColor" width="16" height="16"
+                                                    viewBox="0 0 24 24">
+                                                    <path
+                                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                                </svg></span>
+                                            GitHub
+                                        </span>
+                                        <span class="text-gray-400">10%</span>
+                                    </div>
+                                    <div class="w-full bg-white/5 rounded-full h-1.5">
+                                        <div class="bg-gray-500 h-1.5 rounded-full" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Status -->
+                        <div class="admin-card p-6 bg-white/5 border-none">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="relative flex h-3 w-3">
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                </div>
+                                <span class="text-sm font-medium text-white">System Operational</span>
+                            </div>
+                            <div class="text-xs text-gray-500 space-y-1">
+                                <div class="flex justify-between">
+                                    <span>Server Uptime</span>
+                                    <span>99.9%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Last Backup</span>
+                                    <span>2h ago</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Version</span>
+                                    <span>v2.4.0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
