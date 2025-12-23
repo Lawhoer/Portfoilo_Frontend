@@ -228,3 +228,22 @@ body {
 .toast.hiding {
     animation: slideOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Timeline Dynamic Lines */
+.timeline-container>div:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    top: 1.5rem;
+    bottom: -3rem;
+    /* Covers gap (1.5rem) + next item top offset (1.5rem) */
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    z-index: -10;
+}
+
+@media (min-width: 768px) {
+    .timeline-container>div:not(:last-child)::before {
+        left: 2rem;
+    }
+}
