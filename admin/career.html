@@ -115,32 +115,100 @@
                 </header>
 
                 <!-- Stat Cards (Top) -->
+                <!-- Stat Cards (Top) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div
-                        class="admin-card p-6 relative overflow-hidden group hover:border-[#c5a57a]/50 transition-colors">
-                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-                            <span class="material-symbols-outlined text-6xl text-[#c5a57a]">list_alt</span>
+                    <!-- Stat Card 1 -->
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-50">
                         </div>
-                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Entries</p>
-                        <h3 class="text-3xl font-bold text-white mt-2">12</h3>
+                        <div class="relative z-10 flex justify-between items-start">
+                            <div>
+                                <span class="text-blue-400 text-xs font-bold uppercase tracking-wider mb-1 block">Total
+                                    Entries</span>
+                                <span class="text-3xl font-bold text-white tracking-tight">12</span>
+                            </div>
+                            <span
+                                class="text-blue-400 text-xs font-medium bg-blue-500/10 px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px]">list_alt</span> All
+                            </span>
+                        </div>
+                        <!-- Beautiful Area Sparkline -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 h-16 opacity-30 group-hover:opacity-40 transition-opacity">
+                            <svg viewBox="0 0 100 40" preserveAspectRatio="none" class="w-full h-full text-blue-500">
+                                <defs>
+                                    <linearGradient id="grad_career_1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:currentColor;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:currentColor;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0 40 L0 25 Q20 10 40 25 T80 25 T100 15 V40 Z" fill="url(#grad_career_1)"
+                                    stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+                            </svg>
+                        </div>
                     </div>
 
-                    <div
-                        class="admin-card p-6 relative overflow-hidden group hover:border-blue-500/50 transition-colors">
-                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-                            <span class="material-symbols-outlined text-6xl text-blue-500">date_range</span>
+                    <!-- Stat Card 2 -->
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-50">
                         </div>
-                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Years Active</p>
-                        <h3 class="text-3xl font-bold text-white mt-2">5+</h3>
+                        <div class="relative z-10 flex justify-between items-start">
+                            <div>
+                                <span
+                                    class="text-purple-400 text-xs font-bold uppercase tracking-wider mb-1 block">Years
+                                    Active</span>
+                                <span class="text-3xl font-bold text-white tracking-tight">5+</span>
+                            </div>
+                            <span
+                                class="text-purple-400 text-xs font-medium bg-purple-500/10 px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px]">date_range</span> Since 2020
+                            </span>
+                        </div>
+                        <!-- Beautiful Area Sparkline -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 h-16 opacity-30 group-hover:opacity-40 transition-opacity">
+                            <svg viewBox="0 0 100 40" preserveAspectRatio="none" class="w-full h-full text-purple-500">
+                                <defs>
+                                    <linearGradient id="grad_career_2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:currentColor;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:currentColor;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0 40 L0 25 Q30 15 50 30 T100 15 V40 Z" fill="url(#grad_career_2)"
+                                    stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+                            </svg>
+                        </div>
                     </div>
 
-                    <div
-                        class="admin-card p-6 relative overflow-hidden group hover:border-green-500/50 transition-colors">
-                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-20 transition-opacity">
-                            <span class="material-symbols-outlined text-6xl text-green-500">update</span>
+                    <!-- Stat Card 3 -->
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-50">
                         </div>
-                        <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Last Updated</p>
-                        <h3 class="text-3xl font-bold text-white mt-2">2 days ago</h3>
+                        <div class="relative z-10 flex justify-between items-start">
+                            <div>
+                                <span class="text-orange-400 text-xs font-bold uppercase tracking-wider mb-1 block">Last
+                                    Updated</span>
+                                <span class="text-3xl font-bold text-white tracking-tight">2d</span>
+                            </div>
+                            <span
+                                class="text-orange-400 text-xs font-medium bg-orange-500/10 px-2 py-1 rounded-full flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px]">update</span> ago
+                            </span>
+                        </div>
+                        <!-- Beautiful Area Sparkline -->
+                        <div
+                            class="absolute bottom-0 left-0 right-0 h-16 opacity-30 group-hover:opacity-40 transition-opacity">
+                            <svg viewBox="0 0 100 40" preserveAspectRatio="none" class="w-full h-full text-orange-500">
+                                <defs>
+                                    <linearGradient id="grad_career_3" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:currentColor;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:currentColor;stop-opacity:0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0 40 L0 22 Q25 8 50 22 T100 12 V40 Z" fill="url(#grad_career_3)"
+                                    stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+                            </svg>
+                        </div>
                     </div>
                 </div>
 
