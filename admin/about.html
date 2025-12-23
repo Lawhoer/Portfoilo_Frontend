@@ -99,7 +99,7 @@
 
             <!-- Content -->
             <div class="flex-1 overflow-auto p-8 z-10 relative">
-                <header class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                <header class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
                     <div>
                         <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel
                         </p>
@@ -107,34 +107,43 @@
                         <p class="text-gray-400 mt-2 text-sm max-w-lg">Update your personal information, bio, and
                             profile picture.</p>
                     </div>
+                    <button class="btn-primary btn-save mt-4 md:mt-0">
+                        <span class="material-symbols-outlined">save</span>
+                        <span>Save Changes</span>
+                    </button>
                 </header>
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
                     <!-- Profile Image (Left) -->
                     <div class="lg:col-span-1">
-                        <div class="admin-card p-6 flex flex-col items-center text-center">
+                        <div class="admin-card p-6 flex flex-col items-center text-center h-full justify-center">
                             <div class="relative group">
+                                <!-- Image Container: w-64 h-80 (256px x 320px) to match personal site -->
                                 <div
-                                    class="w-48 h-48 rounded-2xl overflow-hidden mb-4 border-2 border-[#c5a57a]/30 group-hover:border-[#c5a57a] transition-all">
+                                    class="w-64 h-80 rounded-2xl overflow-hidden mb-4 border-2 border-[#c5a57a]/30 group-hover:border-[#c5a57a] transition-all relative bg-black">
                                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=987&auto=format&fit=crop"
-                                        class="w-full h-full object-cover">
+                                        class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-60 group-hover:scale-105">
+
+                                    <!-- Hover Overlay -->
                                     <div
-                                        class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                                        <span class="material-symbols-outlined text-white text-3xl">upload</span>
+                                        class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer backdrop-blur-[2px]">
+                                        <div class="flex flex-col items-center gap-2">
+                                            <span class="material-symbols-outlined text-white text-4xl">upload</span>
+                                            <span class="text-white text-xs uppercase tracking-widest font-bold">Change
+                                                Photo</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <h3 class="text-xl font-bold text-white">John Doe</h3>
-                            <p class="text-[#c5a57a] text-sm">Full-Stack Developer</p>
-                            <button class="btn-secondary w-full mt-6 text-xs">Update Photo</button>
+
                         </div>
                     </div>
 
                     <!-- Text Content (Right) -->
-                    <div class="lg:col-span-2 space-y-6">
-                        <div class="admin-card p-6">
+                    <div class="lg:col-span-2">
+                        <div class="admin-card p-6 h-full flex flex-col">
                             <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Personal
                                 Information</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
                                 <div>
                                     <label class="admin-label">Full Name</label>
                                     <input type="text" class="admin-input" name="about_name" value="John Doe">
@@ -143,45 +152,53 @@
                                     <label class="admin-label">Job Title</label>
                                     <input type="text" class="admin-input" value="Full-Stack Developer">
                                 </div>
-                                <div class="md:col-span-2">
+                                <div class="md:col-span-2 flex flex-col flex-1 h-full">
                                     <label class="admin-label">Bio</label>
-                                    <textarea rows="4"
-                                        class="admin-input">Passionate developer with 5+ years of experience...</textarea>
+                                    <div class="flex-1 flex flex-col h-full">
+                                        <textarea
+                                            class="admin-input resize-none w-full h-full min-h-[150px] flex-1">Passionate developer with 5+ years of experience crafting digital experiences. Specialized in React, Node.js, and modern web technologies.</textarea>
+                                    </div>
+
                                 </div>
-                            </div>
-                            <div class="mt-6 flex justify-end">
-                                <button class="btn-primary btn-save">
-                                    <span class="material-symbols-outlined">save</span>
-                                    <span>Save Changes</span>
-                                </button>
                             </div>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="admin-card p-6">
-                            <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Key Statistics
-                            </h3>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                <div>
-                                    <label class="admin-label">Years Exp.</label>
-                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
-                                        value="05+">
-                                </div>
-                                <div>
-                                    <label class="admin-label">Projects</label>
-                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
-                                        name="stat_projects" value="50+">
-                                </div>
-                                <div>
-                                    <label class="admin-label">Clients</label>
-                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
-                                        value="20">
-                                </div>
-                                <div>
-                                    <label class="admin-label">Awards</label>
-                                    <input type="text" class="admin-input text-center font-mono text-[#c5a57a]"
-                                        value="03">
-                                </div>
-                            </div>
+                <!-- Stats Section (Full Width) -->
+                <div class="admin-card p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Key Statistics</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div>
+                            <label class="admin-label text-center block mb-2">Projects</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold"
+                                name="stat_projects" value="50+">
+                        </div>
+                        <div>
+                            <label class="admin-label text-center block mb-2">Clients</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="30+">
+                        </div>
+                        <div>
+                            <label class="admin-label text-center block mb-2">Years Exp.</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="5+">
+                        </div>
+                        <div>
+                            <label class="admin-label text-center block mb-2">Lines of Code</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="15K+">
+                        </div>
+                        <div>
+                            <label class="admin-label text-center block mb-2">Open Source</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="10+">
+                        </div>
+                        <div>
+                            <label class="admin-label text-center block mb-2">Satisfaction</label>
+                            <input type="text"
+                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="99%">
                         </div>
                     </div>
                 </div>
