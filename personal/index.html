@@ -38,10 +38,30 @@
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center gap-8">
-                    <a href="#about" class="nav-link text-gray-300">Hakkımda</a>
-                    <a href="#career" class="nav-link text-gray-300">Kariyer</a>
-                    <a href="#projects" class="nav-link text-gray-300">Projeler</a>
-                    <a href="#contact" class="nav-link text-gray-300">İletişim</a>
+                    <a href="#about"
+                        class="relative group text-gray-300 hover:text-accent transition-colors duration-300">
+                        Hakkımda
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#career"
+                        class="relative group text-gray-300 hover:text-accent transition-colors duration-300">
+                        Kariyer
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#projects"
+                        class="relative group text-gray-300 hover:text-accent transition-colors duration-300">
+                        Projeler
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact"
+                        class="relative group text-gray-300 hover:text-accent transition-colors duration-300">
+                        İletişim
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+                    </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -736,14 +756,16 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
                     <!-- Contact Form -->
                     <div class="reveal h-full">
-                        <div class="contact-card !p-8 h-full flex flex-col">
+                        <!-- Contact Card (Tailwind Version) -->
+                        <div
+                            class="h-full p-8 rounded-2xl bg-white/[0.03] border border-white/[0.08] transition-all duration-300 hover:border-accent/30 hover:bg-white/[0.05] flex flex-col">
                             <form action="#" class="space-y-6 flex-1 flex flex-col" method="POST">
                                 <div class="grid grid-cols-2 gap-6">
                                     <input
-                                        class="form-input w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 placeholder:text-[#9db2b9] px-4 text-sm transition-all"
+                                        class="w-full rounded-lg h-13 px-4 py-3 text-sm text-[#e0e0e0] placeholder-[#9db2b9] bg-[#1c2427] border border-[#3b4d54] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                                         id="name" placeholder="İsim" type="text" />
                                     <select
-                                        class="form-select w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 px-4 text-sm transition-all">
+                                        class="w-full rounded-lg h-13 px-4 py-3 text-sm text-[#e0e0e0] bg-[#1c2427] border border-[#3b4d54] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all appearance-none cursor-pointer">
                                         <option value="project" class="bg-[#1c2427]">Proje Teklifi</option>
                                         <option value="collab" class="bg-[#1c2427]">İşbirliği</option>
                                         <option value="job" class="bg-[#1c2427]">İş Fırsatı</option>
@@ -751,13 +773,13 @@
                                     </select>
                                 </div>
                                 <input
-                                    class="form-input w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent h-13 placeholder:text-[#9db2b9] px-4 text-sm transition-all"
+                                    class="w-full rounded-lg h-13 px-4 py-3 text-sm text-[#e0e0e0] placeholder-[#9db2b9] bg-[#1c2427] border border-[#3b4d54] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all"
                                     id="email" placeholder="E-posta" type="email" />
                                 <textarea
-                                    class="form-textarea w-full rounded-lg text-[#e0e0e0] focus:outline-0 focus:ring-2 focus:ring-accent/50 border border-[#3b4d54] bg-[#1c2427] focus:border-accent placeholder:text-[#9db2b9] p-4 text-sm transition-all resize-none flex-1"
+                                    class="w-full flex-1 rounded-lg p-4 text-sm text-[#e0e0e0] placeholder-[#9db2b9] bg-[#1c2427] border border-[#3b4d54] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all resize-none"
                                     id="message" placeholder="Mesajınız..." rows="4"></textarea>
                                 <button
-                                    class="w-full cursor-pointer flex items-center justify-center gap-2 rounded-lg h-14 px-6 bg-accent text-white text-sm font-bold hover:bg-opacity-90 transition-all hover:shadow-lg hover:shadow-accent/30 mt-auto"
+                                    class="w-full h-14 mt-auto rounded-lg bg-accent text-white text-sm font-bold flex items-center justify-center gap-2 hover:bg-opacity-90 hover:shadow-[0_4px_15px_rgba(197,165,122,0.3)] transition-all duration-300"
                                     type="submit">
                                     <span>Gönder</span>
                                     <span class="material-symbols-outlined text-base">send</span>
@@ -766,37 +788,44 @@
                         </div>
                     </div>
 
-                    <!-- Contact Info + Availability -->
+                    <!-- Contact Info -->
                     <div class="reveal h-full flex flex-col gap-6 relative z-10">
-                        <!-- Direct Contact -->
-                        <div class="contact-card !p-8">
+                        <!-- Direct Contact Card (Tailwind Version) -->
+                        <div
+                            class="p-8 rounded-2xl bg-white/[0.03] border border-white/[0.08] transition-all duration-300 hover:border-accent/30 hover:bg-white/[0.05] group">
                             <div class="space-y-6">
-                                <a href="mailto:hello@developer.com" class="flex items-center gap-4 group">
-                                    <div class="contact-icon-box">
+                                <a href="mailto:hello@developer.com" class="flex items-center gap-4 group/item">
+                                    <div
+                                        class="w-12 h-12 min-w-[3rem] rounded-xl bg-accent/15 flex items-center justify-center transition-all duration-300 group-hover:bg-accent/25">
                                         <span class="material-symbols-outlined text-accent text-2xl">mail</span>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-[#9db2b9]">E-posta</p>
-                                        <p class="text-white font-medium group-hover:text-accent transition-colors">
+                                        <p class="text-xs text-[#9db2b9] mb-0.5">E-posta</p>
+                                        <p
+                                            class="text-white font-medium group-hover/item:text-accent transition-colors">
                                             hello@developer.com</p>
                                     </div>
                                 </a>
-                                <a href="tel:+905551234567" class="flex items-center gap-4 group">
-                                    <div class="contact-icon-box">
+                                <a href="tel:+905551234567" class="flex items-center gap-4 group/item">
+                                    <div
+                                        class="w-12 h-12 min-w-[3rem] rounded-xl bg-accent/15 flex items-center justify-center transition-all duration-300 group-hover:bg-accent/25">
                                         <span class="material-symbols-outlined text-accent text-2xl">phone</span>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-[#9db2b9]">Telefon</p>
-                                        <p class="text-white font-medium group-hover:text-accent transition-colors">+90
+                                        <p class="text-xs text-[#9db2b9] mb-0.5">Telefon</p>
+                                        <p
+                                            class="text-white font-medium group-hover/item:text-accent transition-colors">
+                                            +90
                                             555 123 45 67</p>
                                     </div>
                                 </a>
                                 <div class="flex items-center gap-4">
-                                    <div class="contact-icon-box">
+                                    <div
+                                        class="w-12 h-12 min-w-[3rem] rounded-xl bg-accent/15 flex items-center justify-center transition-all duration-300 group-hover:bg-accent/25">
                                         <span class="material-symbols-outlined text-accent text-2xl">location_on</span>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-[#9db2b9]">Konum</p>
+                                        <p class="text-xs text-[#9db2b9] mb-0.5">Konum</p>
                                         <p class="text-white font-medium">İstanbul, Türkiye</p>
                                     </div>
                                 </div>
@@ -804,7 +833,8 @@
                         </div>
 
                         <!-- Availability -->
-                        <div class="availability-badge !p-8 flex-1 flex items-center">
+                        <div
+                            class="p-8 flex-1 flex items-center rounded-2xl border border-accent/30 bg-[linear-gradient(135deg,rgba(197,165,122,0.15),rgba(19,127,236,0.15))]">
                             <div class="flex items-center gap-4">
                                 <span class="relative flex h-4 w-4">
                                     <span
@@ -861,7 +891,8 @@
 
                     <!-- Social Icons -->
                     <div class="flex items-center gap-5">
-                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                        <a class="text-[#9db2b9] hover:text-accent transition-all duration-300 transform hover:-translate-y-1 inline-block"
+                            href="#">
                             <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
                                 stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
                                 <path
@@ -870,7 +901,8 @@
                                 <path d="M9 18c-4.51 2-5-2-7-2"></path>
                             </svg>
                         </a>
-                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                        <a class="text-[#9db2b9] hover:text-accent transition-all duration-300 transform hover:-translate-y-1 inline-block"
+                            href="#">
                             <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
                                 stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
                                 <path
@@ -880,7 +912,8 @@
                                 <circle cx="4" cy="4" r="2"></circle>
                             </svg>
                         </a>
-                        <a class="text-[#9db2b9] hover:text-accent transition-colors" href="#">
+                        <a class="text-[#9db2b9] hover:text-accent transition-all duration-300 transform hover:-translate-y-1 inline-block"
+                            href="#">
                             <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round"
                                 stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="20">
                                 <circle cx="12" cy="12" r="10"></circle>
@@ -895,6 +928,13 @@
         </footer>
 
     </div>
+
+    <!-- Back To Top Button -->
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accent text-white flex items-center justify-center translate-y-5 opacity-0 invisible transition-all duration-300 z-[1000] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(197,165,122,0.5)] cursor-pointer border-none shadow-[0_4px_20px_rgba(197,165,122,0.4)]"
+        aria-label="Yukarı çık">
+        <span class="material-symbols-outlined">keyboard_arrow_up</span>
+    </button>
 
     <!-- JavaScript Modules -->
     <script src="assets/js/main.js"></script>

@@ -17,7 +17,8 @@
 
         init: function () {
             this.element = document.createElement('div');
-            this.element.className = 'scroll-progress';
+            // styles.css: fixed top-0 left-0 h-3px bg-gradient... z-9999
+            this.element.className = 'fixed top-0 left-0 h-[3px] z-[9999] bg-gradient-to-r from-[#137fec] to-[#c5a57a] transition-all duration-100 ease-linear';
             document.body.appendChild(this.element);
         },
 
@@ -33,16 +34,16 @@
     // ==========================================
     // BACK TO TOP BUTTON
     // ==========================================
+    // ==========================================
+    // BACK TO TOP BUTTON
+    // ==========================================
     const BackToTop = {
         element: null,
         threshold: 500,
 
         init: function () {
-            this.element = document.createElement('button');
-            this.element.className = 'back-to-top';
-            this.element.innerHTML = '<span class="material-symbols-outlined">keyboard_arrow_up</span>';
-            this.element.setAttribute('aria-label', 'Yukarı çık');
-            document.body.appendChild(this.element);
+            this.element = document.getElementById('back-to-top');
+            if (!this.element) return;
 
             this.element.addEventListener('click', () => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -51,10 +52,17 @@
 
         update: function () {
             if (!this.element) return;
+
+            // Tailwind classes for visibility animation
+            // Default (Hide): opacity-0 invisible translate-y-5
+            // Show: opacity-100 visible translate-y-0
+
             if (window.scrollY > this.threshold) {
-                this.element.classList.add('visible');
+                this.element.classList.remove('opacity-0', 'invisible', 'translate-y-5');
+                this.element.classList.add('opacity-100', 'visible', 'translate-y-0');
             } else {
-                this.element.classList.remove('visible');
+                this.element.classList.add('opacity-0', 'invisible', 'translate-y-5');
+                this.element.classList.remove('opacity-100', 'visible', 'translate-y-0');
             }
         }
     };
@@ -105,10 +113,13 @@
             const currentScroll = window.scrollY;
 
             // Scroll efekti
+            // styles.css: background: rgba(12, 20, 25, 0.4) !important; backdrop-filter: blur(20px);
+            const scrollClasses = ['bg-[#0c1419]/40', 'backdrop-blur-[20px]'];
+
             if (currentScroll > 50) {
-                this.navbar.classList.add('scrolled');
+                this.navbar.classList.add(...scrollClasses);
             } else {
-                this.navbar.classList.remove('scrolled');
+                this.navbar.classList.remove(...scrollClasses);
             }
 
             // Gizle/Göster
