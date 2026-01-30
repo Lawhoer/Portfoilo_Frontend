@@ -113,7 +113,6 @@ body {
 
 .admin-card:hover {
     border-color: var(--border-accent);
-    background: var(--bg-card-hover);
 }
 
 /* Timeline Item Style */
