@@ -34,9 +34,6 @@
     // ==========================================
     // BACK TO TOP BUTTON
     // ==========================================
-    // ==========================================
-    // BACK TO TOP BUTTON
-    // ==========================================
     const BackToTop = {
         element: null,
         threshold: 500,
@@ -53,16 +50,30 @@
         update: function () {
             if (!this.element) return;
 
-            // Tailwind classes for visibility animation
-            // Default (Hide): opacity-0 invisible translate-y-5
-            // Show: opacity-100 visible translate-y-0
-
+            // Visibility Show/Hide
             if (window.scrollY > this.threshold) {
                 this.element.classList.remove('opacity-0', 'invisible', 'translate-y-5');
-                this.element.classList.add('opacity-100', 'visible', 'translate-y-0');
+                this.element.classList.add('opacity-100', 'visible');
             } else {
                 this.element.classList.add('opacity-0', 'invisible', 'translate-y-5');
-                this.element.classList.remove('opacity-100', 'visible', 'translate-y-0');
+                this.element.classList.remove('opacity-100', 'visible');
+            }
+
+            // Prevent overlapping with footer / social icons
+            const footer = document.querySelector('footer');
+            if (footer) {
+                const footerRect = footer.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                // If the footer is visible on the screen
+                if (footerRect.top < windowHeight) {
+                    // Push the button up dynamically
+                    const visibleFooterHeight = windowHeight - footerRect.top;
+                    this.element.style.bottom = `${visibleFooterHeight + 32}px`; // 32px forms the base bottom padding
+                } else {
+                    // Reset to original position
+                    this.element.style.bottom = '32px';
+                }
             }
         }
     };
@@ -72,40 +83,10 @@
     // ==========================================
     const Navigation = {
         navbar: null,
-        mobileMenu: null,
-        mobileMenuBtn: null,
-        mobileMenuClose: null,
-        mobileMenuOverlay: null,
         lastScroll: 0,
 
         init: function () {
             this.navbar = document.getElementById('navbar');
-            this.mobileMenu = document.getElementById('mobile-menu');
-            this.mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            this.mobileMenuClose = document.getElementById('mobile-menu-close');
-            this.mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-
-            this.bindEvents();
-        },
-
-        bindEvents: function () {
-            if (this.mobileMenuBtn && this.mobileMenu) {
-                this.mobileMenuBtn.addEventListener('click', () => this.openMenu());
-                this.mobileMenuClose?.addEventListener('click', () => this.closeMenu());
-                this.mobileMenuOverlay?.addEventListener('click', () => this.closeMenu());
-            }
-        },
-
-        openMenu: function () {
-            this.mobileMenu?.classList.add('open');
-            this.mobileMenuOverlay?.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        },
-
-        closeMenu: function () {
-            this.mobileMenu?.classList.remove('open');
-            this.mobileMenuOverlay?.classList.add('hidden');
-            document.body.style.overflow = '';
         },
 
         update: function () {
@@ -157,6 +138,7 @@
             this.elements.forEach(el => this.observer.observe(el));
         }
     };
+    window.RevealOnScroll = RevealOnScroll;
 
     // ==========================================
     // SMOOTH SCROLL
@@ -198,7 +180,6 @@
         ScrollProgress.init();
         BackToTop.init();
         Navigation.init();
-        RevealOnScroll.init();
         SmoothScroll.init();
         FooterYear.init();
 
