@@ -6,11 +6,8 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Admin - Edit Project</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Caveat:wght@400;700&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
     <link href="assets/css/admin.css" rel="stylesheet" />
     <script>
         tailwind.config = {
@@ -20,204 +17,318 @@
                     colors: {
                         primary: "#cfa66f",
                         "primary-hover": "#b8905a",
-                        "background-light": "#f8f9fa",
                         "background-dark": "#0c1419",
-                        "card-dark": "rgba(255, 255, 255, 0.03)",
-                        accent: "#c5a57a", // Added to match personal theme alias
+                        accent: "#c5a57a",
                     },
                     fontFamily: {
                         sans: ["Space Grotesk", "sans-serif"],
                         handwriting: ["Caveat", "cursive"],
-                        display: ["Space Grotesk", "sans-serif"],
                     }
                 },
             },
         };
     </script>
     <style>
-        /* Specific overrides for the edit page to match personal style */
         .project-input {
             background: transparent !important;
             border: 1px dashed rgba(255, 255, 255, 0.2) !important;
             color: inherit;
             transition: all 0.3s;
         }
-
         .project-input:hover,
         .project-input:focus {
             background: rgba(255, 255, 255, 0.05) !important;
             border-color: #c5a57a !important;
+            outline: none;
+        }
+        .img-card {
+            position: relative;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .img-card img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s; }
+        .img-card:hover img { transform: scale(1.05); }
+        .img-card .img-overlay {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.6);
+            opacity: 0; transition: opacity 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+            backdrop-filter: blur(2px);
+        }
+        .img-card:hover .img-overlay { opacity: 1; }
+        .img-action-btn {
+            width:2.5rem; height:2.5rem; border-radius:50%;
+            background: rgba(255,255,255,0.1);
+            display:flex; align-items:center; justify-content:center;
+            color:white; transition: all 0.2s; cursor:pointer; border:none;
+        }
+        .img-action-btn:hover { background: rgba(197,165,122,0.3); color:#c5a57a; }
+        .img-action-btn.del:hover { background: rgba(239,68,68,0.2); color:#f87171; }
+
+        /* ── Drag & Drop ─────────────────────────────────── */
+        .img-card {
+            cursor: default;
+        }
+        .img-card[draggable="true"] {
+            cursor: grab;
+        }
+        .img-card[draggable="true"]:active {
+            cursor: grabbing;
         }
 
-        .decorative-frame {
-            border-radius: 1rem;
+        /* Drag handle icon shown on hover */
+        .img-drag-handle {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.6);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+            z-index: 4;
+            backdrop-filter: blur(4px);
         }
+        .img-card[draggable="true"]:hover .img-drag-handle {
+            opacity: 1;
+        }
+
+        /* Dragging state */
+        .img-card-dragging {
+            opacity: 0.35 !important;
+            transform: scale(0.97);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            outline: 2px solid rgba(197,165,122,0.5) !important;
+        }
+
+        /* Drop indicator lines */
+        .img-card-drag-over-top::before,
+        .img-card-drag-over-bottom::after {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, #c5a57a, transparent);
+            border-radius: 2px;
+            animation: dragIndicatorPulse 0.75s ease-in-out infinite alternate;
+        }
+        .img-card-drag-over-top::before  { margin-bottom: 2px; }
+        .img-card-drag-over-bottom::after { margin-top: 2px; }
+
+        @keyframes dragIndicatorPulse {
+            from { opacity: 0.5; }
+            to   { opacity: 1;   }
+        }
+
+        /* Reorder saving overlay (bottom-right, like career page) */
+        #reorder-saving-indicator {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(197,165,122,0.15);
+            border: 1px solid rgba(197,165,122,0.4);
+            color: #c5a57a;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            align-items: center;
+            gap: 8px;
+        }
+        #reorder-saving-indicator.visible {
+            display: flex;
+        }
+
+        /* Lightbox */
+        #lightbox {
+            position:fixed; inset:0; background:rgba(0,0,0,0.9);
+            display:none; align-items:center; justify-content:center;
+            z-index:9999; cursor:zoom-out;
+        }
+        #lightbox.open { display:flex; }
+        #lightbox img { max-width:90vw; max-height:90vh; border-radius:0.5rem; }
+
+        /* Toggle switch */
+        .toggle-track {
+            width:2.75rem; height:1.5rem; border-radius:9999px;
+            background: rgba(255,255,255,0.1);
+            transition: background 0.2s; cursor:pointer; position:relative;
+        }
+        .toggle-track.on { background: #c5a57a; }
+        .toggle-thumb {
+            position:absolute; top:2px; left:2px;
+            width:1.25rem; height:1.25rem; border-radius:50%;
+            background:white; transition:transform 0.2s;
+        }
+        .toggle-track.on .toggle-thumb { transform:translateX(1.25rem); }
     </style>
 </head>
 
 <body class="bg-[#0c1419] text-white min-h-screen font-sans overflow-hidden">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
-            <div class="h-20 flex items-center px-8 border-b border-white/10">
-                <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
-                    href="../personal/index.html">
-                    JD<span class="text-[#c5a57a]">.</span><span
-                        class="text-[#c5a57a] font-handwriting text-xl ml-1">Admin</span>
-                </a>
-            </div>
-            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-                <a href="dashboard.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
-                    <span class="material-symbols-outlined icon">dashboard</span>
-                    <span class="font-medium">Dashboard</span>
-                </a>
-                <a href="about.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
-                    <span class="material-symbols-outlined icon">person</span>
-                    <span class="font-medium">About Me</span>
-                </a>
-                <a href="career.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
-                    <span class="material-symbols-outlined icon">work</span>
-                    <span class="font-medium">Career</span>
-                </a>
-                <a href="projects.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
-                    <span class="material-symbols-outlined icon">folder_open</span>
-                    <span class="font-medium">Projects</span>
-                </a>
-                <a href="settings.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
-                    <span class="material-symbols-outlined icon">settings</span>
-                    <span class="font-medium">Settings</span>
-                </a>
-                <a href="messages.html"
-                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
-                    <span class="material-symbols-outlined icon">mail</span>
-                    <span class="font-medium">Messages</span>
-                </a>
-            </nav>
+<div class="flex h-screen">
 
-            </nav>
-            <div class="p-4 border-t border-white/10 space-y-2">
-                <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
-                    <span class="material-symbols-outlined text-lg">logout</span>
-                    <span>Logout</span>
-                </button>
-                <a href="../personal/index.html" target="_blank"
-                    class="w-full btn-primary text-xs flex items-center justify-center gap-2 h-10">
-                    <span class="material-symbols-outlined text-lg">open_in_new</span>
-                    <span>View Site</span>
-                </a>
-            </div>
-        </aside>
+    <!-- Sidebar -->
+    <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
+        <div class="h-20 flex items-center px-8 border-b border-white/10">
+            <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
+                href="../personal/index.html">
+                JD<span class="text-[#c5a57a]">.</span><span class="text-[#c5a57a] font-handwriting text-xl ml-1">Admin</span>
+            </a>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="dashboard.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                <span class="material-symbols-outlined icon">dashboard</span><span class="font-medium">Dashboard</span>
+            </a>
+            <a href="about.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                <span class="material-symbols-outlined icon">person</span><span class="font-medium">About Me</span>
+            </a>
+            <a href="career.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                <span class="material-symbols-outlined icon">work</span><span class="font-medium">Career</span>
+            </a>
+            <a href="projects.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
+                <span class="material-symbols-outlined icon">folder_open</span><span class="font-medium">Projects</span>
+            </a>
+            <a href="settings.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                <span class="material-symbols-outlined icon">settings</span><span class="font-medium">Settings</span>
+            </a>
+            <a href="messages.html" class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                <span class="material-symbols-outlined icon">mail</span><span class="font-medium">Messages</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10 space-y-2">
+            <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
+                <span class="material-symbols-outlined text-lg">logout</span><span>Logout</span>
+            </button>
+            <a href="../personal/index.html" target="_blank"
+                class="w-full btn-primary text-xs flex items-center justify-center gap-2 h-10">
+                <span class="material-symbols-outlined text-lg">open_in_new</span><span>View Site</span>
+            </a>
+        </div>
+    </aside>
 
-        <!-- Main Content -->
-        <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
-            <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
-                style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
+        <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+            style="background-image:url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
 
-            <!-- Content Area (Similar to Personal Site Projects Section) -->
-            <div class="flex-1 overflow-auto p-8 z-10 relative flex flex-col items-center">
+        <div class="flex-1 overflow-auto p-8 z-10 relative flex flex-col items-center">
 
-                <header class="w-full max-w-7xl flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <!-- Header -->
+            <header class="w-full max-w-7xl flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel</p>
+                    <h1 id="page-title" class="text-3xl md:text-4xl font-bold text-white tracking-tight">
+                        <span class="skeleton-pulse inline-block w-48 h-8 rounded bg-white/10"></span>
+                    </h1>
+                    <p class="text-gray-400 mt-2 text-sm">Modify project details, images, and publish status.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="btn-cancel" class="btn-secondary text-xs flex items-center gap-2 h-10 px-5" onclick="history.back()">
+                        <span class="material-symbols-outlined text-lg">arrow_back</span>
+                        <span>Cancel</span>
+                    </button>
+                    <button id="btn-save" class="btn-primary text-xs flex items-center gap-2 h-10 px-5">
+                        <span class="material-symbols-outlined text-lg">save</span>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Body Grid -->
+            <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+
+                <!-- Left: Details Panel -->
+                <div class="order-2 lg:order-1 lg:col-span-4 space-y-5">
+
+                    <!-- Hidden project ID -->
+                    <input type="hidden" id="project-id" value="">
+
+                    <!-- Title -->
                     <div>
-                        <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel
-                        </p>
-                        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Edit Project</h1>
-                        <p class="text-gray-400 mt-2 text-sm max-w-lg">Modify your project details, images, and
-                            presentation.</p>
+                        <p class="font-handwriting text-[#c5a57a] text-lg pl-1">// featured project</p>
+                        <input type="text" id="project-title"
+                            class="project-input mt-1 text-2xl font-bold text-white w-full rounded px-3 py-2"
+                            placeholder="Project Title" />
                     </div>
-                    <div class="flex items-center gap-4">
-                        <button class="btn-secondary text-xs flex items-center gap-2 h-10 px-6"
-                            onclick="history.back()">
-                            <span class="material-symbols-outlined text-lg">arrow_back</span>
-                            <span>Cancel</span>
-                        </button>
-                        <button class="btn-primary text-xs flex items-center gap-2 btn-save h-10 px-6">
-                            <span class="material-symbols-outlined text-lg">save</span>
-                            <span>Save Changes</span>
-                        </button>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="text-xs text-gray-500 uppercase tracking-wider block mb-1.5">Description</label>
+                        <textarea id="project-description" rows="6"
+                            class="project-input w-full rounded px-3 py-2 text-sm leading-relaxed text-slate-300 resize-none"
+                            placeholder="Describe your project…"></textarea>
                     </div>
-                </header>
 
-                <!-- Project Container -->
-                <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
+                    <!-- Project URL -->
+                    <div>
+                        <label class="text-xs text-gray-500 uppercase tracking-wider block mb-1.5">Project Link URL</label>
+                        <input type="url" id="project-url"
+                            class="project-input w-full rounded px-3 py-2 text-sm text-[#c5a57a]"
+                            placeholder="https://github.com/…" />
+                    </div>
 
-                    <!-- Left: Text Inputs -->
-                    <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4 space-y-6">
+                    <!-- isActive Toggle -->
+                    <div class="flex items-center justify-between admin-card p-4 rounded-xl">
                         <div>
-                            <input type="text"
-                                class="project-input font-handwriting text-[#c5a57a] text-xl w-full bg-transparent border-none focus:ring-0 p-0"
-                                value="// featured project" />
-                            <input type="text"
-                                class="project-input mt-2 text-3xl font-bold text-white sm:text-4xl w-full rounded p-2"
-                                value="E-commerce Platform API" />
+                            <p class="text-sm font-semibold text-white">Published</p>
+                            <p class="text-xs text-gray-500 mt-0.5">Visible on the portfolio site</p>
                         </div>
-                        <div>
-                            <textarea rows="5"
-                                class="project-input w-full rounded p-3 text-base leading-relaxed text-slate-400 bg-transparent">A robust, scalable backend for a modern e-commerce platform, featuring secure authentication, product management, and an integrated payment gateway.</textarea>
-                        </div>
-                        <div>
-                            <label class="text-xs text-gray-500 block mb-1">Project Link URL</label>
-                            <input type="text" class="project-input w-full rounded p-2 text-sm text-[#c5a57a]"
-                                value="https://github.com/username/project" />
+                        <div id="toggle-active" class="toggle-track" onclick="toggleActive()">
+                            <div class="toggle-thumb"></div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Right: Project Gallery Grid -->
-                    <div class="order-1 lg:order-2 lg:col-span-8">
-                        <div class="grid grid-cols-2 gap-4" id="project-images-grid">
-
-                            <!-- Existing Image Dummy -->
-                            <div
-                                class="relative group rounded-xl overflow-hidden aspect-video bg-[#1a1a1a] border border-white/5">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
-                                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-
-                                <!-- Hover Actions -->
-                                <div
-                                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-3 transition-opacity duration-200 backdrop-blur-[2px]">
-                                    <button
-                                        onclick="AdminApp.openLightbox(this.closest('.group').querySelector('img').src)"
-                                        class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white hover:text-[#c5a57a] transition-colors backdrop-blur-md"
-                                        title="View Fullscreen">
-                                        <span class="material-symbols-outlined text-xl">visibility</span>
-                                    </button>
-                                    <button onclick="this.closest('.group').remove()"
-                                        class="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-red-500/20 text-white hover:text-red-400 transition-colors backdrop-blur-md"
-                                        title="Delete Image">
-                                        <span class="material-symbols-outlined text-xl">delete</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Add New Image Button -->
-                            <label
-                                class="relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/10 hover:border-[#c5a57a] hover:bg-white/5 transition-all cursor-pointer aspect-video group">
-                                <div
-                                    class="flex flex-col items-center text-gray-400 group-hover:text-[#c5a57a] transition-colors">
-                                    <span class="material-symbols-outlined text-3xl mb-2">add_circle</span>
-                                    <span class="text-sm font-medium">Add Images</span>
-                                </div>
-                                <input type="file" multiple accept="image/*" class="hidden"
-                                    onchange="AdminApp.handleImageUpload(this)">
-                            </label>
-                        </div>
+                <!-- Right: Image Gallery -->
+                <div class="order-1 lg:order-2 lg:col-span-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-bold text-gray-400 uppercase tracking-wider">Project Images</h2>
+                        <span id="img-count" class="text-xs text-gray-600"></span>
                     </div>
 
+                    <!-- Image Grid -->
+                    <div id="project-images-grid" class="grid grid-cols-2 gap-4">
+                        <!-- Skeleton placeholders -->
+                        <div class="skeleton-pulse rounded-xl aspect-video bg-white/10"></div>
+                        <div class="skeleton-pulse rounded-xl aspect-video bg-white/10"></div>
+                    </div>
+
+                    <!-- Upload hint -->
+                    <p class="text-xs text-gray-600 mt-3 text-center">Images are uploaded immediately when selected.</p>
                 </div>
 
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
+</div>
 
-    <!-- Toast Container -->
-    <div id="toast-container"></div>
-    <!-- Scripts -->
-    <script src="assets/js/admin.js"></script>
-    <script src="assets/js/project-edit.js"></script>
+<!-- Lightbox -->
+<div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Preview">
+</div>
+
+<!-- Reorder Saving Indicator -->
+<div id="reorder-saving-indicator">
+    <span class="material-symbols-outlined text-base animate-spin">progress_activity</span>
+    Saving order...
+</div>
+
+<div id="toast-container"></div>
+
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/auth/auth.js"></script>
+<script src="assets/js/pages/project-edit.js"></script>
 </body>
-
 </html>

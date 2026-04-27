@@ -78,7 +78,6 @@
                 </a>
             </nav>
 
-            </nav>
             <div class="p-4 border-t border-white/10 space-y-2">
                 <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
                     <span class="material-symbols-outlined text-lg">logout</span>
@@ -117,22 +116,26 @@
                     <div class="lg:col-span-1">
                         <div class="admin-card p-6 flex flex-col items-center text-center h-full justify-center">
                             <div class="relative group">
-                                <!-- Image Container: w-64 h-80 (256px x 320px) to match personal site -->
-                                <div
-                                    class="w-64 h-80 rounded-2xl overflow-hidden mb-4 border-2 border-[#c5a57a]/30 group-hover:border-[#c5a57a] transition-all relative bg-black">
-                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=987&auto=format&fit=crop"
-                                        class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-60 group-hover:scale-105">
+                                <label
+                                    class="w-64 h-80 rounded-2xl overflow-hidden mb-4 border-2 border-[#c5a57a]/30 group-hover:border-[#c5a57a] transition-all relative block cursor-pointer">
+                                    <!-- Skeleton shown until about.js loads the real image -->
+                                    <div id="about_image_skeleton" class="w-full h-full skeleton-pulse bg-white/10 flex flex-col items-center justify-center gap-3">
+                                        <span class="material-symbols-outlined text-5xl text-gray-600">person</span>
+                                        <span class="text-xs text-gray-600 uppercase tracking-widest">Loading...</span>
+                                    </div>
+                                    <img id="about_image_preview" src=""
+                                        class="w-full h-full object-cover transition-all duration-500 group-hover:opacity-60 group-hover:scale-105 absolute inset-0 hidden">
 
-                                    <!-- Hover Overlay -->
                                     <div
-                                        class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer backdrop-blur-[2px]">
+                                        class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
                                         <div class="flex flex-col items-center gap-2">
                                             <span class="material-symbols-outlined text-white text-4xl">upload</span>
                                             <span class="text-white text-xs uppercase tracking-widest font-bold">Change
                                                 Photo</span>
                                         </div>
                                     </div>
-                                </div>
+                                    <input type="file" id="about_image_upload" class="hidden" accept="image/*" />
+                                </label>
                             </div>
 
                         </div>
@@ -146,19 +149,18 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
                                 <div>
                                     <label class="admin-label">Full Name</label>
-                                    <input type="text" class="admin-input" name="about_name" value="John Doe">
+                                    <input type="text" id="about_firstName" class="admin-input" placeholder="Full Name">
                                 </div>
                                 <div>
                                     <label class="admin-label">Job Title</label>
-                                    <input type="text" class="admin-input" value="Full-Stack Developer">
+                                    <input type="text" id="about_title" class="admin-input" placeholder="Job Title">
                                 </div>
                                 <div class="md:col-span-2 flex flex-col flex-1 h-full">
                                     <label class="admin-label">Bio</label>
                                     <div class="flex-1 flex flex-col h-full">
-                                        <textarea
-                                            class="admin-input resize-none w-full h-full min-h-[150px] flex-1">Passionate developer with 5+ years of experience crafting digital experiences. Specialized in React, Node.js, and modern web technologies.</textarea>
+                                        <textarea id="about_description" placeholder="Write something about yourself..."
+                                            class="admin-input resize-none w-full h-full min-h-[150px] flex-1"></textarea>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -167,59 +169,32 @@
 
                 <!-- Stats Section (Full Width) -->
                 <div class="admin-card p-6">
-                    <h3 class="text-lg font-bold text-white mb-4 border-b border-white/10 pb-2">Key Statistics</h3>
-                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Projects">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold"
-                                name="stat_projects" value="50+">
-                        </div>
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Clients">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="30+">
-                        </div>
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Years Exp.">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="5+">
-                        </div>
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Lines of Code">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="15K+">
-                        </div>
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Open Source">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="10+">
-                        </div>
-                        <div>
-                            <input type="text"
-                                class="w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all"
-                                value="Satisfaction">
-                            <input type="text"
-                                class="admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="99%">
-                        </div>
+                    <div class="flex items-center justify-between mb-4 pb-6 border-b border-white/10">
+                        <h3 class="text-lg font-bold text-white">Key Statistics</h3>
+                        <button id="btn-save-stats" class="btn-primary btn-sm flex items-center self-center">
+                            <span class="material-symbols-outlined text-base">save</span>
+                            <span>Save Stats</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" id="stats-grid">
+                        <!-- Skeleton stat cards — replaced by about.js -->
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
+                        <div class="skeleton-pulse rounded-xl bg-white/5 h-24"></div>
                     </div>
                 </div>
             </div>
         </main>
     </div>
     <div id="toast-container"></div>
-    <script src="assets/js/admin.js"></script>
-    <script src="assets/js/about.js"></script>
+    <!-- Scripts -->
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
+    <script src="assets/js/auth/auth.js"></script>
+    <script src="assets/js/pages/about.js"></script>
 </body>
 
 </html>

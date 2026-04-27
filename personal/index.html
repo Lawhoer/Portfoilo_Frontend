@@ -361,7 +361,7 @@
                     <div
                         class="sm:absolute sm:left-1/2 sm:-translate-x-1/2 flex items-center gap-2 cursor-default py-2 select-none">
                         <!-- Change Song Button (Left - Independent) -->
-                        <button id="change-song-btn"
+                        <button id="change-song-btn" data-track-btn="change_song"
                             class="w-8 h-8 rounded-full bg-transparent flex items-center justify-center text-slate-500 hover:text-accent transition-all duration-700 ease-in-out hover:rotate-180 focus:outline-none focus:ring-0 border-none outline-none origin-center"
                             title="Change Song">
                             <span class="material-symbols-outlined text-[22px] leading-none">sync</span>
@@ -373,7 +373,7 @@
                                 class="text-slate-400 text-sm font-medium tracking-wide group-hover:text-slate-200 transition-all duration-500 opacity-100">Devils
                                 Never Cry</span>
 
-                            <button id="play-song-btn"
+                            <button id="play-song-btn" data-track-btn="play_song"
                                 class="w-8 h-8 rounded-full bg-transparent flex items-center justify-center text-[#9db2b9] group-hover:text-accent group-hover:scale-110 transition-all duration-300 focus:outline-none focus:ring-0 border-none outline-none pointer-events-none"
                                 title="Play/Pause">
                                 <span id="play-icon"
@@ -400,6 +400,7 @@
 
     <!-- JavaScript Modules -->
     <script src="assets/js/api.js"></script>
+    <script src="assets/js/tracker.js"></script>
     <script src="assets/js/ui-renderer.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/music-player.js"></script>

@@ -30,7 +30,7 @@ const UiRenderer = {
     setImage(id, url) {
         const el = document.getElementById(id);
         if (el && url) {
-            el.src = url;
+            el.src = ApiService.getImageUrl(url);
             // Optionally remove grayscale filter or skeleton class when loaded
         }
     },
@@ -183,8 +183,11 @@ const UiRenderer = {
 
             images.forEach((img, i) => {
                 const isActive = i === 0;
+                const srcPath = img.imageUrl || img.url;
+                const fullImgSrc = srcPath ? ApiService.getImageUrl(srcPath) : './assets/image/placeholder.png';
+                
                 imagesHtml += `
-                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${proj.title} image ${i + 1}" src="${img.imageUrl || img.url || './assets/image/placeholder.png'}" />
+                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${proj.title} image ${i + 1}" src="${fullImgSrc}" />
                 `;
 
                 dotsHtml += `
@@ -194,7 +197,7 @@ const UiRenderer = {
             dotsHtml += `</div>`;
 
             html += `
-            <article class="project-item relative">
+            <article class="project-item relative" data-project-id="${proj.id}" data-project-title="${proj.title}">
                 <div class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-24 lg:px-8">
                     
                     <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4">
@@ -204,7 +207,9 @@ const UiRenderer = {
                             ${proj.description}
                         </p>
                         <div class="mt-8">
-                            <a class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark ${!hasLink ? 'opacity-50 cursor-not-allowed' : ''}"
+                             <a id="project-link-${idx}" 
+                                data-track-project="${proj.title}"
+                                class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark ${!hasLink ? 'opacity-50 cursor-not-allowed' : ''}"
                                 href="${projectUrl}" ${hasLink ? 'target="_blank"' : ''}>
                                 <svg class="h-5 w-5" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
@@ -225,10 +230,10 @@ const UiRenderer = {
                                 <div class="glare absolute inset-0 z-30 rounded-xl pointer-events-none mix-blend-overlay transition-opacity duration-300" style="opacity: 0;"></div>
                                 <div class="group/slider relative">
                                     <!-- Navigation -->
-                                    <button class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                    <button id="slider-prev-${idx}" class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
                                         <span class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_left</span>
                                     </button>
-                                    <button class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                    <button id="slider-next-${idx}" class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
                                         <span class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_right</span>
                                     </button>
 
@@ -330,6 +335,8 @@ const UiRenderer = {
 
             html += `
             <a class="hover:opacity-80 transition-all duration-300 transform hover:-translate-y-1 inline-block"
+                id="social-link-${s.platformName.toLowerCase().replace(/\s+/g, '-')}" 
+                data-platform="${s.platformName}"
                 href="${s.url}" target="_blank" aria-label="${s.platformName}">
                 <img src="assets/svg/icons/${svgName}" alt="${s.platformName}" class="w-5 h-5 object-contain [filter:brightness(0)_saturate(100%)_invert(61%)_sepia(18%)_saturate(623%)_hue-rotate(152deg)_brightness(100%)_contrast(91%)] hover:[filter:brightness(0)_saturate(100%)_invert(67%)_sepia(24%)_saturate(684%)_hue-rotate(345deg)_brightness(94%)_contrast(89%)] transition-all duration-300" />
             </a>

@@ -22,6 +22,16 @@ const ApiService = {
     },
 
     /**
+     * Constructs a full URL for an image path returned from the API
+     */
+    getImageUrl(path) {
+        if (!path) return '';
+        if (path.startsWith('http')) return path;
+        const base = API_BASE_URL.replace('/api', '');
+        return `${base}/${path.replace(/^\/+/, '')}`;
+    },
+
+    /**
      * Helper for posting data
      */
     async post(endpoint, data) {
@@ -63,15 +73,20 @@ const ApiService = {
     // --- Projects ---
     async getProjects(profileId) {
         // WithImages endpoint is usually needed for slider representations
-        const projects = await this.get(`/Projects/ByProfile/${profileId}/Ordered`);
-        if (!projects) return null;
+        const response = await this.get(`/Projects/ByProfile/${profileId}/Published/Ordered`);
+        if (!response) return null;
+        
+        // Unpack if backend wraps in { value: [...], Count: X }
+        const projects = Array.isArray(response) ? response : (response.value || []);
+        if (!projects || projects.length === 0) return [];
         
         // Fetch images for each project if they are not already included
         const projectsWithImages = await Promise.all(projects.map(async (p) => {
             if (!p.projectImages || p.projectImages.length === 0) {
                try {
-                   // Or call specific withImages endpoint if supported, else fallback
-                   p.projectImages = await this.get(`/ProjectImages/ByProject/${p.id}/Ordered`) || [];
+                   const imgRes = await this.get(`/ProjectImages/ByProject/${p.id}/Ordered`);
+                   // Unpack { value: [...] } wrapper if present
+                   p.projectImages = Array.isArray(imgRes) ? imgRes : (imgRes?.value || []);
                } catch(ex){
                    p.projectImages = [];
                }
@@ -90,11 +105,11 @@ const ApiService = {
     // --- Contact Message ---
     async sendContactMessage(profileId, name, email, subject, message) {
         return await this.post(`/ContactMessages`, {
-            profileId,
-            senderName: name,      // Mapped to assumed DTO property
-            senderEmail: email,    // Mapped to assumed DTO property
+            profileID: profileId,
+            senderName: name,
+            senderEmail: email,
             subject: subject,
-            message: message
+            messageBody: message
         });
     }
 };

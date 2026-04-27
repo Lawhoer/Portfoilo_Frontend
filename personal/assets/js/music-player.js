@@ -126,11 +126,17 @@ const MusicPlayer = (function () {
             audio.pause();
             isPlaying = false;
             updatePlayIcon();
+            if (typeof Tracker !== 'undefined') {
+                Tracker.trackMusic('music_pause', CONFIG.songs[currentSongIndex].title);
+            }
         } else {
             audio.play()
                 .then(() => {
                     isPlaying = true;
                     updatePlayIcon();
+                    if (typeof Tracker !== 'undefined') {
+                        Tracker.trackMusic('music_play', CONFIG.songs[currentSongIndex].title);
+                    }
                 })
                 .catch(err => {
                     console.error("Audio playback failed:", err);
@@ -238,6 +244,10 @@ const MusicPlayer = (function () {
 
         // 4. Yazı karıştırma animasyonu
         scrambleText(elements.songTitle, newTitle, CONFIG.scrambleDuration);
+
+        if (typeof Tracker !== 'undefined') {
+            Tracker.trackMusic('song_changed', newTitle);
+        }
 
         // 5. Temizlik - genişliği auto'ya çevir
         setTimeout(() => {

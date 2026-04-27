@@ -108,166 +108,144 @@
 
                     <!-- Search & Filter -->
                     <div class="p-4 border-b border-white/10 space-y-3">
-                        <div class="relative">
+                        <div class="relative flex-1">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <span class="material-symbols-outlined text-gray-500 text-lg">search</span>
                             </span>
-                            <input type="text"
+                            <input id="msg-search" type="text"
                                 class="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#c5a57a] focus:ring-1 focus:ring-[#c5a57a] transition-all"
                                 placeholder="Search messages...">
                         </div>
+                        <span id="unread-badge" style="display:none" class="px-2 py-0.5 text-xs font-bold bg-[#c5a57a] text-black rounded-full shrink-0"></span>
                         <div class="flex gap-2">
-                            <button
+                            <button id="filter-all"
                                 class="flex-1 py-1.5 text-xs font-medium rounded bg-white/10 text-white border border-white/10">All</button>
-                            <button
+                            <button id="filter-unread"
                                 class="flex-1 py-1.5 text-xs font-medium rounded hover:bg-white/5 text-gray-400 border border-transparent">Unread</button>
-                            <button
-                                class="flex-1 py-1.5 text-xs font-medium rounded hover:bg-white/5 text-gray-400 border border-transparent">Starred</button>
+                            <button id="filter-read"
+                                class="flex-1 py-1.5 text-xs font-medium rounded hover:bg-white/5 text-gray-400 border border-transparent">Read</button>
                         </div>
                     </div>
 
                     <!-- List Items -->
-                    <div class="flex-1 overflow-y-auto">
-                        <!-- Item 1 (Active) -->
-                        <div class="p-4 border-b border-white/5 bg-white/5 cursor-pointer relative group">
-                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#c5a57a]"></div>
-                            <div class="flex justify-between items-start mb-1">
-                                <h4 class="text-white font-bold text-sm">Sarah Jenkins</h4>
-                                <span class="text-xs text-[#c5a57a]">10:42 AM</span>
+                    <div id="msg-list" class="flex-1 overflow-y-auto divide-y divide-white/5">
+                        <!-- Skeleton message items — replaced by messages.js -->
+                        <div class="px-4 py-3 flex items-start gap-3">
+                            <div class="skeleton-pulse w-9 h-9 rounded-full bg-white/10 shrink-0 mt-0.5"></div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="skeleton-pulse h-3 w-28 rounded bg-white/10"></div>
+                                    <div class="skeleton-pulse h-2 w-10 rounded bg-white/10"></div>
+                                </div>
+                                <div class="skeleton-pulse h-2.5 w-full rounded bg-white/10"></div>
+                                <div class="skeleton-pulse h-2 w-3/4 rounded bg-white/10"></div>
                             </div>
-                            <p class="text-sm text-white font-medium mb-1 truncate">Project Inquiry: E-commerce Redesign
-                            </p>
-                            <p class="text-xs text-gray-500 truncate">Hi John, I saw your portfolio and was impressed by
-                                the e-commerce platform...</p>
                         </div>
-
-                        <!-- Item 2 -->
-                        <div
-                            class="p-4 border-b border-white/5 hover:bg-white/5 cursor-pointer transition-colors group opacity-80 hover:opacity-100">
-                            <div class="flex justify-between items-start mb-1">
-                                <h4 class="text-gray-300 group-hover:text-white font-bold text-sm transition-colors">
-                                    Tech Solutions Inc.</h4>
-                                <span class="text-xs text-gray-500">Yesterday</span>
+                        <div class="px-4 py-3 flex items-start gap-3">
+                            <div class="skeleton-pulse w-9 h-9 rounded-full bg-white/10 shrink-0 mt-0.5"></div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div>
+                                    <div class="skeleton-pulse h-2 w-10 rounded bg-white/10"></div>
+                                </div>
+                                <div class="skeleton-pulse h-2.5 w-full rounded bg-white/10"></div>
+                                <div class="skeleton-pulse h-2 w-2/3 rounded bg-white/10"></div>
                             </div>
-                            <p
-                                class="text-sm text-gray-400 group-hover:text-white font-medium mb-1 truncate transition-colors">
-                                Follow up on interview</p>
-                            <p class="text-xs text-gray-600 group-hover:text-gray-500 truncate transition-colors">Hello,
-                                just wanted to check in regarding the senior developer position...</p>
                         </div>
-
-                        <!-- Item 3 -->
-                        <div
-                            class="p-4 border-b border-white/5 hover:bg-white/5 cursor-pointer transition-colors group opacity-60 hover:opacity-100">
-                            <div class="flex justify-between items-start mb-1">
-                                <h4 class="text-gray-300 group-hover:text-white font-bold text-sm transition-colors">
-                                    David Chen</h4>
-                                <span class="text-xs text-gray-500">Oct 24</span>
+                        <div class="px-4 py-3 flex items-start gap-3">
+                            <div class="skeleton-pulse w-9 h-9 rounded-full bg-white/10 shrink-0 mt-0.5"></div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="skeleton-pulse h-3 w-32 rounded bg-white/10"></div>
+                                    <div class="skeleton-pulse h-2 w-10 rounded bg-white/10"></div>
+                                </div>
+                                <div class="skeleton-pulse h-2.5 w-5/6 rounded bg-white/10"></div>
+                                <div class="skeleton-pulse h-2 w-1/2 rounded bg-white/10"></div>
                             </div>
-                            <p
-                                class="text-sm text-gray-400 group-hover:text-white font-medium mb-1 truncate transition-colors">
-                                Question about your blog post</p>
-                            <p class="text-xs text-gray-600 group-hover:text-gray-500 truncate transition-colors">Great
-                                article on React hooks! I had a quick question about the custom hook...</p>
+                        </div>
+                        <div class="px-4 py-3 flex items-start gap-3">
+                            <div class="skeleton-pulse w-9 h-9 rounded-full bg-white/10 shrink-0 mt-0.5"></div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="skeleton-pulse h-3 w-20 rounded bg-white/10"></div>
+                                    <div class="skeleton-pulse h-2 w-10 rounded bg-white/10"></div>
+                                </div>
+                                <div class="skeleton-pulse h-2.5 w-full rounded bg-white/10"></div>
+                                <div class="skeleton-pulse h-2 w-4/5 rounded bg-white/10"></div>
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 flex items-start gap-3">
+                            <div class="skeleton-pulse w-9 h-9 rounded-full bg-white/10 shrink-0 mt-0.5"></div>
+                            <div class="flex-1 min-w-0 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <div class="skeleton-pulse h-3 w-36 rounded bg-white/10"></div>
+                                    <div class="skeleton-pulse h-2 w-10 rounded bg-white/10"></div>
+                                </div>
+                                <div class="skeleton-pulse h-2.5 w-3/4 rounded bg-white/10"></div>
+                                <div class="skeleton-pulse h-2 w-1/2 rounded bg-white/10"></div>
+                            </div>
                         </div>
                     </div>
+
                 </div>
 
                 <!-- Right: Message Detail -->
-                <div class="flex-1 flex flex-col bg-[#0c1419] overflow-hidden">
-                    <!-- Toolbar -->
-                    <div
-                        class="h-16 border-b border-white/10 flex justify-between items-center px-6 md:px-8 bg-[#0c1419]">
-                        <div class="flex gap-2">
-                            <button
-                                class="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                                title="Archive">
-                                <span class="material-symbols-outlined text-xl">archive</span>
-                            </button>
-                            <button
-                                class="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                                title="Mark as Spam">
-                                <span class="material-symbols-outlined text-xl">report</span>
-                            </button>
-                            <button
-                                class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
-                                title="Delete">
-                                <span class="material-symbols-outlined text-xl">delete</span>
-                            </button>
+                <div class="flex-1 flex flex-col relative z-0">
+                    
+                    <!-- EMPTY STATE -->
+                    <div id="msg-empty" class="flex-1 flex flex-col items-center justify-center gap-4 text-center px-8">
+                        <div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-4xl text-gray-600">mail_outline</span>
                         </div>
-                        <div class="flex gap-2">
-                            <button
-                                class="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
-                                <span class="material-symbols-outlined text-xl">chevron_left</span>
-                            </button>
-                            <button
-                                class="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
-                                <span class="material-symbols-outlined text-xl">chevron_right</span>
-                            </button>
-                        </div>
+                        <h3 class="text-xl font-bold text-gray-500">No message selected</h3>
+                        <p class="text-gray-600 text-sm max-w-xs">Click a message on the left to read it here.</p>
                     </div>
 
-                    <!-- Message Body -->
-                    <div class="flex-1 overflow-y-auto p-6 md:p-8">
-                        <div class="max-w-3xl mx-auto">
-                            <!-- Header Info -->
-                            <div class="flex justify-between items-start mb-8 pb-8 border-b border-white/10">
-                                <div class="flex gap-4">
-                                    <div
-                                        class="w-12 h-12 rounded-full bg-gradient-to-br from-[#cfa66f] to-[#b8905a] flex items-center justify-center text-black font-bold text-lg shadow-lg">
-                                        SJ
-                                    </div>
-                                    <div>
-                                        <h2 class="text-xl font-bold text-white mb-1">Project Inquiry: E-commerce
-                                            Redesign</h2>
-                                        <div class="flex items-center gap-2 text-sm text-gray-400">
-                                            <span class="font-medium text-gray-300">Sarah Jenkins</span>
-                                            <span>&lt;sarah.jenkins@example.com&gt;</span>
+                    <!-- MESSAGE VIEW -->
+                    <div id="msg-view" class="flex flex-col h-full" style="display:none">
+                        <!-- Toolbar -->
+                        <div class="h-16 flex-shrink-0 border-b border-white/10 flex items-center justify-between px-8 bg-[#0c1419]/50 backdrop-blur-md">
+                            <div class="flex gap-2">
+                                <button id="btn-read-msg" class="w-8 h-8 rounded hover:bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors group" title="Mark as read">
+                                    <span class="material-symbols-outlined text-[20px]">drafts</span>
+                                </button>
+                                <button id="btn-del-msg" class="w-8 h-8 rounded hover:bg-red-500/10 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors group" title="Delete">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                            <div class="flex gap-2 border-l border-white/10 pl-4">
+                                <span id="msg-nav-label" class="text-xs text-gray-500 mr-2 flex items-center"></span>
+                                <button id="btn-prev-msg" class="w-8 h-8 rounded hover:bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors disabled:opacity-30">
+                                    <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                                </button>
+                                <button id="btn-next-msg" class="w-8 h-8 rounded hover:bg-white/5 flex items-center justify-center text-gray-400 hover:text-white transition-colors disabled:opacity-30">
+                                    <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Content -->
+                        <div class="flex-1 overflow-y-auto w-full p-8">
+                            <div class="max-w-3xl mx-auto">
+                                <div class="mb-8">
+                                    <h2 id="msg-view-subject" class="text-2xl font-bold text-white mb-6"></h2>
+                                    <div class="flex items-start gap-4">
+                                        <div id="msg-view-avatar" class="w-10 h-10 rounded-full bg-[#c5a57a]/20 flex items-center justify-center text-[#c5a57a] font-bold shrink-0"></div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h3 id="msg-view-name" class="font-bold text-white text-base"></h3>
+                                                    <p id="msg-view-email" class="text-sm text-gray-400"></p>
+                                                </div>
+                                                <span id="msg-view-date" class="text-xs text-gray-500 shrink-0 ml-4"></span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="text-right">
-                                    <p class="text-sm text-gray-500 mb-2">Today, 10:42 AM</p>
-                                    <div class="flex justify-end gap-2">
-                                        <span
-                                            class="px-2 py-0.5 rounded text-xs font-medium bg-[#cfa66f]/10 text-[#cfa66f] border border-[#cfa66f]/20">Inquiry</span>
-                                    </div>
+                                
+                                <div class="prose prose-invert max-w-none text-gray-300">
+                                    <div id="msg-view-body" class="whitespace-pre-wrap text-sm leading-relaxed"></div>
                                 </div>
-                            </div>
 
-                            <!-- Content -->
-                            <div class="prose prose-invert max-w-none text-gray-300">
-                                <p>Hi John,</p>
-                                <p>I hope this email finds you well.</p>
-                                <p>I came across your portfolio while searching for developers who specialize in modern
-                                    React applications, and I was really impressed by the e-commerce platform case study
-                                    you featured. The attention to detail in the user interface and the seamless
-                                    checkout process is exactly what we are looking for.</p>
-                                <p>My company is currently looking to redesign our flagship online store. We are moving
-                                    away from a legacy Magento system to a headless architecture using Shopify Plus and
-                                    a custom React frontend.</p>
-                                <p>I would love to discuss your availability for a project of this scope. We are hoping
-                                    to kick off the design phase next month.</p>
-                                <p>Could you please let me know if you have time for a brief 15-minute call sometime
-                                    this week to discuss this further?</p>
-                                <p>Best regards,<br>
-                                    <strong>Sarah Jenkins</strong><br>
-                                    Product Director, FashionForward Inc.
-                                </p>
-                            </div>
-
-                            <!-- Reply Box -->
-                            <div class="mt-8 pt-8 border-t border-white/10">
-                                <div class="flex gap-4">
-                                    <button class="btn-primary flex items-center gap-2 px-6">
-                                        <span class="material-symbols-outlined text-lg">reply</span>
-                                        Reply
-                                    </button>
-                                    <button class="btn-secondary flex items-center gap-2 px-6">
-                                        <span class="material-symbols-outlined text-lg">forward</span>
-                                        Forward
-                                    </button>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -276,8 +254,10 @@
         </main>
     </div>
     <div id="toast-container"></div>
-    <script src="assets/js/admin.js"></script>
-    <script src="assets/js/messages.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
+    <script src="assets/js/auth/auth.js"></script>
+    <script src="assets/js/pages/messages.js"></script>
 </body>
 
 </html>

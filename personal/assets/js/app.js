@@ -108,6 +108,11 @@
         initModule('TiltEffect', typeof TiltEffect !== 'undefined' ? TiltEffect : undefined);
         initModule('ImageSlider', typeof ImageSlider !== 'undefined' ? ImageSlider : undefined);
 
+        // Analytics Tracker – tüm DOM hazır olduktan sonra başlat
+        if (typeof Tracker !== 'undefined') {
+            Tracker.init();
+        }
+
         console.log('App data ready, waiting for loader...');
 
         // Remove Loader
