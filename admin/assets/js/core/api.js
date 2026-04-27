@@ -124,6 +124,14 @@ window.AdminAPI = {
     async getFiles(profileId) { return this.request(`/Files/ByProfile/${profileId || this.CURRENT_PROFILE_ID}`); },
     async deleteFile(id) { return this.request(`/Files/${id}`, 'DELETE'); },
 
+    // ── PageEvents (raw table) ─────────────────────────────────────────────
+    async getPageEvents()                        { return this.request('/PageEvents'); },
+    async getPageEventsByType(type)              { return this.request(`/PageEvents/ByType/${type}`); },
+    async getPageEventsBySession(sessionId)      { return this.request(`/PageEvents/BySession/${sessionId}`); },
+    async getPageEventsByPath(path)              { return this.request(`/PageEvents/ByPath?path=${encodeURIComponent(path)}`); },
+    async getPageEventsByDateRange(from, to)     { return this.request(`/PageEvents/ByDateRange?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); },
+    async deletePageEvent(id)                    { return this.request(`/PageEvents/${id}`, 'DELETE'); },
+
     // ── Analytics ──────────────────────────────────────────────────────────
     // Response: { pageViews: { totals, last30Days }, projectClicks: [...] }
     async getAnalyticsSummary() { return this.request('/PageEvents/stats/summary'); },

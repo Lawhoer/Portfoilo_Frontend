@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin - Page Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link href="assets/css/admin.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#cfa66f",
+                        "primary-hover": "#b8905a",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#0c1419",
+                        "card-dark": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        sans: ["Space Grotesk", "sans-serif"],
+                        handwriting: ["Caveat", "cursive"],
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+
+<body class="bg-[#0c1419] text-white min-h-screen font-sans overflow-hidden">
+    <div class="flex h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-64 flex-shrink-0 border-r border-white/10 flex flex-col bg-[#0c1419]">
+            <div class="h-20 flex items-center px-8 border-b border-white/10">
+                <a class="text-2xl font-bold tracking-tighter text-white hover:text-[#c5a57a] transition-colors"
+                    href="../personal/index.html">
+                    JD<span class="text-[#c5a57a]">.</span><span
+                        class="text-[#c5a57a] font-handwriting text-xl ml-1">Admin</span>
+                </a>
+            </div>
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                <a href="dashboard.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">dashboard</span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="about.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">person</span>
+                    <span class="font-medium">About Me</span>
+                </a>
+                <a href="career.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">work</span>
+                    <span class="font-medium">Career</span>
+                </a>
+                <a href="projects.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">folder_open</span>
+                    <span class="font-medium">Projects</span>
+                </a>
+                <a href="settings.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">settings</span>
+                    <span class="font-medium">Settings</span>
+                </a>
+                <a href="messages.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">
+                    <span class="material-symbols-outlined icon">mail</span>
+                    <span class="font-medium">Messages</span>
+                </a>
+                <a href="events.html"
+                    class="sidebar-link flex items-center gap-4 px-4 py-3 rounded-lg text-[#c5a57a] bg-white/5">
+                    <span class="material-symbols-outlined icon">table_rows</span>
+                    <span class="font-medium">Events</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-white/10 space-y-2">
+                <button class="w-full btn-secondary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">logout</span>
+                    <span>Logout</span>
+                </button>
+                <a href="../personal/index.html" target="_blank"
+                    class="w-full btn-primary text-xs flex items-center justify-center gap-2 h-10">
+                    <span class="material-symbols-outlined text-lg">open_in_new</span>
+                    <span>View Site</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#0c1419] overflow-hidden relative">
+            <div class="absolute inset-0 pointer-events-none opacity-[0.03]"
+                style="background-image: url('https://www.heropatterns.com/patterns/texture-noise-dark.png');"></div>
+
+            <div class="flex-1 overflow-auto p-8 z-10 relative space-y-8">
+
+                <!-- Header -->
+                <header class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-6">
+                    <div class="flex-shrink-0">
+                        <p class="font-handwriting text-[#c5a57a] text-xl font-bold tracking-wide -mb-1">// admin panel</p>
+                        <h1 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Page Events</h1>
+                        <p class="text-gray-400 mt-2 text-sm max-w-lg">Raw event log from the database.</p>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center gap-3 w-full lg:w-auto">
+                        <!-- Search -->
+                        <div class="relative w-full md:w-64">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="material-symbols-outlined text-gray-500 text-lg">search</span>
+                            </span>
+                            <input id="search-input" type="text"
+                                class="w-full bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-white placeholder-gray-500 focus:outline-none focus:border-[#c5a57a] focus:ring-1 focus:ring-[#c5a57a] transition-all text-sm"
+                                placeholder="Path veya session ara...">
+                        </div>
+                        <!-- Type filter -->
+                        <select id="type-filter"
+                            class="bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-gray-300 focus:outline-none focus:border-[#c5a57a] focus:ring-1 focus:ring-[#c5a57a] transition-all w-full md:w-auto">
+                            <option value="">Tüm tipler</option>
+                            <option value="0">PageView</option>
+                            <option value="1">Click</option>
+                            <option value="2">FormSubmit</option>
+                            <option value="3">PageInViewed</option>
+                            <option value="4">ProjectClick</option>
+                            <option value="5">PageClosed</option>
+                            <option value="6">Custom</option>
+                        </select>
+                        <!-- Refresh -->
+                        <button id="btn-refresh"
+                            class="btn-secondary flex items-center justify-center gap-2 h-[42px] px-4 whitespace-nowrap text-sm">
+                            <span class="material-symbols-outlined text-lg">refresh</span>
+                            <span>Yenile</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-50"></div>
+                        <div class="relative z-10">
+                            <span class="text-blue-400 text-xs font-bold uppercase tracking-wider mb-1 block">Toplam Event</span>
+                            <span id="stat-total" class="text-3xl font-bold text-white tracking-tight">
+                                <span class="skeleton-pulse inline-block w-12 h-7 rounded bg-white/10"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-50"></div>
+                        <div class="relative z-10">
+                            <span class="text-purple-400 text-xs font-bold uppercase tracking-wider mb-1 block">Unique Session</span>
+                            <span id="stat-sessions" class="text-3xl font-bold text-white tracking-tight">
+                                <span class="skeleton-pulse inline-block w-12 h-7 rounded bg-white/10"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="admin-card relative overflow-hidden group h-32 flex flex-col justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-50"></div>
+                        <div class="relative z-10">
+                            <span class="text-orange-400 text-xs font-bold uppercase tracking-wider mb-1 block">Project Click</span>
+                            <span id="stat-pclicks" class="text-3xl font-bold text-white tracking-tight">
+                                <span class="skeleton-pulse inline-block w-12 h-7 rounded bg-white/10"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events Table -->
+                <div class="admin-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-400 min-w-[900px]">
+                            <thead class="bg-white/5 text-xs uppercase text-gray-300">
+                                <tr>
+                                    <th class="px-4 py-4 font-semibold text-center w-[60px]">ID</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[130px]">Tip</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[160px]">Path</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[120px]">Session</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[110px]">Element</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[70px]">Project</th>
+                                    <th class="px-4 py-4 font-semibold text-center">Extra</th>
+                                    <th class="px-4 py-4 font-semibold text-center w-[130px]">Zaman</th>
+                                </tr>
+                            </thead>
+                            <tbody id="events-table-body">
+                                <!-- skeleton -->
+                                <tr class="skeleton-row border-b border-white/5"><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 ml-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-4 w-24 rounded-full bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-48 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10 font-mono"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-16 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 mx-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-20 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td></tr>
+                                <tr class="skeleton-row border-b border-white/5"><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 ml-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-4 w-20 rounded-full bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-36 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-12 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 mx-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-16 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td></tr>
+                                <tr class="skeleton-row border-b border-white/5"><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 ml-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-4 w-28 rounded-full bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-52 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-8 rounded bg-white/10 mx-auto"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td><td class="px-4 py-3"><div class="skeleton-pulse h-3 w-24 rounded bg-white/10"></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Footer: count + pagination -->
+                    <div class="px-6 py-4 border-t border-white/5 flex items-center justify-between gap-4 flex-wrap">
+                        <div id="events-count" class="text-sm text-gray-500">
+                            <span class="skeleton-pulse inline-block h-3 w-32 rounded bg-white/10"></span>
+                        </div>
+                        <div id="pagination" class="flex items-center gap-1"></div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/core/ui.js"></script>
+    <script src="assets/js/auth/auth.js"></script>
+    <script src="assets/js/pages/events.js"></script>
+</body>
+
+</html>
