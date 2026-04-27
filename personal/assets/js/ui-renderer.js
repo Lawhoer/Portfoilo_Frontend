@@ -335,8 +335,9 @@ const UiRenderer = {
 
             html += `
             <a class="hover:opacity-80 transition-all duration-300 transform hover:-translate-y-1 inline-block"
-                id="social-link-${s.platformName.toLowerCase().replace(/\s+/g, '-')}" 
+                id="social-link-${s.platformName.toLowerCase().replace(/\s+/g, '-')}"
                 data-platform="${s.platformName}"
+                data-social-id="${s.id}"
                 href="${s.url}" target="_blank" aria-label="${s.platformName}">
                 <img src="assets/svg/icons/${svgName}" alt="${s.platformName}" class="w-5 h-5 object-contain [filter:brightness(0)_saturate(100%)_invert(61%)_sepia(18%)_saturate(623%)_hue-rotate(152deg)_brightness(100%)_contrast(91%)] hover:[filter:brightness(0)_saturate(100%)_invert(67%)_sepia(24%)_saturate(684%)_hue-rotate(345deg)_brightness(94%)_contrast(89%)] transition-all duration-300" />
             </a>

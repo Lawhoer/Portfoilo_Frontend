@@ -95,6 +95,8 @@ window.AdminAPI = {
     async deleteProjectImage(id) { return this.request(`/ProjectImages/${id}`, 'DELETE'); },
     async deleteAllProjectImages(projectId) { return this.request(`/ProjectImages/ByProject/${projectId}`, 'DELETE'); },
 
+    async getSocials(profileId) { return this.request(`/Socials/ByProfile/${profileId || this.CURRENT_PROFILE_ID}`); },
+
     async getProfile(profileId) { return this.request(`/Profiles/${profileId || this.CURRENT_PROFILE_ID}`); },
     async updateProfile(profileId, data) { return this.request(`/Profiles/${profileId || this.CURRENT_PROFILE_ID}`, 'PUT', data); },
     async getStats(profileId) { return this.request(`/Stats/ByProfile/${profileId || this.CURRENT_PROFILE_ID}/Ordered`); },

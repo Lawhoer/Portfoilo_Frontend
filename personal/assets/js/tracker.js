@@ -12,7 +12,7 @@
  *   Custom        = 6  → Müzik player etkileşimleri
  *
  * Entity alanları (PageEventCreateDTO):
- *   eventType, pagePath, elementId, elementTag, sessionId, projectId, extraData
+ *   eventType, pagePath, elementId, elementTag, sessionId, projectId, socialId, extraData
  */
 
 const Tracker = (() => {
@@ -57,6 +57,7 @@ const Tracker = (() => {
             elementTag:opts.elementTag ?? null,
             sessionId: SESSION_ID,
             projectId: opts.projectId  ?? null,   // ← FK — nullable int
+            socialId:  opts.socialId   ?? null,   // ← FK — nullable int
             extraData: opts.extraData ? JSON.stringify(opts.extraData) : null
         };
     }
@@ -203,6 +204,7 @@ const Tracker = (() => {
                 _enqueue(EventType.Click, {
                     elementId:  socialAnchor.id || null,
                     elementTag: 'A',
+                    socialId:   parseInt(socialAnchor.dataset.socialId) || null,
                     extraData: { action: 'social_media_click', platform, href: socialAnchor.href }
                 });
                 return;

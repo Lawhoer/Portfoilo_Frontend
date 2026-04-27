@@ -107,6 +107,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     : '—'}
             </td>
             <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${e.projectId ?? '—'}</td>
+            <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${e.socialId ?? '—'}</td>
             <td class="px-4 py-3 text-xs text-gray-300 truncate" title="${escAttr(e.extraData)}">${truncate(e.extraData, 45)}</td>
             <td class="px-4 py-3 text-center text-xs text-gray-500 whitespace-nowrap">${formatDate(e.createdAt ?? e.timestamp ?? e.occurredAt)}</td>`;
 
@@ -120,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!filtered.length) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="8" class="px-6 py-12 text-center">
+                    <td colspan="9" class="px-6 py-12 text-center">
                         <div class="flex flex-col items-center gap-3">
                             <span class="material-symbols-outlined text-4xl text-gray-600">table_rows</span>
                             <p class="text-gray-500 text-sm">Eşleşen kayıt bulunamadı.</p>
@@ -208,7 +209,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     /* ── Load ───────────────────────────────────────────────── */
     async function load() {
         tbody.innerHTML = `
-            <tr><td colspan="8" class="px-6 py-10 text-center">
+            <tr><td colspan="9" class="px-6 py-10 text-center">
                 <span class="material-symbols-outlined animate-spin text-[#c5a57a] text-2xl">progress_activity</span>
             </td></tr>`;
         setText(statTotal,   '…');
@@ -230,7 +231,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             renderPage();
         } catch (err) {
             console.error('Events load failed:', err);
-            tbody.innerHTML = `<tr><td colspan="8" class="px-6 py-8 text-center text-red-500 text-sm">Yüklenemedi. Konsolu kontrol et.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="9" class="px-6 py-8 text-center text-red-500 text-sm">Yüklenemedi. Konsolu kontrol et.</td></tr>`;
             setText(statTotal,   '—');
             setText(statSess,    '—');
             setText(statPClicks, '—');

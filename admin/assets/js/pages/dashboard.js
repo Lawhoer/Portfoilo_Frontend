@@ -21,12 +21,14 @@ let _activePeriod = 'daily';
 // ── Main ───────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
     try {
-        const [projects, messages, careers, pageViewsRaw, projectClicks] = await Promise.all([
+        const [projects, messages, careers, pageViewsRaw, projectClicks, summary, socials] = await Promise.all([
             AdminAPI.getProjects(),
             AdminAPI.getMessages(),
             AdminAPI.getCareers().catch(() => []),
             AdminAPI.getPageViews().catch((e) => { console.warn('pageViews fetch failed:', e); return null; }),
             AdminAPI.getProjectClicks().catch(() => []),
+            AdminAPI.getAnalyticsSummary().catch(() => null),
+            AdminAPI.getSocials().catch(() => []),
         ]);
 
         const projList = Array.isArray(projects) ? projects : (projects?.value ?? []);
@@ -107,6 +109,43 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }
 
+        // ── Social Clicks ────────────────────────────────────────────────────
+        const socialContainer = document.getElementById('dash-social-list');
+        if (socialContainer) {
+            const socialClicksList = Array.isArray(summary?.socialClicks) ? summary.socialClicks : [];
+            const socialsList      = Array.isArray(socials) ? socials : (socials?.value ?? []);
+
+            // id → platformName map
+            const socialNameMap = Object.fromEntries(socialsList.map(s => [s.id, s.platformName ?? `Social #${s.id}`]));
+
+            if (!socialClicksList.length) {
+                socialContainer.innerHTML = `<p class="text-xs text-gray-500 text-center py-4">Henüz social click verisi yok.</p>`;
+            } else {
+                const total = socialClicksList.reduce((sum, s) => sum + (s.uniqueClicks?.allTime ?? s.totalClicks ?? 0), 0);
+
+                socialContainer.innerHTML = socialClicksList
+                    .sort((a, b) => (b.uniqueClicks?.allTime ?? b.totalClicks ?? 0) - (a.uniqueClicks?.allTime ?? a.totalClicks ?? 0))
+                    .map(s => {
+                        const count   = s.uniqueClicks?.allTime ?? s.totalClicks ?? 0;
+                        const name    = socialNameMap[s.socialId] ?? `Social #${s.socialId}`;
+                        const pct     = total > 0 ? Math.round((count / total) * 100) : 0;
+                        return `
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-sm">
+                                <span class="flex items-center gap-2 text-white">
+                                    <span class="material-symbols-outlined text-[16px] text-[#c5a57a]">link</span>
+                                    ${name}
+                                </span>
+                                <span class="text-gray-400">${count.toLocaleString()} <span class="text-gray-600 text-xs">(${pct}%)</span></span>
+                            </div>
+                            <div class="w-full bg-white/5 rounded-full h-1.5">
+                                <div class="bg-[#c5a57a] h-1.5 rounded-full transition-all" style="width:${pct}%"></div>
+                            </div>
+                        </div>`;
+                    }).join('');
+            }
+        }
+
         // ── Recent Messages ──────────────────────────────────────────────────
         const msgContainer = document.getElementById('dash-messages-list');
         if (msgContainer) {
@@ -133,6 +172,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (e) {
         console.error('Dashboard load failed', e);
         ['dash-total-views', 'dash-unread-msgs', 'dash-total-projects', 'dash-career-count'].forEach(id => setEl(id, '—'));
+        const sc = document.getElementById('dash-social-list');
+        if (sc) sc.innerHTML = `<p class="text-xs text-red-500 text-center py-4">Yüklenemedi.</p>`;
     }
 });
 
