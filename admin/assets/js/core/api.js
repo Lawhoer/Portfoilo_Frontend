@@ -131,6 +131,7 @@ window.AdminAPI = {
     async getPageEventsByPath(path)              { return this.request(`/PageEvents/ByPath?path=${encodeURIComponent(path)}`); },
     async getPageEventsByDateRange(from, to)     { return this.request(`/PageEvents/ByDateRange?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); },
     async deletePageEvent(id)                    { return this.request(`/PageEvents/${id}`, 'DELETE'); },
+    async cleanupPageEvents(beforeDate)          { return this.request(`/PageEvents/cleanup?before=${encodeURIComponent(beforeDate)}`, 'DELETE'); },
 
     // ── Analytics ──────────────────────────────────────────────────────────
     // Response: { pageViews: { totals, last30Days }, projectClicks: [...] }

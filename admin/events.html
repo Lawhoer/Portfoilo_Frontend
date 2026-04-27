@@ -129,6 +129,12 @@
                             <option value="5">PageClosed</option>
                             <option value="6">Custom</option>
                         </select>
+                        <!-- Cleanup -->
+                        <button id="btn-cleanup"
+                            class="flex items-center justify-center gap-2 h-[42px] px-4 whitespace-nowrap text-sm rounded-lg border border-red-900/50 bg-red-900/10 text-red-400 hover:bg-red-900/20 hover:text-red-300 transition-all">
+                            <span class="material-symbols-outlined text-lg">delete_sweep</span>
+                            <span>Cleanup</span>
+                        </button>
                         <!-- Refresh -->
                         <button id="btn-refresh"
                             class="btn-secondary flex items-center justify-center gap-2 h-[42px] px-4 whitespace-nowrap text-sm">
@@ -204,6 +210,36 @@
 
             </div>
         </main>
+    </div>
+
+    <!-- Cleanup Modal -->
+    <div id="cleanup-modal" class="admin-confirm-overlay" style="display:none;">
+        <div class="admin-confirm-box" style="max-width:420px;">
+            <div class="admin-confirm-icon" style="background:rgba(239,68,68,0.1);">
+                <span class="material-symbols-outlined" style="color:#ef4444;">delete_sweep</span>
+            </div>
+            <p class="admin-confirm-title">Event Cleanup</p>
+            <p class="admin-confirm-message">Seçilen tarihten <strong>önceki</strong> tüm event kayıtları kalıcı olarak silinecek.</p>
+
+            <!-- Quick presets -->
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+                <button class="cleanup-preset" data-days="7"  style="padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#9db2b9;cursor:pointer;font-family:inherit;transition:all .2s;">7 gün önce</button>
+                <button class="cleanup-preset" data-days="30" style="padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#9db2b9;cursor:pointer;font-family:inherit;transition:all .2s;">30 gün önce</button>
+                <button class="cleanup-preset" data-days="90" style="padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#9db2b9;cursor:pointer;font-family:inherit;transition:all .2s;">90 gün önce</button>
+            </div>
+
+            <!-- Date picker -->
+            <div style="margin-bottom:20px;">
+                <label style="display:block;font-size:11px;color:#9db2b9;margin-bottom:6px;text-align:left;">Tarih seç (bu tarih dahil değil):</label>
+                <input id="cleanup-date" type="date"
+                    style="width:100%;background:#1c2427;border:1px solid #3b4d54;border-radius:8px;padding:8px 12px;color:#e0e0e0;font-size:13px;font-family:inherit;outline:none;box-sizing:border-box;" />
+            </div>
+
+            <div style="display:flex;gap:10px;">
+                <button id="cleanup-cancel" class="admin-confirm-cancel">İptal</button>
+                <button id="cleanup-confirm" class="admin-confirm-ok" style="background:rgba(239,68,68,0.15);color:#ef4444;">Sil</button>
+            </div>
+        </div>
     </div>
 
     <div id="toast-container"></div>

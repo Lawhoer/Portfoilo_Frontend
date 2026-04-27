@@ -237,6 +237,78 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    /* ── Cleanup modal ──────────────────────────────────────── */
+    const cleanupModal   = document.getElementById('cleanup-modal');
+    const cleanupDateEl  = document.getElementById('cleanup-date');
+    const cleanupConfirm = document.getElementById('cleanup-confirm');
+    const cleanupCancel  = document.getElementById('cleanup-cancel');
+
+    function openCleanup() {
+        // Default: 30 days ago
+        const d = new Date();
+        d.setDate(d.getDate() - 30);
+        cleanupDateEl.value = d.toISOString().slice(0, 10);
+        cleanupModal.style.display = 'flex';
+        requestAnimationFrame(() => cleanupModal.classList.add('visible'));
+    }
+
+    function closeCleanup() {
+        cleanupModal.classList.remove('visible');
+        cleanupModal.addEventListener('transitionend', () => {
+            cleanupModal.style.display = 'none';
+        }, { once: true });
+    }
+
+    document.getElementById('btn-cleanup').addEventListener('click', openCleanup);
+    cleanupCancel.addEventListener('click', closeCleanup);
+    cleanupModal.addEventListener('click', e => { if (e.target === cleanupModal) closeCleanup(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && cleanupModal.classList.contains('visible')) closeCleanup();
+    });
+
+    // Quick preset buttons
+    document.querySelectorAll('.cleanup-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const days = parseInt(btn.dataset.days);
+            const d = new Date();
+            d.setDate(d.getDate() - days);
+            cleanupDateEl.value = d.toISOString().slice(0, 10);
+        });
+    });
+
+    cleanupConfirm.addEventListener('click', async () => {
+        const dateVal = cleanupDateEl.value;
+        if (!dateVal) {
+            AdminUI.showToast('Bir tarih seçmelisin.', 'error');
+            return;
+        }
+
+        // beforeDate: seçilen günün sonu (23:59:59) — API o günü dahil etmez
+        const beforeDate = `${dateVal}T23:59:59`;
+        const readableDate = new Date(dateVal).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+        closeCleanup();
+
+        const ok = await AdminUI.confirm({
+            title: 'Emin misin?',
+            message: `${readableDate} tarihinden önceki tüm eventler kalıcı silinecek. Bu işlem geri alınamaz.`,
+            confirmText: 'Evet, Sil',
+        });
+        if (!ok) return;
+
+        cleanupConfirm.disabled = true;
+        try {
+            await AdminAPI.cleanupPageEvents(beforeDate);
+            AdminUI.showToast('Cleanup tamamlandı.', 'success');
+            await load();
+        } catch (err) {
+            console.error('Cleanup failed:', err);
+            AdminUI.showToast('Cleanup başarısız. Konsolu kontrol et.', 'error');
+        } finally {
+            cleanupConfirm.disabled = false;
+        }
+    });
+
     /* ── Wire ───────────────────────────────────────────────── */
     searchEl.addEventListener('input', applyFilter);
     typeFilter.addEventListener('change', applyFilter);
