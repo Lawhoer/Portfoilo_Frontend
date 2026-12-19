@@ -60,11 +60,11 @@ window.AdminAPI = {
         try {
             const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
 
-            // Hand over auth failures to global listener (Deactivated for testing)
-            // if (response.status === 401 && !endpoint.includes('/Admins/login')) {
-            //     window.dispatchEvent(new Event('admin:unauthorized'));
-            //     throw new Error("Unauthorized");
-            // }
+            // Hand over auth failures to global listener
+            if (response.status === 401 && !endpoint.includes('/Admins/login')) {
+                window.dispatchEvent(new Event('admin:unauthorized'));
+                throw new Error("Unauthorized");
+            }
             if (!response.ok) {
                 const errText = await response.text();
                 throw new Error(`API Error ${response.status}: ${errText || response.statusText}`);

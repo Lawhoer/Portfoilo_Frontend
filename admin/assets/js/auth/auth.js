@@ -31,18 +31,33 @@ window.AdminAuth = {
         }
     },
 
+    // Token var mı ve süresi dolmamış mı? (İmzayı API doğrular)
+    hasValidToken() {
+        const token = this.getToken();
+        if (!token) return false;
+        try {
+            const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            const { exp } = JSON.parse(atob(payload));
+            return typeof exp === 'number' && exp * 1000 > Date.now();
+        } catch (e) {
+            return false;
+        }
+    },
+
+    isLoginPage() { return /\/login(\.html)?$/.test(window.location.pathname); },
+
     checkAuth() {
-        // TEMPORARILY DISABLED FOR TESTING
+        if (!this.isLoginPage() && !this.hasValidToken()) this.logout();
     }
 };
 
-// AdminAuth.checkAuth(); // Deactivated
+AdminAuth.checkAuth();
 
-// Listen to Global 401s from AdminAPI (Deactivated for testing)
-// window.addEventListener('admin:unauthorized', () => {
-//    AdminUI.showToast("Yetkisiz erişim veya oturum süresi doldu. Tekrar giriş yapın.", "error");
-//    setTimeout(() => { AdminAuth.logout(); }, 2000);
-// });
+// Listen to Global 401s from AdminAPI (sayfadaki paralel isteklerde tek sefer çalışır)
+window.addEventListener('admin:unauthorized', () => {
+    AdminUI.showToast("Yetkisiz erişim veya oturum süresi doldu. Tekrar giriş yapın.", "error");
+    setTimeout(() => { AdminAuth.logout(); }, 2000);
+}, { once: true });
 
 // Bind Logout Navigation
 document.addEventListener('DOMContentLoaded', () => {

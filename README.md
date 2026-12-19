@@ -18,6 +18,7 @@ El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve
 
 **Yönetim paneli**
 
+- JWT ile oturum açma, süresi dolan oturumda otomatik çıkış
 - Ziyaret grafiği, popüler projeler ve sosyal medya tıklamaları
 - Proje, kariyer, profil ve istatistik yönetimi
 - Görsel yükleme, projeleri taslak veya yayında tutma
@@ -86,7 +87,7 @@ Görüntülerdeki içerikler örnek veridir.
 
    Site `/personal/`, yönetim paneli `/admin/login.html` adresindedir.
 
-> Yönetim panelindeki oturum kontrolü geliştirme için kapalıdır. Canlıya almadan önce açılmalıdır.
+   Panel giriş gerektirir. İlk yöneticiyi API'de `POST /api/Admins/register` ile oluştur.
 
 ## Geliştiren
 
