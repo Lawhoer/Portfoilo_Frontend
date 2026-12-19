@@ -74,6 +74,7 @@ Görüntülerdeki içerikler örnek veridir.
    - `personal/assets/js/api.js`
    - `personal/assets/js/tracker.js`
    - `admin/assets/js/core/api.js`
+   - `admin/assets/js/pages/about.js`
 
 3. Profil numarası kodda `67` olarak tanımlıdır. Kendi profilinin numarasını `personal/assets/js/app.js` ve `admin/assets/js/core/api.js` içinde ayarla.
 
