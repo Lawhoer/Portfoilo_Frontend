@@ -2,6 +2,8 @@
 
 El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve yönetim paneli. Framework kullanmadan, HTML, Tailwind CSS ve modüler JavaScript ile yazıldı. İçeriğini [PortfoiloApi](https://github.com/Lawhoer/PortfoiloApi) üzerinden alır.
 
+**[Canlı demo](https://lawhoer.github.io/Portfoilo_Frontend/)** (örnek verilerle çalışır, API gerektirmez)
+
 ![Portföy sitesinin giriş bölümü](screenshots/home.png)
 
 ## Özellikler
@@ -14,7 +16,7 @@ El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve
 - Müzik oynatıcı ve kar efekti
 - İletişim formu
 - Sayfa görüntüleme, tıklama ve form gönderimi takibi
-- Mobil uyumlu tasarım
+- API olmadan çalışan statik demo modu
 
 **Yönetim paneli**
 
@@ -33,9 +35,9 @@ Görüntülerdeki içerikler örnek veridir.
 | --- | --- |
 | ![Kariyer zaman çizelgesi](screenshots/career.png) | ![Seçili projeler](screenshots/projects.png) |
 
-| İletişim | Mobil |
-| --- | --- |
-| ![İletişim bölümü](screenshots/contact.png) | <img src="screenshots/mobile.png" alt="Mobil görünüm" width="220"> |
+![İletişim bölümü](screenshots/contact.png)
+
+Tasarım masaüstü için hazırlandı; telefonda da masaüstü düzeni açılır.
 
 **Yönetim paneli**
 
@@ -67,6 +69,10 @@ Görüntülerdeki içerikler örnek veridir.
 ```
 
 ## Çalıştırma
+
+Yalnızca siteyi görmek için API kurmana gerek yok. Klasörü bir yerel sunucuyla (`npx serve .`) açıp `/personal/?demo` adresine git. Demo verileri `personal/assets/js/demo.js` içindedir.
+
+API ve yönetim paneliyle birlikte çalıştırmak için:
 
 1. [PortfoiloApi](https://github.com/Lawhoer/PortfoiloApi) projesini kurup çalıştır.
 
