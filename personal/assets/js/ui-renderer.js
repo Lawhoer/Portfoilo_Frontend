@@ -21,6 +21,75 @@ function safeUrl(value) {
 }
 
 /**
+ * Görselin kenarlarındaki en baskın rengi bulur.
+ * Proje görselleri kırpılmadan gösterildiği için kalan boşluklar bu renkle doldurulur.
+ * Görsel başka bir adresten geliyor ve okunamıyorsa null döner.
+ */
+function getEdgeColor(img) {
+    const SIZE = 64;   // Görsel bu boyuta küçültülerek okunur
+    const RING = 2;    // Kenardan içeri kaç piksel okunacağı
+    const STEP = 16;   // Renkler gruplanırken her kanal 16'lık aralıklara bölünür
+
+    const ratio = img.naturalWidth / img.naturalHeight;
+    const w = ratio >= 1 ? SIZE : Math.max(1, Math.round(SIZE * ratio));
+    const h = ratio >= 1 ? Math.max(1, Math.round(SIZE / ratio)) : SIZE;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+
+    let pixels;
+    try {
+        pixels = ctx.getImageData(0, 0, w, h).data;
+    } catch {
+        return null;
+    }
+
+    // Kenar halkasındaki pikselleri benzer renk gruplarına ayır
+    const groups = new Map();
+    for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+            const onEdge = x < RING || y < RING || x >= w - RING || y >= h - RING;
+            if (!onEdge) continue;
+
+            const i = (y * w + x) * 4;
+            if (pixels[i + 3] < 128) continue; // Saydam pikselleri sayma
+
+            const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+            const key = `${Math.floor(r / STEP)},${Math.floor(g / STEP)},${Math.floor(b / STEP)}`;
+            const group = groups.get(key) || { count: 0, r: 0, g: 0, b: 0 };
+            group.count++;
+            group.r += r;
+            group.g += g;
+            group.b += b;
+            groups.set(key, group);
+        }
+    }
+
+    // En kalabalık grubun ortalama rengi
+    let best = null;
+    groups.forEach(group => {
+        if (!best || group.count > best.count) best = group;
+    });
+    if (!best) return null;
+
+    const avg = c => Math.round(c / best.count);
+    return `rgb(${avg(best.r)}, ${avg(best.g)}, ${avg(best.b)})`;
+}
+
+// Görsel yüklenince kenar rengini kendi arka planı yapar
+function applyEdgeColor(img) {
+    const apply = () => {
+        const color = getEdgeColor(img);
+        if (color) img.style.backgroundColor = color;
+    };
+    if (img.complete && img.naturalWidth) apply();
+    else img.addEventListener('load', apply, { once: true });
+}
+
+/**
  * ui-renderer.js - UI Binding Layer
  * Grabs data from the API and populates the HTML DOM elements.
  */
@@ -280,6 +349,7 @@ const UiRenderer = {
         });
 
         container.innerHTML = html;
+        container.querySelectorAll('.slider-track img').forEach(applyEdgeColor);
     },
 
     /**
