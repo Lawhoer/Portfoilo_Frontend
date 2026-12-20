@@ -166,7 +166,7 @@ const ImageSlider = (function () {
          * Sonraki slide
          */
         function nextSlide() {
-            if (isAnimating) return;
+            if (isAnimating || slideCount < 2) return;
             currentIndex = (currentIndex + 1) % slideCount;
             updateSlider();
         }
@@ -175,7 +175,7 @@ const ImageSlider = (function () {
          * Önceki slide
          */
         function prevSlide() {
-            if (isAnimating) return;
+            if (isAnimating || slideCount < 2) return;
             currentIndex = (currentIndex - 1 + slideCount) % slideCount;
             updateSlider();
         }

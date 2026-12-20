@@ -267,6 +267,7 @@ const UiRenderer = {
             const projectUrl = proj.projectUrl || proj.githubUrl || '#';
             const linkText = proj.projectUrl ? 'Visit Website' : (proj.githubUrl ? 'View Code' : 'Not Available');
             const images = proj.projectImages || [{ imageUrl: './assets/image/placeholder.png' }];
+            const hasMultipleImages = images.length > 1;
 
             // Build Images HTML for slider
             let imagesHtml = '';
@@ -322,13 +323,13 @@ const UiRenderer = {
                             <div class="tilt-card relative z-10 rounded-xl transition-transform duration-100 ease-out shadow-2xl shadow-slate-900/20" style="transform-style: preserve-3d;">
                                 <div class="glare absolute inset-0 z-30 rounded-xl pointer-events-none mix-blend-overlay transition-opacity duration-300" style="opacity: 0;"></div>
                                 <div class="group/slider relative">
-                                    <!-- Navigation -->
-                                    <button id="slider-prev-${idx}" class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
+                                    <!-- Navigation (tek görselde gösterilmez) -->
+                                    ${hasMultipleImages ? `<button id="slider-prev-${idx}" class="slider-prev absolute top-1/2 -left-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
                                         <span class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_left</span>
                                     </button>
                                     <button id="slider-next-${idx}" class="slider-next absolute top-1/2 -right-20 -translate-y-1/2 z-20 p-2 text-slate-400/50 hover:text-accent transition-all duration-300 hover:scale-110 hidden sm:block">
                                         <span class="material-symbols-outlined text-5xl font-light drop-shadow-lg select-none">chevron_right</span>
-                                    </button>
+                                    </button>` : ''}
 
                                     <!-- Slider Container -->
                                     <div class="relative overflow-hidden rounded-xl aspect-[16/9] bg-[#0c1419]">
@@ -340,7 +341,7 @@ const UiRenderer = {
                                             ${imagesHtml}
                                         </div>
                                     </div>
-                                    ${dotsHtml}
+                                    ${hasMultipleImages ? dotsHtml : ''}
                                 </div>
                             </div>
                         </div>
