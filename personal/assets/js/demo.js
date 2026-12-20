@@ -17,7 +17,7 @@
     const DATA = {
         profile: {
             fullname: 'Eren Akıncı',
-            bioShort: 'Hey! I\'m Eren, a computer engineer from Türkiye. I love turning ideas into things people can click, play and break, mostly with C# and .NET.',
+            bioShort: 'Hey! I\'m Eren, a computer engineer from Türkiye. I love turning ideas into things people can click, play and break, mostly with C#\u00a0and\u00a0.NET.',
             bioLong: 'This is a static demo of my portfolio design. The full version gets its content from a .NET API and has its own admin panel.',
             email: 'eren.akinci.dev@gmail.com',
             location: 'Türkiye',
@@ -26,10 +26,9 @@
         },
         stats: [
             { title: 'On GitHub Since', value: '2022' },
-            { title: 'Public Repos', value: '20+' },
-            { title: 'Languages Used', value: '8' },
+            { title: 'Languages Used', value: '10+' },
             { title: 'Featured Projects', value: '7' },
-            { title: 'Frameworks Here', value: '0' },
+            { title: 'Public Repos', value: '22+' },
             { title: 'Coffee', value: '∞' }
         ],
         careers: [

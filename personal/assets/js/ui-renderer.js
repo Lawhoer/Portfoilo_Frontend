@@ -92,7 +92,7 @@ const UiRenderer = {
         let html = '';
         stats.forEach(stat => {
             html += `
-            <div class="text-center">
+            <div class="text-center basis-1/3 lg:basis-0 lg:flex-1 px-2">
                 <p class="text-3xl sm:text-4xl font-black text-accent">${escapeHtml(stat.value)}</p>
                 <p class="text-xs sm:text-sm text-gray-500 mt-1">${escapeHtml(stat.title)}</p>
             </div>`;
@@ -141,7 +141,7 @@ const UiRenderer = {
                 
                 ${isLeft ? `
                 <div class="w-1/2 pr-12 hidden md:block">
-                    <div class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
+                    <div class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-left relative">
                         <div class="absolute top-1/2 -right-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors"></div>
                         <p class="text-sm font-medium text-gray-400">${escapeHtml(dateStr)}</p>
                         <h3 class="mt-1 text-xl font-bold text-background-light">${escapeHtml(career.jobTitle || career.title || career.position || '')}</h3>
@@ -209,7 +209,7 @@ const UiRenderer = {
                 const fullImgSrc = srcPath ? ApiService.getImageUrl(srcPath) : './assets/image/placeholder.png';
                 
                 imagesHtml += `
-                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${escapeHtml(proj.title)} image ${i + 1}" src="${escapeHtml(fullImgSrc)}" />
+                    <img class="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${escapeHtml(proj.title)} image ${i + 1}" src="${escapeHtml(fullImgSrc)}" />
                 `;
 
                 dotsHtml += `
