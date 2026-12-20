@@ -139,13 +139,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="flex items-center gap-4">
                         <div class="h-12 w-16 flex-shrink-0 overflow-hidden rounded-md border border-white/10 bg-white/5">
                             ${img
-                                ? `<img src="${img}" class="h-full w-full object-cover" loading="lazy">`
+                                ? `<img src="${escapeHtml(img)}" class="h-full w-full object-cover" loading="lazy">`
                                 : `<div class="h-full w-full flex items-center justify-center"><span class="material-symbols-outlined text-gray-600 text-xl">image</span></div>`
                             }
                         </div>
                         <div>
-                            <div class="font-bold text-white text-base leading-tight">${p.title ?? 'Untitled'}</div>
-                            <div class="text-xs text-gray-500 mt-0.5">${(p.description ?? '').substring(0, 45)}${(p.description?.length ?? 0) > 45 ? '…' : ''}</div>
+                            <div class="font-bold text-white text-base leading-tight">${escapeHtml(p.title ?? 'Untitled')}</div>
+                            <div class="text-xs text-gray-500 mt-0.5">${escapeHtml((p.description ?? '').substring(0, 45))}${(p.description?.length ?? 0) > 45 ? '…' : ''}</div>
                         </div>
                     </div>
                 </div>
@@ -169,14 +169,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             <!-- Actions -->
             <td class="px-6 py-4 text-center">
                 <div class="flex items-center justify-center gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-                    <a href="project-edit.html?id=${p.id}" class="text-gray-400 hover:text-[#c5a57a] transition-colors p-1" title="Edit">
+                    <a href="project-edit.html?id=${safeId(p.id)}" class="text-gray-400 hover:text-[#c5a57a] transition-colors p-1" title="Edit">
                         <span class="material-symbols-outlined text-[20px]">edit</span>
                     </a>
-                    <button class="text-gray-400 hover:text-red-500 transition-colors p-1" onclick="deleteProject(${p.id})" title="Delete">
+                    <button class="text-gray-400 hover:text-red-500 transition-colors p-1" onclick="deleteProject(${Number(p.id)})" title="Delete">
                         <span class="material-symbols-outlined text-[20px]">delete</span>
                     </button>
                     ${p.projectUrl ? `
-                    <a href="${p.projectUrl}" target="_blank" class="text-gray-400 hover:text-white transition-colors p-1" title="Open">
+                    <a href="${safeUrl(p.projectUrl)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition-colors p-1" title="Open">
                         <span class="material-symbols-outlined text-[20px]">open_in_new</span>
                     </a>` : ''}
                 </div>

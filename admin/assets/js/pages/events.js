@@ -55,12 +55,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         return str.length > n ? str.slice(0, n) + '…' : str;
     }
 
-    /* Escape special chars so they don't break HTML title attributes */
-    function escAttr(str) {
-        if (!str) return '';
-        return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
     function formatDate(raw) {
         if (!raw) return '—';
         const d = new Date(raw);
@@ -95,21 +89,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         tr.className = 'border-b border-white/5 hover:bg-white/[0.03] transition-colors';
 
         tr.innerHTML = `
-            <td class="px-4 py-3 text-center font-mono text-xs text-gray-500">${e.id}</td>
+            <td class="px-4 py-3 text-center font-mono text-xs text-gray-500">${escapeHtml(e.id)}</td>
             <td class="px-4 py-3 text-center">
-                <span class="event-badge event-badge-${typeNum}">${typeLabel}</span>
+                <span class="event-badge event-badge-${typeNum}">${escapeHtml(typeLabel)}</span>
             </td>
-            <td class="px-4 py-3 font-mono text-xs text-gray-400 max-w-[160px] truncate" title="${escAttr(e.pagePath)}">${e.pagePath ?? '—'}</td>
-            <td class="px-4 py-3 text-center font-mono text-[11px] text-gray-500" title="${escAttr(e.sessionId)}">${sessionShort}</td>
+            <td class="px-4 py-3 font-mono text-xs text-gray-400 max-w-[160px] truncate" title="${escapeHtml(e.pagePath)}">${escapeHtml(e.pagePath ?? '—')}</td>
+            <td class="px-4 py-3 text-center font-mono text-[11px] text-gray-500" title="${escapeHtml(e.sessionId)}">${escapeHtml(sessionShort)}</td>
             <td class="px-4 py-3 text-center text-xs text-gray-400">
                 ${e.elementId
-                    ? `<span class="font-mono">${truncate(e.elementId, 14)}</span>${e.elementTag ? `<span class="text-gray-600 ml-1">&lt;${e.elementTag}&gt;</span>` : ''}`
+                    ? `<span class="font-mono">${escapeHtml(truncate(e.elementId, 14))}</span>${e.elementTag ? `<span class="text-gray-600 ml-1">&lt;${escapeHtml(e.elementTag)}&gt;</span>` : ''}`
                     : '—'}
             </td>
-            <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${e.projectId ?? '—'}</td>
-            <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${e.socialId ?? '—'}</td>
-            <td class="px-4 py-3 text-xs text-gray-300 truncate" title="${escAttr(e.extraData)}">${truncate(e.extraData, 45)}</td>
-            <td class="px-4 py-3 text-center text-xs text-gray-500 whitespace-nowrap">${formatDate(e.createdAt ?? e.timestamp ?? e.occurredAt)}</td>`;
+            <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${escapeHtml(e.projectId ?? '—')}</td>
+            <td class="px-4 py-3 text-center text-xs font-mono text-gray-400">${escapeHtml(e.socialId ?? '—')}</td>
+            <td class="px-4 py-3 text-xs text-gray-300 truncate" title="${escapeHtml(e.extraData)}">${escapeHtml(truncate(e.extraData, 45))}</td>
+            <td class="px-4 py-3 text-center text-xs text-gray-500 whitespace-nowrap">${escapeHtml(formatDate(e.createdAt ?? e.timestamp ?? e.occurredAt))}</td>`;
 
         return tr;
     }

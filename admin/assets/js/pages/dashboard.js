@@ -93,11 +93,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                         <td class="py-4 pl-2">
                             <div class="flex items-center gap-3">
                                 <div class="w-10 h-10 rounded-lg bg-white/10 flex-shrink-0 bg-cover bg-center overflow-hidden"
-                                    ${img ? `style="background-image:url('${img}')"` : ''}></div>
-                                <span class="font-medium text-white">${p.title ?? 'Untitled'}</span>
+                                    ${img ? `style="background-image:url('${safeCssUrl(img)}')"` : ''}></div>
+                                <span class="font-medium text-white">${escapeHtml(p.title ?? 'Untitled')}</span>
                             </div>
                         </td>
-                        <td class="py-4 text-center text-gray-400 text-xs">${(p.description ?? '').substring(0, 20)}${(p.description?.length ?? 0) > 20 ? '…' : ''}</td>
+                        <td class="py-4 text-center text-gray-400 text-xs">${escapeHtml((p.description ?? '').substring(0, 20))}${(p.description?.length ?? 0) > 20 ? '…' : ''}</td>
                         <td class="py-4 text-center text-white text-sm font-semibold">${views}</td>
                         <td class="py-4 pr-2 text-center">
                             <span class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-${col}-500/10 text-${col}-500 border border-${col}-500/10">
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="flex justify-between text-sm">
                                 <span class="flex items-center gap-2 text-white">
                                     <span class="material-symbols-outlined text-[16px] text-[#c5a57a]">link</span>
-                                    ${name}
+                                    ${escapeHtml(name)}
                                 </span>
                                 <span class="text-gray-400">${count.toLocaleString()} <span class="text-gray-600 text-xs">(${pct}%)</span></span>
                             </div>
@@ -159,11 +159,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="p-3 rounded-lg border border-white/5 hover:border-[#c5a57a] transition-colors cursor-pointer bg-black/20" onclick="window.location.href='messages.html'">
                         <div class="flex justify-between items-start mb-2">
                             <div class="flex items-center gap-2">
-                                <div class="w-6 h-6 rounded-full bg-blue-900/50 text-blue-200 text-xs flex items-center justify-center">${init}</div>
-                                <span class="text-sm font-medium text-white">${msg.senderName || msg.name || 'Unknown'}</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-900/50 text-blue-200 text-xs flex items-center justify-center">${escapeHtml(init)}</div>
+                                <span class="text-sm font-medium text-white">${escapeHtml(msg.senderName || msg.name || 'Unknown')}</span>
                             </div>
                         </div>
-                        <p class="text-xs text-gray-400 line-clamp-2">${msg.message ?? ''}</p>
+                        <p class="text-xs text-gray-400 line-clamp-2">${escapeHtml(msg.message ?? '')}</p>
                     </div>`;
                 }).join('');
             }
@@ -293,7 +293,7 @@ function _renderChart(period) {
             return `
             <div class="flex flex-col items-end justify-end w-full group cursor-default"
                  style="height:${BAR_H}px"
-                 title="${b.label}: ${b.value} views">
+                 title="${escapeHtml(b.label)}: ${b.value} views">
                 <!-- Bar column (original design: bg-white/5 container, solid fill from bottom) -->
                 <div class="relative w-full rounded-t-sm overflow-hidden bg-white/5 flex-shrink-0"
                      style="height:0px; transition: height 0.65s cubic-bezier(.22,.68,0,.99);"
@@ -316,7 +316,7 @@ function _renderChart(period) {
                 <!-- X label — highlighted if current period -->
                 <span class="text-[10px] transition-colors mt-1.5 truncate w-full text-center leading-none flex-shrink-0
                              ${b.isCurrent ? 'text-[#c5a57a] font-bold' : 'text-gray-500 group-hover:text-[#c5a57a]'}">
-                    ${b.label}
+                    ${escapeHtml(b.label)}
                 </span>
             </div>`;
         }).join('');

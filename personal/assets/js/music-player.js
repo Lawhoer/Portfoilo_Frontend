@@ -179,9 +179,12 @@ const MusicPlayer = (function () {
                 scrambled += chars[Math.floor(Math.random() * chars.length)];
             }
 
-            // Sadece karıştırılan kısma renk ver (HTML ile)
+            // Sadece karıştırılan kısma renk ver
             if (scrambled) {
-                element.innerHTML = `${revealed}<span style="color: ${CONFIG.accentColor}">${scrambled}</span>`;
+                const scrambledEl = document.createElement('span');
+                scrambledEl.style.color = CONFIG.accentColor;
+                scrambledEl.textContent = scrambled;
+                element.replaceChildren(revealed, scrambledEl);
             } else {
                 element.textContent = revealed;
             }

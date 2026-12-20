@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         card.draggable = true; // enable drag
 
         card.innerHTML = `
-            <img src="${displayUrl}" alt="${img.imageAltText || ''}" loading="lazy">
+            <img src="${escapeHtml(displayUrl)}" alt="${escapeHtml(img.imageAltText)}" loading="lazy">
             <div class="img-overlay">
                 <button class="img-action-btn view-btn" title="View">
                     <span class="material-symbols-outlined text-xl">visibility</span>
@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         card.draggable = false;
 
         card.innerHTML = `
-            <img src="${previewUrl}" alt="${fileName}">
+            <img src="${previewUrl}" alt="${escapeHtml(fileName)}">
             <div class="img-badge"
                 style="position:absolute;top:8px;left:8px;background:rgba(197,165,122,0.92);
                 color:#0c1419;font-size:10px;font-weight:700;padding:2px 10px;

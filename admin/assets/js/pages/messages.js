@@ -151,17 +151,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             const preview = (m.messageBody || m.message || '').slice(0, 70);
 
             return `
-            <div class="${cls}" onclick="MsgPage.open(${m.id})">
+            <div class="${cls}" onclick="MsgPage.open(${Number(m.id)})">
                 <div class="flex justify-between items-center mb-1">
                     <span class="msg-name text-sm truncate max-w-[200px] ${m.isRead ? 'text-gray-300' : 'text-white font-bold'}">
-                        ${m.senderName ?? 'Unknown'}
+                        ${escapeHtml(m.senderName ?? 'Unknown')}
                     </span>
-                    <span class="text-xs text-gray-500 shrink-0 ml-2">${dateStr}</span>
+                    <span class="text-xs text-gray-500 shrink-0 ml-2">${escapeHtml(dateStr)}</span>
                 </div>
                 <p class="text-xs font-medium truncate mb-0.5 ${m.isRead ? 'text-gray-400' : 'text-white/80'}">
-                    ${m.subject ?? '(no subject)'}
+                    ${escapeHtml(m.subject ?? '(no subject)')}
                 </p>
-                <p class="text-xs text-gray-600 truncate">${preview}</p>
+                <p class="text-xs text-gray-600 truncate">${escapeHtml(preview)}</p>
                 ${!m.isRead ? '<div class="unread-dot"></div>' : ''}
             </div>`;
         }).join('');

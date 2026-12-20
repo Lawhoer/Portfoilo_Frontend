@@ -1,4 +1,26 @@
 /**
+ * Güvenli HTML yardımcıları (XSS koruması)
+ * innerHTML ile basılan şablonlarda API'den ya da kullanıcıdan gelen her değer bunlardan geçmelidir.
+ */
+// Metin ve tırnak içindeki öznitelik değerleri için
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"'`]/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Bağlantılar için: javascript:, data: gibi adresler '#' olur
+function safeUrl(value) {
+    const text = String(value ?? '').trim();
+    if (!text) return '#';
+    try {
+        const { protocol } = new URL(text, window.location.href);
+        const allowed = ['http:', 'https:', 'mailto:', 'tel:', window.location.protocol];
+        return escapeHtml(allowed.includes(protocol) ? text : '#');
+    } catch {
+        return '#';
+    }
+}
+
+/**
  * ui-renderer.js - UI Binding Layer
  * Grabs data from the API and populates the HTML DOM elements.
  */
@@ -42,7 +64,7 @@ const UiRenderer = {
         if (!profile) return;
 
         // Use setHtml to preserve span styling
-        this.setHtml('hero-title', `Hi, I'm <span class="text-accent">${profile.fullname || profile.name || 'Eren Akıncı'}</span>`);
+        this.setHtml('hero-title', `Hi, I'm <span class="text-accent">${escapeHtml(profile.fullname || profile.name || 'Eren Akıncı')}</span>`);
 
         const aboutText1 = document.getElementById('hero-about-1');
         if (aboutText1 && profile.bioShort) {
@@ -71,8 +93,8 @@ const UiRenderer = {
         stats.forEach(stat => {
             html += `
             <div class="text-center">
-                <p class="text-3xl sm:text-4xl font-black text-accent">${stat.value}</p>
-                <p class="text-xs sm:text-sm text-gray-500 mt-1">${stat.title}</p>
+                <p class="text-3xl sm:text-4xl font-black text-accent">${escapeHtml(stat.value)}</p>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">${escapeHtml(stat.title)}</p>
             </div>`;
         });
         container.innerHTML = html;
@@ -121,34 +143,34 @@ const UiRenderer = {
                 <div class="w-1/2 pr-12 hidden md:block">
                     <div class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-right relative">
                         <div class="absolute top-1/2 -right-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors"></div>
-                        <p class="text-sm font-medium text-gray-400">${dateStr}</p>
-                        <h3 class="mt-1 text-xl font-bold text-background-light">${career.jobTitle || career.title || career.position || ''}</h3>
-                        <p class="mt-1 text-base font-medium text-accent">${career.companyName || career.company || ''}</p>
-                        ${career.description ? `<p class="mt-4 text-gray-300 text-sm">${career.description}</p>` : ''}
+                        <p class="text-sm font-medium text-gray-400">${escapeHtml(dateStr)}</p>
+                        <h3 class="mt-1 text-xl font-bold text-background-light">${escapeHtml(career.jobTitle || career.title || career.position || '')}</h3>
+                        <p class="mt-1 text-base font-medium text-accent">${escapeHtml(career.companyName || career.company || '')}</p>
+                        ${career.description ? `<p class="mt-4 text-gray-300 text-sm">${escapeHtml(career.description)}</p>` : ''}
                     </div>
                 </div>
                 ` : `
                 <div class="w-1/2 pr-12 hidden md:flex items-center justify-end">
-                    <span class="text-8xl font-black text-white/5 select-none font-display">${startYear}</span>
+                    <span class="text-8xl font-black text-white/5 select-none font-display">${escapeHtml(startYear)}</span>
                 </div>
                 `}
 
                 <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 top-8 md:top-1/2 md:-translate-y-1/2 z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-background-dark border border-slate-700 group-hover:border-accent group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.5)]">
-                    <span class="material-symbols-outlined text-slate-400 group-hover:text-accent text-xl transition-colors">${icon}</span>
+                    <span class="material-symbols-outlined text-slate-400 group-hover:text-accent text-xl transition-colors">${escapeHtml(icon)}</span>
                 </div>
 
                 ${isLeft ? `
                 <div class="w-1/2 pl-12 hidden md:flex items-center justify-start">
-                    <span class="text-8xl font-black text-white/5 select-none font-display">${startYear}</span>
+                    <span class="text-8xl font-black text-white/5 select-none font-display">${escapeHtml(startYear)}</span>
                 </div>
                 ` : `
                 <div class="w-1/2 pl-12 hidden md:block">
                     <div class="flex-grow rounded-lg border border-transparent bg-background-light/5 p-6 shadow-sm transition-transform duration-300 ease-in-out group-hover:scale-[1.02] group-hover:border-gray-200/10 group-hover:bg-background-light/10 text-left relative">
                         <div class="absolute top-1/2 -left-12 w-12 h-px bg-slate-200/20 group-hover:bg-accent/50 transition-colors"></div>
-                        <p class="text-sm font-medium text-gray-400">${dateStr}</p>
-                        <h3 class="mt-1 text-xl font-bold text-background-light">${career.jobTitle || career.title || career.position || ''}</h3>
-                        <p class="mt-1 text-base font-medium text-accent">${career.companyName || career.company || ''}</p>
-                        ${career.description ? `<p class="mt-4 text-gray-300 text-sm">${career.description}</p>` : ''}
+                        <p class="text-sm font-medium text-gray-400">${escapeHtml(dateStr)}</p>
+                        <h3 class="mt-1 text-xl font-bold text-background-light">${escapeHtml(career.jobTitle || career.title || career.position || '')}</h3>
+                        <p class="mt-1 text-base font-medium text-accent">${escapeHtml(career.companyName || career.company || '')}</p>
+                        ${career.description ? `<p class="mt-4 text-gray-300 text-sm">${escapeHtml(career.description)}</p>` : ''}
                     </div>
                 </div>
                 `}
@@ -187,7 +209,7 @@ const UiRenderer = {
                 const fullImgSrc = srcPath ? ApiService.getImageUrl(srcPath) : './assets/image/placeholder.png';
                 
                 imagesHtml += `
-                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${proj.title} image ${i + 1}" src="${fullImgSrc}" />
+                    <img class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out opacity-${isActive ? '100 z-10' : '0 z-0'}" data-alt="${escapeHtml(proj.title)} image ${i + 1}" src="${escapeHtml(fullImgSrc)}" />
                 `;
 
                 dotsHtml += `
@@ -197,20 +219,20 @@ const UiRenderer = {
             dotsHtml += `</div>`;
 
             html += `
-            <article class="project-item relative" data-project-id="${proj.id}" data-project-title="${proj.title}">
+            <article class="project-item relative" data-project-id="${escapeHtml(proj.id)}" data-project-title="${escapeHtml(proj.title)}">
                 <div class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-24 lg:px-8">
                     
                     <div class="order-2 flex flex-col justify-center lg:order-1 lg:col-span-4">
                         <p class="font-handwritten text-accent text-xl">// featured project</p>
-                        <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-slate-100 sm:text-4xl">${proj.title}</h3>
+                        <h3 class="mt-2 text-3xl font-bold text-slate-800 dark:text-slate-100 sm:text-4xl">${escapeHtml(proj.title)}</h3>
                         <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-                            ${proj.description}
+                            ${escapeHtml(proj.description)}
                         </p>
                         <div class="mt-8">
                              <a id="project-link-${idx}" 
-                                data-track-project="${proj.title}"
+                                data-track-project="${escapeHtml(proj.title)}"
                                 class="inline-flex items-center justify-center gap-2 rounded-md border-2 border-accent bg-transparent px-6 py-3 font-semibold text-accent transition-colors hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/80 focus:ring-offset-2 dark:focus:ring-offset-background-dark ${!hasLink ? 'opacity-50 cursor-not-allowed' : ''}"
-                                href="${projectUrl}" ${hasLink ? 'target="_blank"' : ''}>
+                                href="${safeUrl(projectUrl)}" ${hasLink ? 'target="_blank" rel="noopener noreferrer"' : ''}>
                                 <svg class="h-5 w-5" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
                                     <path d="M9 18c-4.51 2-5-2-7-2"></path>
@@ -335,11 +357,11 @@ const UiRenderer = {
 
             html += `
             <a class="hover:opacity-80 transition-all duration-300 transform hover:-translate-y-1 inline-block"
-                id="social-link-${s.platformName.toLowerCase().replace(/\s+/g, '-')}"
-                data-platform="${s.platformName}"
-                data-social-id="${s.id}"
-                href="${s.url}" target="_blank" aria-label="${s.platformName}">
-                <img src="assets/svg/icons/${svgName}" alt="${s.platformName}" class="w-5 h-5 object-contain [filter:brightness(0)_saturate(100%)_invert(61%)_sepia(18%)_saturate(623%)_hue-rotate(152deg)_brightness(100%)_contrast(91%)] hover:[filter:brightness(0)_saturate(100%)_invert(67%)_sepia(24%)_saturate(684%)_hue-rotate(345deg)_brightness(94%)_contrast(89%)] transition-all duration-300" />
+                id="social-link-${escapeHtml(s.platformName.toLowerCase().replace(/\s+/g, '-'))}"
+                data-platform="${escapeHtml(s.platformName)}"
+                data-social-id="${escapeHtml(s.id)}"
+                href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.platformName)}">
+                <img src="assets/svg/icons/${escapeHtml(svgName)}" alt="${escapeHtml(s.platformName)}" class="w-5 h-5 object-contain [filter:brightness(0)_saturate(100%)_invert(61%)_sepia(18%)_saturate(623%)_hue-rotate(152deg)_brightness(100%)_contrast(91%)] hover:[filter:brightness(0)_saturate(100%)_invert(67%)_sepia(24%)_saturate(684%)_hue-rotate(345deg)_brightness(94%)_contrast(89%)] transition-all duration-300" />
             </a>
             `;
         });
@@ -361,13 +383,13 @@ const UiRenderer = {
             <!-- Direct Contact Card -->
             <div class="p-8 rounded-2xl bg-white/[0.03] border border-white/[0.08] transition-all duration-300 hover:border-accent/30 hover:bg-white/[0.05] group">
                 <div class="space-y-6">
-                    <a href="mailto:${email}" class="flex items-center gap-4 group/item">
+                    <a href="mailto:${escapeHtml(email)}" class="flex items-center gap-4 group/item">
                         <div class="w-12 h-12 min-w-[3rem] rounded-xl bg-accent/15 flex items-center justify-center transition-all duration-300 group-hover:bg-accent/25">
                             <span class="material-symbols-outlined text-accent text-2xl">mail</span>
                         </div>
                         <div>
                             <p class="text-xs text-[#9db2b9] mb-0.5">E-posta</p>
-                            <p class="text-white font-medium group-hover/item:text-accent transition-colors">${email}</p>
+                            <p class="text-white font-medium group-hover/item:text-accent transition-colors">${escapeHtml(email)}</p>
                         </div>
                     </a>
 
@@ -377,7 +399,7 @@ const UiRenderer = {
                         </div>
                         <div>
                             <p class="text-xs text-[#9db2b9] mb-0.5">Location</p>
-                            <p class="text-white font-medium">${location}</p>
+                            <p class="text-white font-medium">${escapeHtml(location)}</p>
                         </div>
                     </div>
                 </div>
@@ -391,7 +413,7 @@ const UiRenderer = {
                         <span class="relative inline-flex rounded-full h-4 w-4 ${isAvailable ? 'bg-green-500' : 'bg-gray-500'}"></span>
                     </span>
                     <div>
-                        <span class="${isAvailable ? 'text-green-400' : 'text-gray-400'} font-medium">${profile.availabilityStatus || 'Unavailable'}</span>
+                        <span class="${isAvailable ? 'text-green-400' : 'text-gray-400'} font-medium">${escapeHtml(profile.availabilityStatus || 'Unavailable')}</span>
                         <p class="text-[#9db2b9] text-sm">${isAvailable ? 'Available for new projects and opportunities.' : 'Currently not taking new projects.'}</p>
                     </div>
                 </div>

@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             return `
             <div class="career-item relative pl-12 md:pl-20 ${isOpen ? 'is-open' : ''}"
-                 data-id="${c.id}">
+                 data-id="${safeId(c.id)}">
                 <!-- Timeline dot -->
                 <div class="career-dot absolute left-2 md:left-6 top-6 w-4 h-4 rounded-full bg-gray-600 border-4 border-[#0c1419]"></div>
 
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                     <!-- ── COLLAPSED SUMMARY (click to expand) ── -->
                     <div class="career-summary p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 cursor-pointer group"
-                         onclick="AdminCareer.toggle('${c.id}')">
+                         onclick="AdminCareer.toggle('${safeId(c.id)}')">
 
                         <!-- Drag handle (left of content, not dragging new entries) -->
                         ${!isNew ? `
@@ -113,21 +113,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>` : `<div class="w-5 shrink-0"></div>`}
 
                         <div class="flex-1 pointer-events-none">
-                            <h4 class="text-xl font-bold text-white group-hover:text-[#c5a57a] transition-colors">${c.jobTitle || (isNew ? '— New Entry —' : 'Untitled')}</h4>
+                            <h4 class="text-xl font-bold text-white group-hover:text-[#c5a57a] transition-colors">${escapeHtml(c.jobTitle || (isNew ? '— New Entry —' : 'Untitled'))}</h4>
                             <div class="flex items-center gap-2 mt-1 mb-2">
-                                <span class="text-[#c5a57a] font-medium text-sm">${c.companyName || (isNew ? 'Fill in the form below' : '')}</span>
+                                <span class="text-[#c5a57a] font-medium text-sm">${escapeHtml(c.companyName || (isNew ? 'Fill in the form below' : ''))}</span>
                                 ${c.startDate ? `<span class="w-1 h-1 bg-gray-500 rounded-full"></span>
                                 <span class="text-gray-500 text-xs">${sYear} – ${eYear}</span>` : ''}
                             </div>
-                            <p class="text-gray-400 text-sm line-clamp-2">${c.description || ''}</p>
+                            <p class="text-gray-400 text-sm line-clamp-2">${escapeHtml(c.description || '')}</p>
                         </div>
 
                         <div class="flex items-center gap-2 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button type="button" onclick="event.stopPropagation(); AdminCareer.toggle('${c.id}')"
+                            <button type="button" onclick="event.stopPropagation(); AdminCareer.toggle('${safeId(c.id)}')"
                                 class="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Edit">
                                 <span class="material-symbols-outlined text-xl">edit</span>
                             </button>
-                            <button type="button" onclick="event.stopPropagation(); AdminCareer.delete('${c.id}')"
+                            <button type="button" onclick="event.stopPropagation(); AdminCareer.delete('${safeId(c.id)}')"
                                 class="p-2 text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete">
                                 <span class="material-symbols-outlined text-xl">delete</span>
                             </button>
@@ -141,43 +141,43 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div class="space-y-1">
                                     <label class="admin-label">Job Title <span class="text-red-400">*</span></label>
-                                    <input type="text" id="c-title-${c.id}" class="admin-input" value="${c.jobTitle || ''}" placeholder="e.g. Software Engineer">
+                                    <input type="text" id="c-title-${safeId(c.id)}" class="admin-input" value="${escapeHtml(c.jobTitle || '')}" placeholder="e.g. Software Engineer">
                                 </div>
                                 <div class="space-y-1">
                                     <label class="admin-label">Company <span class="text-red-400">*</span></label>
-                                    <input type="text" id="c-company-${c.id}" class="admin-input" value="${c.companyName || ''}" placeholder="e.g. Google">
+                                    <input type="text" id="c-company-${safeId(c.id)}" class="admin-input" value="${escapeHtml(c.companyName || '')}" placeholder="e.g. Google">
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                                 <div class="space-y-1">
                                     <label class="admin-label">Start Date <span class="text-red-400">*</span></label>
-                                    <input type="month" id="c-start-${c.id}" class="admin-input" value="${toMonthInput(c.startDate)}">
+                                    <input type="month" id="c-start-${safeId(c.id)}" class="admin-input" value="${toMonthInput(c.startDate)}">
                                 </div>
                                 <div class="space-y-1">
                                     <label class="admin-label">End Date</label>
                                     <div class="flex gap-2 items-center">
-                                        <input type="month" id="c-end-${c.id}" class="admin-input transition-opacity"
+                                        <input type="month" id="c-end-${safeId(c.id)}" class="admin-input transition-opacity"
                                             value="${toMonthInput(c.endDate)}" ${isPresent ? 'disabled' : ''} style="${isPresent ? 'opacity:0.4;cursor:not-allowed' : ''}">
                                         <div class="flex items-center gap-2 shrink-0">
-                                            <input type="checkbox" id="c-present-${c.id}" ${isPresent ? 'checked' : ''}
+                                            <input type="checkbox" id="c-present-${safeId(c.id)}" ${isPresent ? 'checked' : ''}
                                                 class="rounded border-white/20 bg-white/5 text-[#c5a57a] focus:ring-[#c5a57a]"
                                                 onchange="
-                                                    const ei=document.getElementById('c-end-${c.id}');
+                                                    const ei=document.getElementById('c-end-${safeId(c.id)}');
                                                     if(this.checked){ei.disabled=true;ei.style.opacity='0.4';ei.style.cursor='not-allowed';ei.value='';}
                                                     else{ei.disabled=false;ei.style.opacity='1';ei.style.cursor='default';}
                                                 ">
-                                            <label for="c-present-${c.id}" class="text-sm text-gray-300 cursor-pointer">Present</label>
+                                            <label for="c-present-${safeId(c.id)}" class="text-sm text-gray-300 cursor-pointer">Present</label>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="space-y-1 mt-4">
                                 <label class="admin-label">Description</label>
-                                <textarea rows="3" id="c-desc-${c.id}" class="admin-input" placeholder="Brief description of your role and responsibilities...">${c.description || ''}</textarea>
+                                <textarea rows="3" id="c-desc-${safeId(c.id)}" class="admin-input" placeholder="Brief description of your role and responsibilities...">${escapeHtml(c.description || '')}</textarea>
                             </div>
                             <div class="flex justify-end gap-3 pt-4">
-                                <button type="button" class="btn-secondary text-xs" onclick="AdminCareer.cancel('${c.id}')">Cancel</button>
-                                <button type="button" class="btn-primary btn-save-career text-xs flex items-center gap-2" onclick="AdminCareer.save('${c.id}')">
+                                <button type="button" class="btn-secondary text-xs" onclick="AdminCareer.cancel('${safeId(c.id)}')">Cancel</button>
+                                <button type="button" class="btn-primary btn-save-career text-xs flex items-center gap-2" onclick="AdminCareer.save('${safeId(c.id)}')">
                                     <span class="material-symbols-outlined text-base">save</span> ${isNew ? 'Create Entry' : 'Save Changes'}
                                 </button>
                             </div>

@@ -64,10 +64,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const icon = icons[key] ?? icons.default;
             return `
             <div>
-                <label class="admin-label">${s.platformName}</label>
+                <label class="admin-label">${escapeHtml(s.platformName)}</label>
                 <div class="relative">
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">${icon}</span>
-                    <input type="text" id="social-${s.id}" class="admin-input pl-10" value="${s.url ?? ''}">
+                    <input type="text" id="social-${safeId(s.id)}" class="admin-input pl-10" value="${escapeHtml(s.url ?? '')}">
                 </div>
             </div>`;
         }).join('');
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         container.innerHTML = data.map((song, idx) => `
         <div class="playlist-item bg-white/5 rounded-lg p-4 flex items-center gap-4 group hover:bg-white/10 transition-colors border border-transparent hover:border-white/10"
-             data-song-id="${song.id}">
+             data-song-id="${safeId(song.id)}">
 
             <!-- Drag Handle -->
             <div class="drag-handle shrink-0 cursor-grab active:cursor-grabbing text-gray-600 hover:text-gray-300 transition-colors flex flex-col gap-[3px] px-1 py-1 rounded"
@@ -155,22 +155,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="text-xs text-gray-500 mb-1 block">Title</label>
-                    <input type="text" id="song-title-${song.id}" class="admin-input py-1.5 px-3 text-sm" value="${song.songTitle ?? ''}">
+                    <input type="text" id="song-title-${safeId(song.id)}" class="admin-input py-1.5 px-3 text-sm" value="${escapeHtml(song.songTitle ?? '')}">
                 </div>
                 <div>
                     <label class="text-xs text-gray-500 mb-1 block">File URL</label>
-                    <input type="text" id="song-file-${song.id}" class="admin-input py-1.5 px-3 text-sm" value="${song.fileUrl ?? ''}">
+                    <input type="text" id="song-file-${safeId(song.id)}" class="admin-input py-1.5 px-3 text-sm" value="${escapeHtml(song.fileUrl ?? '')}">
                 </div>
             </div>
 
             <!-- is_active checkbox -->
             <div class="flex flex-col items-center gap-1 shrink-0">
                 <label class="text-xs text-gray-500">Active</label>
-                <input type="checkbox" id="song-active-${song.id}" ${song.isActive ? 'checked' : ''}
+                <input type="checkbox" id="song-active-${safeId(song.id)}" ${song.isActive ? 'checked' : ''}
                     class="w-4 h-4 rounded border-white/20 text-[#c5a57a] focus:ring-[#c5a57a] cursor-pointer">
             </div>
 
-            <button onclick="SettingsPage.deleteSong('${song.id}')"
+            <button onclick="SettingsPage.deleteSong('${safeId(song.id)}')"
                 class="p-2 text-gray-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all shrink-0">
                 <span class="material-symbols-outlined">delete</span>
             </button>

@@ -71,8 +71,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <button class="btn-delete-stat absolute -top-2 -right-2 w-5 h-5 bg-red-500/80 hover:bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover/stat:opacity-100 transition-all z-10" title="Delete">
                     <span class="material-symbols-outlined text-white" style="font-size:12px">close</span>
                 </button>
-                <input type="text" class="stat-title w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all" value="${stat.title || ''}" placeholder="Label">
-                <input type="text" class="stat-value admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="${stat.value || ''}" placeholder="Value">
+                <input type="text" class="stat-title w-full bg-transparent border border-transparent hover:border-white/10 focus:border-[#c5a57a] focus:ring-0 text-center text-gray-400 text-sm mb-2 rounded outline-none transition-all" value="${escapeHtml(stat.title || '')}" placeholder="Label">
+                <input type="text" class="stat-value admin-input text-center font-mono text-[#c5a57a] text-xl font-bold" value="${escapeHtml(stat.value || '')}" placeholder="Value">
             `;
 
             card.querySelector('.btn-delete-stat').addEventListener('click', async () => {
