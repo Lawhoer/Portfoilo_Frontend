@@ -59,13 +59,12 @@ Tasarım masaüstü için hazırlandı; telefonda da masaüstü düzeni açılı
 ├── personal/          # Portföy sitesi
 │   ├── index.html
 │   └── assets/        # Stil, script, görsel, svg ve ses dosyaları
-├── admin/             # Yönetim paneli
-│   ├── *.html
-│   └── assets/js/
-│       ├── core/      # API istemcisi ve ortak arayüz
-│       ├── auth/      # Oturum işlemleri
-│       └── pages/     # Sayfa script'leri
-└── examples/          # İlk panel taslakları
+└── admin/             # Yönetim paneli
+    ├── *.html
+    └── assets/js/
+        ├── core/      # API istemcisi ve ortak arayüz
+        ├── auth/      # Oturum işlemleri
+        └── pages/     # Sayfa script'leri
 ```
 
 ## Çalıştırma
