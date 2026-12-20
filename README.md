@@ -1,8 +1,8 @@
-# Portfoilo Frontend
+# Portfolio Frontend
 
-El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve yönetim paneli. Framework kullanmadan, HTML, Tailwind CSS ve modüler JavaScript ile yazıldı. İçeriğini [PortfoiloApi](https://github.com/Lawhoer/PortfoiloApi) üzerinden alır.
+El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve yönetim paneli. Framework kullanmadan, HTML, Tailwind CSS ve modüler JavaScript ile yazıldı. İçeriğini [PortfolioApi](https://github.com/Lawhoer/PortfolioApi) üzerinden alır.
 
-**[Canlı demo](https://lawhoer.github.io/Portfoilo_Frontend/)** (örnek verilerle çalışır, API gerektirmez)
+**[Canlı demo](https://lawhoer.github.io/Portfolio_Frontend/)** (örnek verilerle çalışır, API gerektirmez)
 
 ![Portföy sitesinin giriş bölümü](screenshots/home.png)
 
@@ -74,7 +74,7 @@ Yalnızca siteyi görmek için API kurmana gerek yok. Klasörü bir yerel sunucu
 
 API ve yönetim paneliyle birlikte çalıştırmak için:
 
-1. [PortfoiloApi](https://github.com/Lawhoer/PortfoiloApi) projesini kurup çalıştır.
+1. [PortfolioApi](https://github.com/Lawhoer/PortfolioApi) projesini kurup çalıştır.
 
 2. Şu dosyalardaki API adresini (`http://localhost:46473`) kendi adresinle değiştir. API `dotnet run` ile açıldığında adres `http://localhost:5241` olur.
 
