@@ -83,7 +83,9 @@ function getEdgeColor(img) {
 function applyEdgeColor(img) {
     const apply = () => {
         const color = getEdgeColor(img);
-        if (color) img.style.backgroundColor = color;
+        if (!color) return;
+        img.style.backgroundColor = color;
+        img.dispatchEvent(new Event('edgecolor'));
     };
     if (img.complete && img.naturalWidth) apply();
     else img.addEventListener('load', apply, { once: true });

@@ -52,9 +52,29 @@ const ImageSlider = (function () {
         const slideCount = images.length;
 
         /**
+         * Çerçevenin arka planını görünen görselin kenar rengine eşitler.
+         * Böylece geçişteki blur, kenarlarda koyu bir hale oluşturmaz.
+         */
+        function syncFrameColor() {
+            const frame = track.parentElement;
+            const color = images[currentIndex] && images[currentIndex].style.backgroundColor;
+            if (frame && color) frame.style.backgroundColor = color;
+        }
+
+        /**
          * İlk kurulum
          */
         function setupInitialState() {
+            const frame = track.parentElement;
+            if (frame) frame.style.transition = 'background-color 0.6s ease';
+            syncFrameColor();
+            // Kenar rengi görsel yüklenince hesaplanır, o an görünen görselse çerçeveye de uygula
+            images.forEach((img, index) => {
+                img.addEventListener('edgecolor', () => {
+                    if (index === currentIndex) syncFrameColor();
+                });
+            });
+
             if (texture) {
                 texture.style.transition = 'opacity 0.6s ease, filter 0.6s ease';
             }
@@ -80,6 +100,8 @@ const ImageSlider = (function () {
         function updateSlider() {
             if (isAnimating) return;
             isAnimating = true;
+
+            syncFrameColor();
 
             // 1. Blur efekti başlat
             track.classList.remove('blur-out');
