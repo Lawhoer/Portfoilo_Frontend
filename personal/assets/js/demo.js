@@ -55,7 +55,7 @@
                 title: 'Sticker Print Helper',
                 description: 'An Android app that finds stickers in PDFs and images, adds white borders and cut lines, arranges them on paper and exports a print-ready PDF. Works fully offline. Built with .NET MAUI.',
                 githubUrl: 'https://github.com/Lawhoer/StickerBaskiYardimcisi-Tanitim',
-                projectImages: [image('sticker1.png', 0), image('sticker2.png', 1), image('sticker3.png', 2)]
+                projectImages: [1, 2, 3, 4, 5, 6, 7].map(n => image(`sticker${n}.png`, n - 1))
             },
             {
                 id: 4,
