@@ -2,7 +2,7 @@
 
 El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve yönetim paneli. Framework kullanmadan, HTML, Tailwind CSS ve modüler JavaScript ile yazıldı. İçeriğini [Portfolio_Api](https://github.com/Lawhoer/Portfolio_Api) üzerinden alır.
 
-**[Canlı demo](https://lawhoer.github.io/Portfolio_Frontend/)** (örnek verilerle çalışır, API gerektirmez)
+**[Canlı demo](https://lawhoer.github.io/Portfolio_Frontend/)** (API gerektirmez, içerikler doğrudan sayfada tutulur)
 
 ![Portföy sitesinin giriş bölümü](screenshots/home.png)
 
@@ -29,7 +29,7 @@ El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve
 
 ## Ekran görüntüleri
 
-Görüntülerdeki içerikler örnek veridir.
+Yönetim paneli görüntülerindeki içerikler örnek veridir.
 
 | Kariyer | Projeler |
 | --- | --- |
