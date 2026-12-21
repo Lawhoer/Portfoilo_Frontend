@@ -4,7 +4,7 @@ El çizimi detaylar ve animasyonlarla hazırlanmış kişisel portföy sitesi ve
 
 **[Canlı demo](https://lawhoer.github.io/Portfolio_Frontend/)** (API gerektirmez, içerikler doğrudan sayfada tutulur)
 
-![Portföy sitesinin giriş bölümü](screenshots/home.png)
+![Portföy sitesinin giriş bölümü](screenshots/site-home.png)
 
 ## Özellikler
 
@@ -33,9 +33,9 @@ Yönetim paneli görüntülerindeki içerikler örnek veridir.
 
 | Kariyer | Projeler |
 | --- | --- |
-| ![Kariyer zaman çizelgesi](screenshots/career.png) | ![Seçili projeler](screenshots/projects.png) |
+| ![Kariyer zaman çizelgesi](screenshots/site-career.png) | ![Seçili projeler](screenshots/site-projects.png) |
 
-![İletişim bölümü](screenshots/contact.png)
+![İletişim bölümü](screenshots/site-contact.png)
 
 Tasarım masaüstü için hazırlandı; telefonda da masaüstü düzeni açılır.
 
